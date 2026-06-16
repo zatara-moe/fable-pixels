@@ -16,13 +16,20 @@ and motion are exactly as the original team built them.
 - `generate-landing-pages.js` — regenerates those pages from `worlds.js`
 
 **Edited files (small, surgical):**
+- `index.html` — **rebuilt as the designed homepage**: a "Who's playing today?" rider
+  rail, the daily featured puzzle (preserved from the original), a passport-stamp strip,
+  and the six worlds as 3D-tilt cards. All in the existing static stack — their fonts,
+  tokens, topbar, and footer. Reads all data from `worlds.js` and progress from the
+  shared `fp_passport` store. The original homepage is kept as `index_original_backup.html`.
 - `worlds.js` — added two fields per world: `char` and `archetype` (for stamps). Nothing removed.
-- `engine.js` — appended a small passport storage helper (`fpStamp`, `fpPassport`, `fpEarned`).
+- `engine.js` — appended passport storage helpers (`fpStamp`, `fpPassport`, `fpEarned`,
+  `fpActiveRider`), now **per-rider aware**.
 - `word-search.html` / `crossword.html` — **one line each** added to their completion
   function: `if(typeof fpStamp==="function")fpStamp(world,"<game>");` — records the
-  completed world to the passport. Everything else in these files is unchanged.
-- `index.html` + all game/landing pages — added a "Passport" link to the top nav.
-- `sitemap.xml` — now lists all pages (was 4 URLs, now 17).
+  completed world to the active rider's passport. Everything else is unchanged.
+- `passport.html` — the dedicated passport page, **rider-aware** (matches the homepage).
+- All pages — added a "Passport" link to the top nav.
+- `sitemap.xml` — now lists all pages.
 
 ## The two features, briefly
 
@@ -49,6 +56,17 @@ one-line hook added to each game's completion function calls `fpStamp(world, gam
 which writes to `localStorage["fp_passport"]`. The passport reads it. That's the whole
 mechanism — it degrades gracefully (the `typeof` guard means if `engine.js` ever fails
 to load, the games still work, they just don't stamp).
+
+## The rider (player) system
+
+The homepage's "Who's playing today?" rail lets a household keep separate passports on
+one device — built for the road-trip use case. Riders live in `localStorage["fp_riders"]`
+(`{list:[{name,av}], active}`). Stamps are namespaced per rider inside `fp_passport`
+under `r0`, `r1`, etc. `fpStamp` writes to whichever rider is active, and the homepage
+and passport page both read the active rider's record, so each person's collection stays
+their own (verified: one rider's progress never leaks to another). Rider 0 also inherits
+any legacy global stamps, so a solo player who used the site before this update keeps
+their progress with no migration step. Everything is device-local — no accounts, no server.
 
 ## Adding a new world later
 

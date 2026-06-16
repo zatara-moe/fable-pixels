@@ -33,3 +33,42 @@ function ParticleField(canvas){
 /* daily helpers */
 function dailyNumber(){return Math.floor(Date.now()/86400000)}
 function todayLabel(){var d=new Date(),m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return m[d.getMonth()]+" "+d.getDate()+", "+d.getFullYear()}
+
+/* ============================================================
+   PASSPORT — shared progress store (added for the passport hub)
+   Records which [world × game] combos a player has completed.
+   Games call fpStamp(world, game) on completion; passport.html
+   reads fpPassport(). One localStorage key: "fp_passport".
+   ============================================================ */
+function fpPassport(){
+  try{return JSON.parse(localStorage.getItem("fp_passport")||"{}")}catch(e){return{}}
+}
+function fpActiveRider(){
+  try{var r=JSON.parse(localStorage.getItem("fp_riders")||"null");if(r&&typeof r.active==="number")return r.active}catch(e){}
+  return 0;
+}
+function fpStamp(world,game){
+  if(!world||!game)return;
+  var p=fpPassport();
+  var idx=fpActiveRider(),rk="r"+idx;
+  var changed=false;
+  /* per-rider record (read by the homepage + passport page) */
+  p[rk]=p[rk]||{};
+  p[rk][world]=p[rk][world]||{};
+  if(!p[rk][world][game]){p[rk][world][game]=Date.now();changed=true;}
+  /* legacy global record ONLY for rider 0, so a solo player's older saves stay
+     consistent without leaking progress between different riders */
+  if(idx===0){
+    p[world]=p[world]||{};
+    if(!p[world][game]){p[world][game]=Date.now();changed=true;}
+  }
+  if(changed){try{localStorage.setItem("fp_passport",JSON.stringify(p))}catch(e){}}
+}
+/* a world's stamp is "earned" once either game in it is completed (active rider).
+   The legacy global record only counts for rider 0, so riders stay isolated. */
+function fpEarned(world){
+  var p=fpPassport(),idx=fpActiveRider(),rk="r"+idx;
+  if(p[rk]&&p[rk][world]&&(p[rk][world]["word-search"]||p[rk][world]["crossword"]))return true;
+  if(idx===0&&p[world]&&(p[world]["word-search"]||p[world]["crossword"]))return true;
+  return false;
+}

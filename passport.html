@@ -114,12 +114,31 @@ buildPixelBrand(document.getElementById("pxBrand"));
 (function(){
   if(typeof WORLDS==="undefined"){console.error("worlds.js did not load");return;}
   var keys=Object.keys(WORLDS);
+
+  /* riders — shared with the homepage (fp_riders); falls back to a solo player */
+  var AVATARS=["\uD83E\uDD8A","\uD83D\uDC22","\uD83E\uDD89","\uD83D\uDC1D","\uD83D\uDC30","\uD83E\uDD94"];
+  function loadRiders(){try{var r=JSON.parse(localStorage.getItem("fp_riders")||"null");if(r&&r.list&&r.list.length)return r}catch(e){}return{list:[{name:"Player 1",av:0}],active:0}}
+  var riders=loadRiders();
+  var active=riders.list[riders.active]||riders.list[0];
+
+  function passportData(){try{return JSON.parse(localStorage.getItem("fp_passport")||"{}")}catch(e){return{}}}
+  function earnedBy(idx,worldKey){
+    var p=passportData();
+    if(idx===0 && p[worldKey] && (p[worldKey]["word-search"]||p[worldKey]["crossword"]))return true;
+    var rk="r"+idx;
+    return !!(p[rk] && p[rk][worldKey] && (p[rk][worldKey]["word-search"]||p[rk][worldKey]["crossword"]));
+  }
+
+  /* update hero to name the active rider */
+  document.querySelector(".pp-hero .motif").textContent=AVATARS[active.av]||"\uD83D\uDCD6";
+  document.querySelector(".pp-hero h1").textContent=active.name+"'s Passport";
+
   var grid=document.getElementById("ppGrid");
   var earned=0;
 
   keys.forEach(function(key){
     var w=WORLDS[key];
-    var got=(typeof fpEarned==="function")?fpEarned(key):false;
+    var got=earnedBy(riders.active,key);
     if(got)earned++;
     var a=document.createElement("a");
     a.className="pp-stamp "+(got?"got":"locked");
@@ -138,7 +157,7 @@ buildPixelBrand(document.getElementById("pxBrand"));
 
   var note=document.getElementById("ppNote");
   if(earned===0){
-    note.innerHTML="Your passport is empty for now. Finish any word search or crossword and its character stamp appears here &mdash; like stamps in a travel passport, one for every story you visit.";
+    note.innerHTML="This passport is empty for now. Finish any word search or crossword and its character stamp appears here &mdash; like stamps in a travel passport, one for every story you visit.";
   }else if(earned<keys.length){
     note.innerHTML="A stamp is earned the moment you complete a story&rsquo;s word search or crossword. "+(keys.length-earned)+" "+((keys.length-earned)===1?"story":"stories")+" still to collect.";
   }else{
