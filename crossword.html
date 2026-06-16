@@ -116,9 +116,10 @@
   <div class="topbar-in">
     <a class="tb-brand" href="index.html"><span class="px-grid" id="pxBrand"></span><span>FablePixels</span></a>
     <nav class="tb-nav">
-      <a class="tb-link" href="index.html">Daily</a>
+      <a class="tb-link" href="index.html">Home</a>
       <a class="tb-link" href="word-search.html">Word Search</a>
       <a class="tb-link active" href="crossword.html">Crossword</a>
+      <a class="tb-link" href="passport.html">Passport</a>
       <a class="tb-link" href="about.html">About</a>
     </nav>
   </div>
@@ -492,6 +493,7 @@ function checkSolved(){
     if(!complete)break;
   }
   if(complete){
+    if(typeof fpStamp==="function")fpStamp(world,"crossword");
     var w=WORLDS[world];
     document.getElementById("dline").textContent=w.lines[Math.floor(Math.random()*w.lines.length)];
     document.getElementById("done").classList.add("show");

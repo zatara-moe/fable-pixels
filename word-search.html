@@ -69,9 +69,10 @@
   <div class="topbar-in">
     <a class="tb-brand" href="index.html"><span class="px-grid" id="pxBrand"></span><span>FablePixels</span></a>
     <nav class="tb-nav">
-      <a class="tb-link" href="index.html">Daily</a>
+      <a class="tb-link" href="index.html">Home</a>
       <a class="tb-link active" href="word-search.html">Word Search</a>
       <a class="tb-link" href="crossword.html">Crossword</a>
+      <a class="tb-link" href="passport.html">Passport</a>
       <a class="tb-link" href="about.html">About</a>
     </nav>
   </div>
@@ -150,7 +151,7 @@ document.addEventListener("pointermove",function(e){if(!down)return;var el=docum
 document.addEventListener("pointerup",onUp);
 function buildWords(){var s=puzzle.words.slice().sort();wordsEl.innerHTML="";for(var i=0;i<s.length;i++){var w=s[i],e=document.createElement("span");e.className="w"+(found.has(w)?" found":"");e.dataset.word=w;e.innerHTML='<span class="wl">'+w+'</span><span class="wc2">'+w.length+'</span>';wordsEl.appendChild(e)}}
 function hint(){var u=puzzle.words.filter(function(w){return!found.has(w)});if(!u.length)return;var c=puzzle.placements[u[0]];if(!c||!c.length)return;var el=cellEl(c[0]);if(!el)return;el.style.transition="background .15s";el.style.background=WORLDS[world].acc;setTimeout(function(){el.style.background="";setTimeout(function(){el.style.transition=""},200)},800)}
-function checkDone(){if(puzzle.words.length>0&&found.size===puzzle.words.length){setTimeout(function(){dlineEl.textContent=WORLDS[world].lines[Math.floor(Math.random()*WORLDS[world].lines.length)];doneEl.classList.add("show");field.confetti([WORLDS[world].acc,WORLDS[world].accSoft,"#f5efe0","#e9c46a"]);setTimeout(function(){field.confetti([WORLDS[world].acc,WORLDS[world].accSoft,"#f5efe0"])},650)},500)}}
+function checkDone(){if(puzzle.words.length>0&&found.size===puzzle.words.length){if(typeof fpStamp==="function")fpStamp(world,"word-search");setTimeout(function(){dlineEl.textContent=WORLDS[world].lines[Math.floor(Math.random()*WORLDS[world].lines.length)];doneEl.classList.add("show");field.confetti([WORLDS[world].acc,WORLDS[world].accSoft,"#f5efe0","#e9c46a"]);setTimeout(function(){field.confetti([WORLDS[world].acc,WORLDS[world].accSoft,"#f5efe0"])},650)},500)}}
 function build(){counters[world]=counters[world]||1;puzzle=generate(world,diff,counters[world]);found.clear();pending=null;down=false;dragged=false;sel=[];doneEl.classList.remove("show");field.clear();flashEl.classList.remove("show");flashEl.textContent="";gridEl.style.setProperty("--fm",fm);document.getElementById("paMeta").textContent=diff.charAt(0).toUpperCase()+diff.slice(1)+" \u00b7 #"+counters[world];render();buildWords();prog();save();if(window.innerWidth<=600)document.getElementById("bankWrap").classList.add("sticky")}
 function setActive(id,attr,val){var b=document.querySelectorAll("#"+id+" .sb");for(var i=0;i<b.length;i++)b[i].classList.toggle("active",b[i].dataset[attr]===String(val))}
 document.getElementById("diffSeg").addEventListener("click",function(e){var b=e.target.closest(".sb");if(!b)return;diff=b.dataset.diff;setActive("diffSeg","diff",diff);build()});
