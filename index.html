@@ -325,7 +325,7 @@
       var el=document.createElement(got?"a":"span");
       el.className="pp-m "+(got?"got":"locked");
       if(got){el.href="word-search.html?world="+k;el.style.setProperty("--m-acc",w.acc);el.style.setProperty("--m-soft",w.accSoft);}
-      el.innerHTML='<span class="disc">'+(got?w.motif:"\u2726")+'</span><span class="ml">'+(got?esc(w.archetype):"Locked")+'</span>';
+      el.innerHTML='<span class="disc">'+(got?w.motif:"\u2726")+'</span><span class="ml">'+(got?esc(w.archetype):"Not yet")+'</span>';
       mini.appendChild(el);
     });
   }
