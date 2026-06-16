@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fablepixels.com/sitemap.xml
