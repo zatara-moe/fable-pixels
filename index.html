@@ -90,31 +90,47 @@
 .pp-m.locked .disc{border:2px dashed var(--rule);color:var(--ink3);filter:grayscale(1);opacity:.5;font-size:1rem}
 .pp-m .ml{font-size:.6rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink3);text-align:center;line-height:1.2}
 
-/* ---- WORLDS as tilt cards ---- */
+/* ---- WORLDS as tilt cards — purposeful design ---- */
 .cast-section{padding:34px 0 0}
 .cast-head{text-align:center;margin-bottom:18px}
 .cast-title{font-size:1.4rem;font-weight:700;margin-bottom:4px}
 .cast-sub{font-size:.95rem;color:var(--ink2)}
-.cast-grid{display:grid;gap:14px}
+.cast-grid{display:grid;gap:16px}
 @media(min-width:560px){.cast-grid{grid-template-columns:1fr 1fr}}
 .tilt{perspective:900px}
-.tilt-inner{position:relative;background:#fff;border:1px solid var(--rule);border-left:5px solid var(--t-acc,#ccc);border-radius:0 14px 14px 0;
-  padding:18px 18px 15px;cursor:pointer;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;min-height:140px;overflow:hidden;
+.tilt-inner{position:relative;background:#fff;border:1px solid var(--rule);border-radius:16px;
+  cursor:pointer;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;overflow:hidden;
   transform:rotateX(var(--rx,0)) rotateY(var(--ry,0));transform-style:preserve-3d;
-  transition:transform 130ms ease,box-shadow .2s ease;box-shadow:0 2px 8px -4px rgba(0,0,0,.07)}
-.tilt.on .tilt-inner{box-shadow:0 18px 34px -16px rgba(0,0,0,.22)}
-.tilt-glare{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;mix-blend-mode:overlay;
+  transition:transform 130ms ease,box-shadow .25s ease,border-color .25s ease;
+  box-shadow:0 2px 10px -6px rgba(0,0,0,.1)}
+.tilt-inner:hover{box-shadow:0 16px 32px -14px rgba(0,0,0,.18);border-color:var(--t-acc)}
+.tilt.on .tilt-inner{box-shadow:0 20px 40px -16px rgba(0,0,0,.24);border-color:var(--t-acc)}
+.tilt-glare{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;mix-blend-mode:overlay;z-index:2;
   background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.8),transparent 46%)}
 .tilt.on .tilt-glare{opacity:.85}
-.cc-motif{font-size:2.4rem;line-height:1;margin-bottom:8px;transform:translateZ(28px)}
-.cc-name{font-size:1.15rem;font-weight:700;line-height:1.15;transform:translateZ(20px)}
-.cc-tag{font-size:.78rem;color:var(--ink3);margin-bottom:6px;transform:translateZ(16px)}
-.cc-flavor{font-family:var(--story);font-style:italic;font-size:.95rem;color:var(--ink2);line-height:1.35;margin-top:auto;transform:translateZ(12px)}
-.cc-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:9px;border-top:1px solid var(--rule);transform:translateZ(10px)}
-.cc-stamp{font-size:.66rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+
+/* header zone — the world's identity lives here */
+.cc-header{background:var(--t-soft,#f8f3ea);padding:20px 20px 16px;display:flex;align-items:flex-start;gap:14px;transform:translateZ(24px)}
+.cc-motif{font-size:2.6rem;line-height:1;flex-shrink:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.1))}
+.cc-htext{min-width:0}
+.cc-name{font-size:1.15rem;font-weight:700;line-height:1.2;margin-bottom:2px}
+.cc-tag{font-size:.78rem;color:var(--ink3);line-height:1.3}
+
+/* body — the story breathes here */
+.cc-body{padding:14px 20px 16px;display:flex;flex-direction:column;flex:1;transform:translateZ(14px)}
+.cc-flavor{font-family:var(--story);font-style:italic;font-size:.95rem;color:var(--ink2);line-height:1.45;margin-bottom:14px}
+
+/* footer — stamp + arrow. The whole card is the CTA, so the footer is a quiet closer. */
+.cc-foot{display:flex;align-items:center;justify-content:space-between;padding:11px 20px;border-top:1px solid var(--rule);background:var(--paper2,#f5efe0);transform:translateZ(8px)}
+/* earned: proud, in the world's accent */
+.cc-stamp{font-size:.72rem;font-weight:700;letter-spacing:.04em}
 .cc-stamp.earned{color:var(--t-acc)}
-.cc-stamp.unearned{color:var(--ink3)}
-.cc-go{font-size:.8rem;font-weight:700;color:var(--t-acc)}
+.cc-stamp .cc-arch{display:block;font-family:var(--story);font-style:italic;font-size:.82rem;letter-spacing:0;text-transform:none;margin-top:1px}
+/* unearned: the archetype shown aspirationally, faded */
+.cc-stamp.unearned{color:var(--ink3);font-weight:400}
+.cc-stamp.unearned .cc-arch{opacity:.55}
+.cc-go{font-size:1.1rem;color:var(--t-acc);transition:transform .15s ease}
+.tilt-inner:hover .cc-go{transform:translateX(3px)}
 
 /* ---- two games ---- */
 .games{padding:32px 0 0;text-align:center}
@@ -223,7 +239,7 @@
   </footer>
 </main>
 
-<script src="worlds.js"></script>
+<script src="worlds.js" onerror="document.getElementById('castGrid').innerHTML='<p style=\'color:#b11226;padding:20px\'>Could not load worlds.js — make sure it is in the same folder as index.html.</p>'"></script>
 <script src="engine.js"></script>
 <script>
 /* ============================================================
@@ -325,7 +341,7 @@
       var el=document.createElement(got?"a":"span");
       el.className="pp-m "+(got?"got":"locked");
       if(got){el.href="word-search.html?world="+k;el.style.setProperty("--m-acc",w.acc);el.style.setProperty("--m-soft",w.accSoft);}
-      el.innerHTML='<span class="disc">'+(got?w.motif:"\u2726")+'</span><span class="ml">'+(got?esc(w.archetype):"Not yet")+'</span>';
+      el.innerHTML='<span class="disc">'+(got?w.motif:"\u2726")+'</span><span class="ml">'+(got?esc(w.archetype):"Locked")+'</span>';
       mini.appendChild(el);
     });
   }
@@ -340,13 +356,12 @@
       var a=document.createElement("a");a.className="tilt-inner";
       a.href="word-search.html?world="+k;
       a.style.setProperty("--t-acc",w.acc);
+      a.style.setProperty("--t-soft",w.accSoft);
       a.innerHTML=
         '<span class="tilt-glare"></span>'+
-        '<div class="cc-motif">'+w.motif+'</div>'+
-        '<div class="cc-name">'+esc(w.name)+'</div>'+
-        '<div class="cc-tag">'+esc(w.tag)+'</div>'+
-        '<div class="cc-flavor">'+esc(w.flavor)+'</div>'+
-        '<div class="cc-foot"><span class="cc-stamp '+(got?"earned":"unearned")+'">'+(got?"\u2713 "+esc(w.archetype):"Stamp not yet earned")+'</span><span class="cc-go">Play &rarr;</span></div>';
+        '<div class="cc-header"><div class="cc-motif">'+w.motif+'</div><div class="cc-htext"><div class="cc-name">'+esc(w.name)+'</div><div class="cc-tag">'+esc(w.tag)+'</div></div></div>'+
+        '<div class="cc-body"><div class="cc-flavor">'+esc(w.flavor)+'</div></div>'+
+        '<div class="cc-foot"><span class="cc-stamp '+(got?"earned":"unearned")+'">'+(got?"\u2713 Stamp collected":"Earn this stamp")+'<span class="cc-arch">'+esc(w.archetype)+'</span></span><span class="cc-go">&rsaquo;</span></div>';
       wireTilt(wrap,a);
       wrap.appendChild(a);grid.appendChild(wrap);
     });
@@ -375,13 +390,5 @@
   renderAll();
 })();
 </script>
-<div class="tabbar-spacer"></div>
-<nav class="tabbar" aria-label="Primary">
-  <a class="tab active" href="index.html" aria-current="page"><span class="tab-ico" aria-hidden="true">🏠</span><span class="tab-lbl">Home</span></a>
-  <a class="tab" href="word-search.html"><span class="tab-ico" aria-hidden="true">🔍</span><span class="tab-lbl">Search</span></a>
-  <a class="tab" href="crossword.html"><span class="tab-ico" aria-hidden="true">✏️</span><span class="tab-lbl">Crossword</span></a>
-  <a class="tab" href="passport.html"><span class="tab-ico" aria-hidden="true">📖</span><span class="tab-lbl">Passport</span></a>
-  <a class="tab" href="about.html"><span class="tab-ico" aria-hidden="true">ℹ️</span><span class="tab-lbl">About</span></a>
-</nav>
 </body>
 </html>
