@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>My Passport — Collect a Stamp for Every Story | FablePixels</title>
+<meta name="description" content="Your FablePixels passport. Finish a word search or crossword to earn that story's character stamp. Free, no sign-up — your progress is saved on your own device.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="My FablePixels Passport">
+<meta property="og:description" content="Collect a character stamp for every classic story you complete. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fablepixels.com/passport.html">
+<meta property="og:image" content="https://fablepixels.com/og-image.png">
+<link rel="canonical" href="https://fablepixels.com/passport.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Crimson+Pro:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.pp-hero{text-align:center;padding:36px 0 6px}
+.pp-hero .motif{font-size:2.4rem;margin-bottom:6px}
+.pp-hero h1{font-size:1.9rem;font-weight:700;letter-spacing:-.01em;margin-bottom:8px}
+.pp-hero .sub{font-family:var(--story);font-style:italic;font-size:1.12rem;color:var(--ink2);max-width:40ch;margin:0 auto 4px}
+.pp-count{display:inline-block;margin-top:12px;font-size:.82rem;font-weight:700;letter-spacing:.04em;color:var(--ink2);background:var(--paper2);border:1px solid var(--rule);padding:7px 16px;border-radius:30px}
+
+/* the passport book */
+.pp-book{margin:22px 0 0}
+.pp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:520px){.pp-grid{grid-template-columns:repeat(3,1fr)}}
+
+.pp-stamp{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;
+  background:#fff;border:1px solid var(--rule);border-radius:12px;padding:18px 12px 14px;text-decoration:none;color:var(--ink);
+  transition:transform .14s,box-shadow .14s}
+.pp-stamp:hover{transform:translateY(-3px);box-shadow:0 12px 24px -12px rgba(0,0,0,.16)}
+.pp-disc{position:relative;width:64px;height:64px;display:flex;align-items:center;justify-content:center;border-radius:14px;font-size:1.9rem}
+/* earned: an inked postmark in the world's accent */
+.pp-stamp.got .pp-disc{background:var(--s-soft);border:2px solid var(--s-acc);
+  box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 4px var(--s-acc);transform:rotate(-4deg)}
+.pp-stamp.got{border-left:4px solid var(--s-acc)}
+/* locked: faint dashed placeholder */
+.pp-stamp.locked .pp-disc{border:2px dashed var(--rule);color:var(--ink3);filter:grayscale(1);opacity:.5;font-size:1.3rem}
+.pp-stamp.locked{opacity:.86}
+.pp-arch{font-family:var(--story);font-style:italic;font-size:.92rem;font-weight:600;line-height:1.15;color:var(--ink)}
+.pp-stamp.locked .pp-arch{color:var(--ink3);font-weight:400;font-style:normal}
+.pp-char{font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.pp-cta{font-size:.7rem;font-weight:700;color:var(--s-acc,#8a6220);margin-top:2px}
+.pp-stamp.locked .pp-cta{color:var(--ink3)}
+
+.pp-note{text-align:center;font-size:.86rem;color:var(--ink3);margin:22px auto 0;max-width:48ch;line-height:1.5}
+
+/* explore strip — links to every world (dwell + internal links) */
+.pp-explore{padding:32px 0 0}
+.pp-explore .ws-title{font-size:1.25rem;font-weight:700;text-align:center;margin-bottom:3px}
+.pp-explore .ws-sub{font-size:.9rem;color:var(--ink2);text-align:center;margin-bottom:16px}
+.pp-explore .wc-name{display:block}
+.pp-explore .wc-tag{display:block;margin-top:1px}
+
+/* tiny win banner */
+.pp-win{display:none;text-align:center;background:var(--paper2);border:1px solid var(--rule);border-radius:14px;padding:20px 18px;margin:20px 0 0}
+.pp-win.show{display:block;animation:fade .5s ease}
+.pp-win .we{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--ink3);margin-bottom:6px}
+.pp-win .wl{font-family:var(--story);font-style:italic;font-size:1.3rem;color:var(--ink);max-width:32ch;margin:0 auto;line-height:1.4}
+@media(prefers-reduced-motion:reduce){.pp-stamp:hover{transform:none}.pp-win.show{animation:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="tb-brand" href="index.html"><span class="px-grid" id="pxBrand"></span><span>FablePixels</span></a>
+    <nav class="tb-nav">
+      <a class="tb-link" href="index.html">Home</a>
+      <a class="tb-link" href="word-search.html">Word Search</a>
+      <a class="tb-link" href="crossword.html">Crossword</a>
+      <a class="tb-link active" href="passport.html">Passport</a>
+      <a class="tb-link" href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="col">
+  <section class="pp-hero">
+    <div class="motif">&#128218;</div>
+    <h1>My Passport</h1>
+    <p class="sub">Finish a story and collect its stamp. Six worlds, six characters to gather.</p>
+    <div class="pp-count" id="ppCount">0 of 6 stamps collected</div>
+  </section>
+
+  <div class="pp-win" id="ppWin">
+    <p class="we">Passport complete</p>
+    <p class="wl">Every story collected. You&rsquo;re a true Fable-keeper.</p>
+  </div>
+
+  <section class="pp-book">
+    <div class="pp-grid" id="ppGrid"></div>
+    <p class="pp-note" id="ppNote"></p>
+  </section>
+
+  <section class="pp-explore">
+    <div class="ws-title">Keep collecting</div>
+    <div class="ws-sub">Pick a story you haven&rsquo;t finished yet. Every puzzle is free.</div>
+    <div class="worlds" id="exploreGrid"></div>
+  </section>
+
+  <footer class="foot">
+    <p class="fline">The classics, pixel by pixel.</p>
+    <p>Free forever. No sign-ups. No ads. Your passport is saved on this device only.<br>A <a href="about.html">Hope for Americans</a> project.</p>
+  </footer>
+</main>
+
+<script src="worlds.js"></script>
+<script src="engine.js"></script>
+<script>
+buildPixelBrand(document.getElementById("pxBrand"));
+(function(){
+  if(typeof WORLDS==="undefined"){console.error("worlds.js did not load");return;}
+  var keys=Object.keys(WORLDS);
+  var grid=document.getElementById("ppGrid");
+  var earned=0;
+
+  keys.forEach(function(key){
+    var w=WORLDS[key];
+    var got=(typeof fpEarned==="function")?fpEarned(key):false;
+    if(got)earned++;
+    var a=document.createElement("a");
+    a.className="pp-stamp "+(got?"got":"locked");
+    a.href=(got?"word-search.html?world="+key:key2slug(key)+"-word-search.html");
+    a.style.setProperty("--s-acc",w.acc);
+    a.style.setProperty("--s-soft",w.accSoft);
+    a.innerHTML=
+      '<div class="pp-disc">'+(got?w.motif:"&#10022;")+'</div>'+
+      '<div class="pp-arch">'+(got?w.archetype:"Not yet earned")+'</div>'+
+      '<div class="pp-char">'+(got?w.char:w.name)+'</div>'+
+      '<div class="pp-cta">'+(got?"Play again":"Start &rsaquo;")+'</div>';
+    grid.appendChild(a);
+  });
+
+  document.getElementById("ppCount").textContent=earned+" of "+keys.length+" stamps collected";
+
+  var note=document.getElementById("ppNote");
+  if(earned===0){
+    note.innerHTML="Your passport is empty for now. Finish any word search or crossword and its character stamp appears here &mdash; like stamps in a travel passport, one for every story you visit.";
+  }else if(earned<keys.length){
+    note.innerHTML="A stamp is earned the moment you complete a story&rsquo;s word search or crossword. "+(keys.length-earned)+" "+((keys.length-earned)===1?"story":"stories")+" still to collect.";
+  }else{
+    note.style.display="none";
+    document.getElementById("ppWin").classList.add("show");
+  }
+
+  /* explore strip — link to every world's landing page (internal links + dwell) */
+  var ex=document.getElementById("exploreGrid");
+  keys.forEach(function(key){
+    var w=WORLDS[key];
+    var c=document.createElement("a");
+    c.className="wc";
+    c.href=key2slug(key)+"-word-search.html";
+    c.style.setProperty("--wc-accent",w.acc);
+    c.innerHTML='<span class="wc-sil">'+w.motif+'</span>'+
+      '<span class="wc-text"><span class="wc-name">'+w.name+'</span>'+
+      '<span class="wc-tag">'+w.tag+'</span></span>'+
+      '<span class="wc-arrow">&rsaquo;</span>';
+    ex.appendChild(c);
+  });
+
+  function key2slug(k){
+    var m={pooh:"winnie-the-pooh",alice:"alice-in-wonderland",oz:"wizard-of-oz",
+      sherlock:"sherlock-holmes",aesop:"aesops-fables",bible:"bible-stories"};
+    return m[k]||k;
+  }
+})();
+</script>
+</body>
+</html>
