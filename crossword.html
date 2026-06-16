@@ -106,7 +106,7 @@
 .foot{text-align:center;padding:26px 0 36px;font-size:.82rem;color:var(--ink3);line-height:1.6}
 .foot .fline{font-family:var(--story);font-style:italic;font-size:.96rem;color:var(--ink2);margin-bottom:4px}
 
-@media(max-width:560px){.col{padding:0 12px}.clue-bar{padding:9px 11px;gap:8px}.clue-bar .cb-text{font-size:.92rem}}
+@media(max-width:560px){.col{padding:0 12px}.clue-bar{padding:9px 11px;gap:8px}.clue-bar .cb-text{font-size:.92rem}.sb,.tool-btn{min-height:40px}.clue-item{padding-top:5px;padding-bottom:5px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.px-grid span{animation:none;opacity:.55}body{transition:none}.done.show{animation:none}}
 </style>
 </head>
@@ -319,10 +319,22 @@ function skinWorld(){
 
 function cellAt(r,c){return xwEl.querySelector('.xc[data-r="'+r+'"][data-c="'+c+'"]')}
 
+/* On narrow screens, shrink cells so the whole grid fits the card width
+   instead of overflowing. The user's Small/Medium/Large pick is the ceiling;
+   we only ever scale down, never up, and never below a tappable 22px. */
+function fitCellSize(){
+  if(!xword)return cellSize;
+  /* measure the widest reliably-laid-out ancestor, not the shrink-wrapped grid */
+  var wrap=xwEl.parentElement, avail=0, n=wrap;
+  while(n&&avail<=0){avail=n.clientWidth; n=n.parentElement;}
+  avail-=4; if(avail<=0)return cellSize;
+  var fit=Math.floor(avail/xword.cols);
+  return Math.max(22,Math.min(cellSize,fit));
+}
 function render(){
   xwEl.innerHTML="";
   xwEl.style.gridTemplateColumns="repeat("+xword.cols+",var(--cell))";
-  xwEl.style.setProperty("--cell",cellSize+"px");
+  xwEl.style.setProperty("--cell",fitCellSize()+"px");
   for(var r=0;r<xword.rows;r++)for(var c=0;c<xword.cols;c++){
     var d=document.createElement("div");
     var letter=xword.grid[r][c];
@@ -522,8 +534,13 @@ document.getElementById("nextBtn").addEventListener("click",function(){counters[
 document.getElementById("sizeSeg").addEventListener("click",function(e){
   var b=e.target.closest(".sb");if(!b)return;cellSize=parseInt(b.dataset.size);
   document.querySelectorAll("#sizeSeg .sb").forEach(function(x){x.classList.toggle("active",x===b)});
-  xwEl.style.setProperty("--cell",cellSize+"px");saveState();
+  xwEl.style.setProperty("--cell",fitCellSize()+"px");saveState();
 });
+
+/* keep the grid fitted to the viewport on rotate / resize */
+(function(){var t;window.addEventListener("resize",function(){
+  clearTimeout(t);t=setTimeout(function(){if(xword)xwEl.style.setProperty("--cell",fitCellSize()+"px")},120);
+});})();
 
 /* world cards */
 function buildWorldCards(){
@@ -563,5 +580,13 @@ skinWorld();
 buildWorldCards();
 build();
 </script>
+<div class="tabbar-spacer"></div>
+<nav class="tabbar" aria-label="Primary">
+  <a class="tab" href="index.html"><span class="tab-ico" aria-hidden="true">🏠</span><span class="tab-lbl">Home</span></a>
+  <a class="tab" href="word-search.html"><span class="tab-ico" aria-hidden="true">🔍</span><span class="tab-lbl">Search</span></a>
+  <a class="tab active" href="crossword.html" aria-current="page"><span class="tab-ico" aria-hidden="true">✏️</span><span class="tab-lbl">Crossword</span></a>
+  <a class="tab" href="passport.html"><span class="tab-ico" aria-hidden="true">📖</span><span class="tab-lbl">Passport</span></a>
+  <a class="tab" href="about.html"><span class="tab-ico" aria-hidden="true">ℹ️</span><span class="tab-lbl">About</span></a>
+</nav>
 </body>
 </html>
