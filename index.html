@@ -120,44 +120,32 @@
 .cc-body{padding:14px 20px 16px;display:flex;flex-direction:column;flex:1;transform:translateZ(14px)}
 .cc-flavor{font-family:var(--story);font-style:italic;font-size:.95rem;color:var(--ink2);line-height:1.45;margin-bottom:14px}
 
-/* footer — stamp + arrow. The whole card is the CTA, so the footer is a quiet closer. */
-.cc-foot{display:flex;align-items:center;justify-content:space-between;padding:11px 20px;border-top:1px solid var(--rule);background:var(--paper2,#f5efe0);transform:translateZ(8px)}
-/* earned: proud, in the world's accent */
-.cc-stamp{font-size:.72rem;font-weight:700;letter-spacing:.04em}
+/* footer — two game choices live inside the world, like a workbook chapter */
+.cc-foot{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--rule);transform:translateZ(8px)}
+.cc-stamp{padding:8px 20px 6px;font-size:.72rem;font-weight:700;letter-spacing:.04em}
 .cc-stamp.earned{color:var(--t-acc)}
 .cc-stamp .cc-arch{display:block;font-family:var(--story);font-style:italic;font-size:.82rem;letter-spacing:0;text-transform:none;margin-top:1px}
-/* unearned: the archetype shown aspirationally, faded */
 .cc-stamp.unearned{color:var(--ink3);font-weight:400}
 .cc-stamp.unearned .cc-arch{opacity:.55}
-.cc-go{font-size:1.1rem;color:var(--t-acc);transition:transform .15s ease}
-.tilt-inner:hover .cc-go{transform:translateX(3px)}
+.cc-actions{display:flex;border-top:1px solid var(--rule)}
+.cc-act{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:10px 8px;
+  font-size:.78rem;font-weight:700;color:var(--ink2);text-decoration:none;transition:background .12s,color .12s}
+.cc-act:first-child{border-right:1px solid var(--rule)}
+.cc-act:hover{background:var(--t-soft,#f8f3ea);color:var(--t-acc)}
+.cc-act .act-icon{font-size:.95rem}
+.cc-go{display:none}
 
-/* ---- CLOSER — games + footer as one warm ending ---- */
-.closer{margin-top:36px;background:#fff;border:1px solid var(--rule);border-radius:18px;overflow:hidden;box-shadow:0 2px 12px -6px rgba(0,0,0,.1)}
-.closer-games{padding:26px 22px 20px}
-.closer-head{font-size:1.25rem;font-weight:700;text-align:center;margin-bottom:2px}
-.closer-sub{font-size:.9rem;color:var(--ink2);text-align:center;margin-bottom:18px}
-.closer-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.gc{display:flex;flex-direction:column;align-items:flex-start;padding:16px;border-radius:12px;text-decoration:none;color:var(--ink);position:relative;
-  border:1px solid var(--rule);transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease}
-.gc:hover{transform:translateY(-3px);box-shadow:0 10px 20px -10px rgba(0,0,0,.15);border-color:var(--ink3)}
-.gc-badge{font-size:1.5rem;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px;margin-bottom:10px}
-.gc-badge.ws{background:#e8f4f0}
-.gc-badge.cw{background:#fef3e2}
-.gc-name{font-size:1.05rem;font-weight:700;margin-bottom:4px}
-.gc-desc{font-size:.82rem;color:var(--ink2);line-height:1.45;flex:1}
-.gc-go{position:absolute;bottom:14px;right:14px;font-size:1.2rem;color:var(--ink3);transition:transform .14s ease}
-.gc:hover .gc-go{transform:translateX(3px)}
-.closer-foot{text-align:center;padding:20px 22px;background:var(--paper2,#f5efe0);border-top:1px solid var(--rule)}
-.closer-foot .fline{font-family:var(--story);font-style:italic;font-size:.95rem;color:var(--ink2);margin:0 0 4px}
-.closer-foot p{font-size:.88rem;color:var(--ink3);margin:0 0 3px;line-height:1.5}
-.closer-org{font-size:.82rem!important}
-.closer-org a{color:var(--ink2);text-decoration:underline;text-underline-offset:2px}
+/* ---- FOOTER ---- */
+.foot{text-align:center;margin-top:36px;padding:28px 18px;border-top:1px solid var(--rule)}
+.foot .fline{font-family:var(--story);font-style:italic;font-size:.95rem;color:var(--ink2);margin:0 0 4px}
+.foot p{font-size:.88rem;color:var(--ink3);margin:0 0 3px;line-height:1.5}
+.foot-org{font-size:.82rem!important}
+.foot-org a{color:var(--ink2);text-decoration:underline;text-underline-offset:2px}
 
 @media(max-width:560px){.hero{padding:28px 0 6px}.hero-brand .name{font-size:1.7rem}.featured-name{font-size:1.5rem}}
 @media(prefers-reduced-motion:reduce){
   .hero-px-row span{animation:none;opacity:.6}
-  .rider:hover,.gc:hover,.resume:hover{transform:none}
+  .rider:hover,.resume:hover{transform:none}
   .rider.on .av{animation:none}
   .tilt-inner{transform:none !important}
 }
@@ -234,32 +222,11 @@
     <div class="cast-grid" id="castGrid"></div>
   </section>
 
-  <!-- PICK YOUR PUZZLE + FOOTER — one cohesive close -->
-  <section class="closer">
-    <div class="closer-games">
-      <div class="closer-head">Pick your puzzle style</div>
-      <div class="closer-sub">Every story works with both.</div>
-      <div class="closer-row">
-        <a class="gc" href="word-search.html">
-          <span class="gc-badge ws">&#128270;</span>
-          <span class="gc-name">Word Search</span>
-          <span class="gc-desc">Tap and find hidden words tucked inside a letter grid.</span>
-          <span class="gc-go">&rsaquo;</span>
-        </a>
-        <a class="gc" href="crossword.html">
-          <span class="gc-badge cw">&#9999;&#65039;</span>
-          <span class="gc-name">Crossword</span>
-          <span class="gc-desc">Read clues, fill in answers, and watch the grid come together.</span>
-          <span class="gc-go">&rsaquo;</span>
-        </a>
-      </div>
-    </div>
-    <footer class="closer-foot">
-      <p class="fline">The classics, pixel by pixel.</p>
-      <p>Free for everyone. Open the page and play.</p>
-      <p class="closer-org">A <a href="about.html">Hope for Americans</a> project. Made with care in Flagstaff, Arizona.</p>
-    </footer>
-  </section>
+  <footer class="foot">
+    <p class="fline">The classics, pixel by pixel.</p>
+    <p>Free for everyone. Open the page and play.</p>
+    <p class="foot-org">A <a href="about.html">Hope for Americans</a> project. Made with care in Flagstaff, Arizona.</p>
+  </footer>
 </main>
 
 <script src="worlds.js" onerror="document.getElementById('castGrid').innerHTML='<p style=\'color:#b11226;padding:20px\'>Could not load worlds.js — make sure it is in the same folder as index.html.</p>'"></script>
@@ -376,15 +343,15 @@
     keys.forEach(function(k){
       var w=WORLDS[k],got=riderEarned(riders.active,k);
       var wrap=document.createElement("div");wrap.className="tilt";
-      var a=document.createElement("a");a.className="tilt-inner";
-      a.href="word-search.html?world="+k;
+      var a=document.createElement("div");a.className="tilt-inner";
       a.style.setProperty("--t-acc",w.acc);
       a.style.setProperty("--t-soft",w.accSoft);
       a.innerHTML=
         '<span class="tilt-glare"></span>'+
         '<div class="cc-header"><div class="cc-motif">'+w.motif+'</div><div class="cc-htext"><div class="cc-name">'+esc(w.name)+'</div><div class="cc-tag">'+esc(w.tag)+'</div></div></div>'+
         '<div class="cc-body"><div class="cc-flavor">'+esc(w.flavor)+'</div></div>'+
-        '<div class="cc-foot"><span class="cc-stamp '+(got?"earned":"unearned")+'">'+(got?"\u2713 Stamp collected":"Earn this stamp")+'<span class="cc-arch">'+esc(w.archetype)+'</span></span><span class="cc-go">&rsaquo;</span></div>';
+        '<div class="cc-foot"><span class="cc-stamp '+(got?"earned":"unearned")+'">'+(got?"\u2713 Stamp collected":"Earn this stamp")+'<span class="cc-arch">'+esc(w.archetype)+'</span></span>'+
+        '<div class="cc-actions"><a class="cc-act" href="word-search.html?world='+k+'"><span class="act-icon">&#128270;</span> Word Search</a><a class="cc-act" href="crossword.html?world='+k+'"><span class="act-icon">&#9999;&#65039;</span> Crossword</a></div></div>';
       wireTilt(wrap,a);
       wrap.appendChild(a);grid.appendChild(wrap);
     });
