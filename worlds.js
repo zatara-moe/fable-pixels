@@ -5,7 +5,7 @@
    ============================================================ */
 var WORLDS = {
   pooh:{name:"Winnie the Pooh",char:"Pooh",archetype:"The Loyal Friend",tag:"The Hundred Acre Wood",motif:"\uD83C\uDF6F",
-    flavor:"Oh bother, where has everyone gone?",bankLabel:"Friends hiding in the Wood",
+    flavor:"Oh bother \u2014 where has everyone gone?",bankLabel:"Friends hiding in the Wood",
     accent:"#D4940E",acc:"#D4940E",accDeep:"#8A6200",accSoft:"#FFF3D6",
     paper:"#FFFCF3",paper2:"#FFF7E6",found:"#FFEDC4",foundInk:"#5A4000",
     pool:["POOH","PIGLET","EEYORE","ROO","KANGA","OWL","RABBIT","TIGGER","HUNNY","HONEY","FOREST","HEFFALUMP","WOOZLE","BALLOON","THISTLE","ACORN","BEES","FRIEND","BOUNCE"],
@@ -32,7 +32,7 @@ var WORLDS = {
     pool:["HOLMES","WATSON","MORIARTY","LESTRADE","HUDSON","MYCROFT","ADLER","BAKER","STREET","LONDON","VIOLIN","PIPE","DEDUCTION","MYSTERY","DETECTIVE","CLUE","SUSPECT","HOUND","CIPHER","DISGUISE","LOGIC"],
     clues:{HOLMES:"The great detective",WATSON:"The doctor who tells the tales",BAKER:"Holmes lives on this street",VIOLIN:"Holmes plays it while thinking",PIPE:"He smokes it while pondering",MYSTERY:"A puzzle to be solved",CLUE:"A small hint to the solution",HOUND:"The spectral dog of the Baskervilles",LONDON:"The foggy city of the stories",LOGIC:"Holmes's favorite tool",CIPHER:"A secret code to crack",DETECTIVE:"One who solves crimes"},
     lines:["Every clue accounted for. Elementary, really.","The case is solved. Holmes allows himself a small smile.","Watson, you've found them all. The mystery unravels."]},
-  aesop:{name:"Aesop's Fables",char:"The Tortoise",archetype:"The Steadfast",tag:"Timeless little stories",motif:"\uD83E\uDD8A",
+  aesop:{name:"Aesop's Fables",char:"The Tortoise",archetype:"The Steadfast",tag:"Timeless little stories",motif:"\uD83D\uDC22",
     flavor:"Every animal has a lesson. Can you gather them?",bankLabel:"Creatures from the fables",
     accent:"#6E9F5B",acc:"#6E9F5B",accDeep:"#4C7A3B",accSoft:"#E6F1DD",
     paper:"#F8FBF4",paper2:"#EFF6E8",found:"#DCEBCF",foundInk:"#345226",
