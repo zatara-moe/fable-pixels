@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<title>FablePixels — Free Word Search &amp; Crossword Puzzles for Classic Stories</title>
-<meta name="description" content="Free word search and crossword puzzles starring Winnie the Pooh, Alice in Wonderland, the Wizard of Oz, Sherlock Holmes, Aesop's Fables and Bible stories. A new daily puzzle, a passport of stamps to collect, no sign-ups, no ads.">
+<title>FablePixels | Free Word Search &amp; Crossword Puzzles for Classic Stories</title>
+<meta name="description" content="Free word search and crossword puzzles starring Winnie the Pooh, Alice in Wonderland, the Wizard of Oz, Sherlock Holmes, Aesop's Fables and Bible stories. A new daily puzzle and a passport of stamps to collect. Open the page and play.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="FablePixels — Free Classic Puzzle Book">
-<meta property="og:description" content="Free word search and crossword puzzles starring the classic characters you already love. Collect a stamp for every story. A new puzzle every day.">
+<meta property="og:title" content="FablePixels | Free Classic Puzzle Book">
+<meta property="og:description" content="Free word search and crossword puzzles starring the classic characters you already love. Collect a stamp for every story. A new puzzle every day. Open the page and play.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fablepixels.com/">
 <meta property="og:image" content="https://fablepixels.com/og-image.png">
@@ -132,21 +132,32 @@
 .cc-go{font-size:1.1rem;color:var(--t-acc);transition:transform .15s ease}
 .tilt-inner:hover .cc-go{transform:translateX(3px)}
 
-/* ---- two games ---- */
-.games{padding:32px 0 0;text-align:center}
-.games-title{font-size:1.15rem;font-weight:700;margin-bottom:4px}
-.games-sub{font-size:.92rem;color:var(--ink2);margin-bottom:16px}
-.games-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:460px;margin:0 auto}
-.game-card{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:18px 14px;text-decoration:none;color:var(--ink);transition:transform .12s,box-shadow .12s;box-shadow:0 2px 8px -4px rgba(0,0,0,.06)}
-.game-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px -10px rgba(0,0,0,.14)}
-.game-card .gc-icon{font-size:1.6rem;margin-bottom:6px}
-.game-card .gc-name{font-size:1.02rem;font-weight:700}
-.game-card .gc-desc{font-size:.8rem;color:var(--ink3);margin-top:2px;line-height:1.4}
+/* ---- CLOSER — games + footer as one warm ending ---- */
+.closer{margin-top:36px;background:#fff;border:1px solid var(--rule);border-radius:18px;overflow:hidden;box-shadow:0 2px 12px -6px rgba(0,0,0,.1)}
+.closer-games{padding:26px 22px 20px}
+.closer-head{font-size:1.25rem;font-weight:700;text-align:center;margin-bottom:2px}
+.closer-sub{font-size:.9rem;color:var(--ink2);text-align:center;margin-bottom:18px}
+.closer-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gc{display:flex;flex-direction:column;align-items:flex-start;padding:16px;border-radius:12px;text-decoration:none;color:var(--ink);position:relative;
+  border:1px solid var(--rule);transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease}
+.gc:hover{transform:translateY(-3px);box-shadow:0 10px 20px -10px rgba(0,0,0,.15);border-color:var(--ink3)}
+.gc-badge{font-size:1.5rem;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px;margin-bottom:10px}
+.gc-badge.ws{background:#e8f4f0}
+.gc-badge.cw{background:#fef3e2}
+.gc-name{font-size:1.05rem;font-weight:700;margin-bottom:4px}
+.gc-desc{font-size:.82rem;color:var(--ink2);line-height:1.45;flex:1}
+.gc-go{position:absolute;bottom:14px;right:14px;font-size:1.2rem;color:var(--ink3);transition:transform .14s ease}
+.gc:hover .gc-go{transform:translateX(3px)}
+.closer-foot{text-align:center;padding:20px 22px;background:var(--paper2,#f5efe0);border-top:1px solid var(--rule)}
+.closer-foot .fline{font-family:var(--story);font-style:italic;font-size:.95rem;color:var(--ink2);margin:0 0 4px}
+.closer-foot p{font-size:.88rem;color:var(--ink3);margin:0 0 3px;line-height:1.5}
+.closer-org{font-size:.82rem!important}
+.closer-org a{color:var(--ink2);text-decoration:underline;text-underline-offset:2px}
 
 @media(max-width:560px){.hero{padding:28px 0 6px}.hero-brand .name{font-size:1.7rem}.featured-name{font-size:1.5rem}}
 @media(prefers-reduced-motion:reduce){
   .hero-px-row span{animation:none;opacity:.6}
-  .rider:hover,.game-card:hover,.resume:hover{transform:none}
+  .rider:hover,.gc:hover,.resume:hover{transform:none}
   .rider.on .av{animation:none}
   .tilt-inner{transform:none !important}
 }
@@ -174,7 +185,7 @@
     </div>
     <div class="hero-tag">The classics, pixel by pixel.</div>
     <div class="hero-px-row" id="pxRow"></div>
-    <p class="hero-note">Free word searches &amp; crosswords from the stories everyone loves.</p>
+    <p class="hero-note">Word searches and crosswords from the stories you already love.</p>
   </section>
 
   <!-- WHO'S PLAYING -->
@@ -218,25 +229,37 @@
   <section class="cast-section">
     <div class="cast-head">
       <div class="cast-title">Step into a world</div>
-      <div class="cast-sub">Pick a character. Each one is a whole set of puzzles.</div>
+      <div class="cast-sub">Pick a character. Every world is full of puzzles.</div>
     </div>
     <div class="cast-grid" id="castGrid"></div>
   </section>
 
-  <!-- TWO GAMES -->
-  <section class="games">
-    <div class="games-title">Two ways to play</div>
-    <div class="games-sub">Every world works with both.</div>
-    <div class="games-row">
-      <a class="game-card" href="word-search.html"><div class="gc-icon">&#128270;</div><div class="gc-name">Word Search</div><div class="gc-desc">Find the hidden words</div></a>
-      <a class="game-card" href="crossword.html"><div class="gc-icon">&#9999;&#65039;</div><div class="gc-name">Crossword</div><div class="gc-desc">Solve clues that teach a story</div></a>
+  <!-- PICK YOUR PUZZLE + FOOTER — one cohesive close -->
+  <section class="closer">
+    <div class="closer-games">
+      <div class="closer-head">Pick your puzzle style</div>
+      <div class="closer-sub">Every story works with both.</div>
+      <div class="closer-row">
+        <a class="gc" href="word-search.html">
+          <span class="gc-badge ws">&#128270;</span>
+          <span class="gc-name">Word Search</span>
+          <span class="gc-desc">Tap and find hidden words tucked inside a letter grid.</span>
+          <span class="gc-go">&rsaquo;</span>
+        </a>
+        <a class="gc" href="crossword.html">
+          <span class="gc-badge cw">&#9999;&#65039;</span>
+          <span class="gc-name">Crossword</span>
+          <span class="gc-desc">Read clues, fill in answers, and watch the grid come together.</span>
+          <span class="gc-go">&rsaquo;</span>
+        </a>
+      </div>
     </div>
+    <footer class="closer-foot">
+      <p class="fline">The classics, pixel by pixel.</p>
+      <p>Free for everyone. Open the page and play.</p>
+      <p class="closer-org">A <a href="about.html">Hope for Americans</a> project. Made with care in Flagstaff, Arizona.</p>
+    </footer>
   </section>
-
-  <footer class="foot">
-    <p class="fline">The classics, pixel by pixel.</p>
-    <p>Free forever. No sign-ups. No ads.<br>A <a href="about.html">Hope for Americans</a> project. Made with care in Flagstaff, Arizona.</p>
-  </footer>
 </main>
 
 <script src="worlds.js" onerror="document.getElementById('castGrid').innerHTML='<p style=\'color:#b11226;padding:20px\'>Could not load worlds.js — make sure it is in the same folder as index.html.</p>'"></script>
