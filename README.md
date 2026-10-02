@@ -1,5 +1,7 @@
 # FablePixels
 
+Interactive Bible stories kids step inside (see STORIES.md and UPGRADE-NOTES.md), plus
+
 Free word search and crossword puzzles built around beloved public-domain
 stories. Single-folder static site. No build step, no server, no dependencies
 beyond Google Fonts.

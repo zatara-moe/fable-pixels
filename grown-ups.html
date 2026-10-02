@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grown-ups Corner: See Their Choices and Talk About It | FablePixels</title>
+<meta name="description" content="For parents and caregivers: see the choices your child made in each FablePixels Bible story, get a question to ask in the car, at dinner or at bedtime, and set up read-aloud, wider letters and calm mode.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://fablepixels.com/grown-ups.html">
+<meta property="og:title" content="FablePixels Grown-ups Corner">
+<meta property="og:description" content="When you can’t sit beside them, you can still be part of the story.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fablepixels.com/grown-ups.html">
+<meta property="og:image" content="https://fablepixels.com/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Lexend+Exa:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="stories.css">
+</head>
+<body class="fpk">
+<header class="topbar no-print">
+  <div class="topbar-in" style="max-width:1180px">
+    <a class="tb-brand" href="index.html"><span class="px-grid" id="pxBrand"></span><span>FablePixels</span></a>
+    <nav class="tb-nav">
+      <a class="tb-link" href="index.html">Stories</a>
+      <a class="tb-link" href="games.html">Games</a>
+      <a class="tb-link" href="passport.html">Passport</a>
+      <a class="tb-link" href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="k-wrap" style="max-width:1120px">
+  <section class="gu-hero no-print">
+    <div>
+      <h1>When you can’t sit beside them, you can still be part of the story.</h1>
+      <p>Your child can explore these Bible stories on their own. Here you’ll see what they chose, why it matters, and how to talk about it later.</p>
+      <div class="feature" style="margin-top:16px;align-items:center"><img src="img/3d/shield.png" alt=""><span>Everything stays on this device. No accounts, no tracking, no ads. Nothing here is sent anywhere.</span></div>
+    </div>
+    <div class="gu-art"><img src="img/3d/hug.png" alt="A grown-up and a child hugging"><img src="img/3d/book.png" alt="" style="width:min(120px,26%)"></div>
+  </section>
+
+  <section class="gu-sec no-print">
+    <h2 id="whoHead">On this device</h2>
+    <div class="chips" id="who" style="margin-bottom:14px"></div>
+    <div class="grid-auto" id="stats" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"></div>
+  </section>
+
+  <section class="gu-sec no-print">
+    <h2>Their choices, and what to ask</h2>
+    <p>There are no wrong answers, so be curious about their reasons. The moments where they chose differently from the Bible character often make the best conversations.</p>
+    <div id="moments"></div>
+  </section>
+
+  <section class="gu-sec no-print">
+    <div class="grid-auto" style="align-items:start;gap:24px">
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <h2 style="font-weight:700;font-size:clamp(26px,3vw,32px)">A question for whenever you have a minute</h2>
+        <div class="seg-k" id="when"></div>
+        <div class="prompt-box" id="prompt"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <h2 style="font-weight:700;font-size:clamp(26px,3vw,32px)">“Ask me about” cards</h2>
+        <p style="font-size:17px;color:var(--k-ink2)">At the end of each story, your child gets a card to show you. Print this week’s cards for the fridge.</p>
+        <button class="btn-main" id="printBtn" style="align-self:flex-start"><img src="img/3d/printer.png" alt="" style="width:32px;height:32px">Print the cards</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="gu-sec" id="cardsSec">
+    <h2 class="print-only-title">Ask me about…</h2>
+    <div class="grid-auto" id="cards"></div>
+  </section>
+
+  <section class="gu-sec no-print">
+    <h2>How each story works</h2>
+    <div class="grid-auto" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+      <div class="feature"><img src="img/3d/whale.png" alt=""><span><b>1. Step inside</b>A short story, read aloud, with pictures to tap. About 6 to 10 minutes.</span></div>
+      <div class="feature"><img src="img/3d/think.png" alt=""><span><b>2. Choose first</b>Your child decides what they would do before learning what the Bible character did. Sometimes they play the sailors, the priest or the father.</span></div>
+      <div class="feature"><img src="img/3d/star.png" alt=""><span><b>3. See what happened</b>A gentle reveal that never says “wrong,” plus a character badge: mercy, courage, honesty, humility, loyalty or self-control.</span></div>
+    </div>
+    <div class="panel" style="margin-top:14px">
+      <h2>Eight ways of knowing</h2>
+      <p style="font-size:17px;color:var(--k-ink2)">FablePixels is built on Theory of Knowledge. A few times in each story, your child chooses how to look at a moment. Each way of knowing shows them something, and each one can miss something. The goal isn’t one right answer. It’s learning that how you look changes what you notice.</p>
+      <div class="lens-used" id="lensList"></div>
+    </div>
+  </section>
+
+  <section class="gu-sec no-print">
+    <h2>Built for every kind of mind</h2>
+    <div class="grid-auto">
+      <div class="feature"><img src="img/3d/speaker.png" alt=""><span><b>Every word read aloud</b>Words light up as they’re read, so non-readers and dyslexic readers can play alone.</span></div>
+      <div class="feature"><img src="img/3d/book.png" alt=""><span><b>Easy-to-read letters</b>Lexend type, large text, no italics or all-caps, and a “wider letters” switch.</span></div>
+      <div class="feature"><img src="img/3d/seedling.png" alt=""><span><b>Calm by design</b>One choice per screen and the same layout every time. Calm mode stops the motion and leaves out the scariest pictures.</span></div>
+      <div class="feature"><img src="img/3d/heart.png" alt=""><span><b>No wrong answers</b>No timers, no scores, no “try again.” Every choice is met with curiosity.</span></div>
+      <div class="feature"><img src="img/3d/shield.png" alt=""><span><b>Safe to use alone</b>No ads, no chat, no accounts. Story screens have no links out. This page sits behind a press-and-hold button on the home page.</span></div>
+      <div class="feature"><img src="img/3d/calendar.png" alt=""><span><b>A gentle stopping point</b>You choose how many stories before Pip suggests a break. Helpful for kids who hyperfocus.</span></div>
+    </div>
+  </section>
+
+  <section class="gu-sec no-print">
+    <h2>Settings for this device</h2>
+    <p>Set it up once, so it’s right when your child plays alone.</p>
+    <div class="settings" id="settings"></div>
+  </section>
+
+  <section class="gu-sec no-print">
+    <h2>Read the stories together</h2>
+    <p>Each story is our own retelling for kids. The full Bible text is on our sister site, freescripture.org.</p>
+    <div class="grid-auto" id="sources"></div>
+  </section>
+
+  <div class="moex no-print"><img src="img/3d/hearthands.png" alt=""><div style="flex:1;min-width:260px"><b>Raising a neurodivergent child?</b><span>MOEx, our free guide for parents of kids with autism, ADHD or dyslexia, is coming soon.</span></div></div>
+
+  <section class="gu-sec no-print">
+    <div class="set-line" style="background:#fff;border-radius:24px;padding:14px 22px">
+      <div class="lbl"><b>Start fresh</b><span>Clears story progress and badges for the player shown above. Puzzle stamps are not affected.</span></div>
+      <button class="btn-soft" id="resetBtn">Clear this player’s stories</button>
+    </div>
+  </section>
+
+  <footer class="foot no-print">
+    <p class="fline">Bible stories you step inside.</p>
+    <p>Free forever. No sign-ups. No ads.<br>Stories retold from freescripture.org. Bible quotations: Berean Standard Bible, public domain.<br>A <a href="about.html">Hope for Americans</a> project. Made with care in Flagstaff, Arizona.</p>
+  </footer>
+</main>
+
+<style>
+.print-only-title{display:none}
+@media print{
+  .print-only-title{display:block;font-size:24px;margin-bottom:12px}
+  #cardsSec{padding-top:0}
+  .ask-card{break-inside:avoid}
+}
+</style>
+
+<script src="engine.js"></script>
+<script src="stories.js"></script>
+<script src="story-kit.js"></script>
+<script>
+(function () {
+  var esc = FP.esc, viewIdx = FP.riders().active, when = "car";
+  buildPixelBrand(document.getElementById("pxBrand"));
+
+  function storiesFor(idx) {
+    var all = FP.allProgress()[FP.riderKey(idx)] || {};
+    return STORY_ORDER.filter(function (id) { return all[id]; })
+      .map(function (id) { return { id: id, S: STORIES[id], p: all[id] }; })
+      .sort(function (a, b) { return (b.p.updated || 0) - (a.p.updated || 0); });
+  }
+
+  function renderWho() {
+    var r = FP.riders();
+    document.getElementById("whoHead").textContent = r.list.length > 1 ? "Choose a player" : "On this device";
+    document.getElementById("who").innerHTML = r.list.length > 1 ? r.list.map(function (p, i) {
+      var a = FP.AVATARS[p.av] || FP.AVATARS[0];
+      return '<button class="chip-k" data-who="' + i + '" aria-pressed="' + (i === viewIdx) + '"><span style="font-size:26px;padding-left:6px">' + a.e + '</span><span>' + esc(p.name) + '</span></button>';
+    }).join("") : "";
+  }
+  document.getElementById("who").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-who]"); if (!b) return; viewIdx = +b.getAttribute("data-who"); renderAll();
+  });
+
+  function renderStats(list) {
+    var finished = 0, choices = 0, diff = 0, lensSet = {};
+    list.forEach(function (x) {
+      if (x.p.done) finished++;
+      x.S.scenes.forEach(function (sc, i) {
+        if (sc.type === "choice" && x.p.picks && x.p.picks[i] != null) { choices++; if (sc.taken != null && x.p.picks[i] !== sc.taken) diff++; }
+        ((x.p.lenses || {})[i] || []).forEach(function (k) { lensSet[k] = 1; });
+      });
+    });
+    var nL = Object.keys(lensSet).length;
+    document.getElementById("stats").innerHTML =
+      '<div class="stat"><b>' + list.length + '</b><span>' + (list.length === 1 ? 'story' : 'stories') + ' started (' + finished + ' finished)</span></div>' +
+      '<div class="stat"><b>' + choices + '</b><span>choices made</span></div>' +
+      '<div class="stat"><b>' + nL + ' of 8</b><span>ways of knowing tried</span></div>' +
+      '<div class="stat"><b>' + diff + '</b><span>times they chose differently from the Bible character</span></div>';
+  }
+
+  function renderMoments(list) {
+    var box = document.getElementById("moments");
+    if (!list.length) { box.innerHTML = '<div class="empty-k">Nothing played yet on this device. When your child plays a story, their choices will show up here.</div>'; return; }
+    box.innerHTML = list.map(function (x) {
+      var cards = "";
+      x.S.scenes.forEach(function (sc, i) {
+        var actName = x.S.acts[sc.act].name;
+        if (sc.type === "choice" && x.p.picks && x.p.picks[i] != null) {
+          var mine = sc.choices[x.p.picks[i]], theirs = sc.taken != null ? sc.choices[sc.taken] : null;
+          cards += '<div class="moment"><div class="top"><img src="' + mine.img + '" alt=""><span><span class="st">' + esc(x.S.title) + ' · ' + esc(actName) + '</span><span class="mt">' + esc(sc.ask) + '</span></span></div>' +
+            '<div class="tags"><span>They chose: <b>' + esc(mine.label) + '</b></span>' + (theirs ? '<span class="b">' + esc(sc.who) + ': <b>' + esc(theirs.label) + '</b></span>' : '<span class="b">The Bible leaves this one open</span>') + '</div>' +
+            '<div class="askq"><img src="img/3d/bulb.png" alt=""><span><b>Ask:</b> ' + esc(sc.grownAsk) + '</span></div></div>';
+        }
+        var seen = (x.p.lenses || {})[i];
+        if (sc.type === "lens" && seen && seen.length) {
+          cards += '<div class="moment"><div class="top"><img src="' + LENSES[seen[0]].img + '" alt=""><span><span class="st">' + esc(x.S.title) + ' · ' + esc(actName) + '</span><span class="mt">' + esc(sc.ask) + '</span></span></div>' +
+            '<div class="tags">' + seen.map(function (k) { return '<span>They looked with: <b>' + esc(LENSES[k].kid) + '</b> (' + esc(LENSES[k].tok) + ')</span>'; }).join("") + '</div>' +
+            '<div class="askq"><img src="img/3d/bulb.png" alt=""><span><b>Ask:</b> ' + esc(sc.grownAsk) + '</span></div></div>';
+        }
+      });
+      return '<h3 style="font-size:22px;margin:18px 0 10px">' + esc(x.S.title) + (x.p.done ? ' · finished' : ' · in progress') + '</h3><div class="grid-auto">' + (cards || '<div class="empty-k">They opened this story but haven’t made a choice yet.</div>') + '</div>';
+    }).join("");
+  }
+
+  var TIPS = {
+    car: { label: "In the car", when: "In the car (2 minutes)", tip: "Short and playful works best. Let them be silly first." },
+    dinner: { label: "At dinner", when: "At dinner (5 minutes)", tip: "Share your own answer first. It makes it safe for them to be honest." },
+    bed: { label: "At bedtime", when: "At bedtime (quiet)", tip: "Calm and slow. It’s fine if the answer is just a hug." }
+  };
+  function renderPrompt(list) {
+    var S = list.length ? list[0].S : STORIES[STORY_ORDER[0]];
+    var k = { car: 0, dinner: 1, bed: 2 }[when];
+    document.getElementById("when").innerHTML = Object.keys(TIPS).map(function (w) {
+      return '<button data-when="' + w + '" aria-pressed="' + (w === when) + '">' + TIPS[w].label + '</button>';
+    }).join("");
+    document.getElementById("prompt").innerHTML = '<span class="when">' + TIPS[when].when + ' · from ' + esc(S.title) + '</span><span class="pt">' + esc(S.talk[k]) + '</span><span class="tip">' + TIPS[when].tip + '</span>';
+  }
+  document.getElementById("when").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-when]"); if (!b) return; when = b.getAttribute("data-when"); renderPrompt(storiesFor(viewIdx));
+  });
+
+  function renderCards(list) {
+    var done = list.filter(function (x) { return x.p.done; });
+    document.getElementById("cardsSec").style.display = done.length ? "" : "none";
+    document.getElementById("printBtn").style.display = done.length ? "" : "none";
+    document.getElementById("cards").innerHTML = done.map(function (x) {
+      var pick = null;
+      x.S.scenes.forEach(function (sc, i) { if (!pick && sc.type === "choice" && sc.taken != null && x.p.picks[i] != null && x.p.picks[i] !== sc.taken) pick = { sc: sc, i: i }; });
+      if (!pick) x.S.scenes.some(function (sc, i) { if (sc.type === "choice" && x.p.picks[i] != null) { pick = { sc: sc, i: i }; return true; } return false; });
+      if (!pick) return "";
+      var mine = pick.sc.choices[x.p.picks[pick.i]], theirs = pick.sc.taken != null ? pick.sc.choices[pick.sc.taken] : null;
+      var name = (FP.riders().list[viewIdx] || {}).name || "";
+      return '<div class="ask-card"><img src="' + x.S.art + '" alt=""><div><div class="t">Ask ' + esc(name || "me") + ' about ' + esc(x.S.title.replace(/^The /, "the ")) + '!</div>' +
+        '<p style="font-size:17px">I chose “' + esc(mine.label) + '.”' + (theirs ? ' ' + esc(pick.sc.who.replace(/ chose$/, "")) + ' chose “' + esc(theirs.label) + '.”' : '') + '</p></div></div>';
+    }).join("");
+  }
+  document.getElementById("printBtn").onclick = function () { try { window.print(); } catch (e) {} };
+
+  function renderLenses() {
+    document.getElementById("lensList").innerHTML = LENS_ORDER.map(function (k) {
+      var L = LENSES[k]; return '<span style="--ls:' + L.soft + '"><img src="' + L.img + '" alt="">' + esc(L.kid) + ' · ' + esc(L.tok) + '</span>';
+    }).join("");
+  }
+
+  function renderSettings() {
+    var s = FP.settings();
+    var rows = [
+      ["read", "Read aloud", "Reads every line and choice out loud when a screen opens."],
+      ["wide", "Wider letters and spaces", "Wider type and more space between words, on every page."],
+      ["calm", "Calm mode", "No moving pictures, and the scariest pictures (robbers, a wolf) are left out."],
+      ["refs", "Show Bible references", "Adds the key verse (BSB) at the end of each story."]
+    ];
+    var h = rows.map(function (r) {
+      return '<div class="set-line"><div class="lbl"><b>' + r[1] + '</b><span>' + r[2] + '</span></div><button class="switch" data-set="' + r[0] + '" aria-pressed="' + !!s[r[0]] + '" aria-label="' + r[1] + '">' + (s[r[0]] ? 'On' : 'Off') + '</button></div>';
+    }).join("");
+    h += '<div class="set-line"><div class="lbl"><b>Gentle stopping point</b><span>After this many stories in one visit, Pip suggests a break.</span></div><div class="seg-k">' +
+      [[1, "1"], [2, "2"], [3, "3"], [0, "No limit"]].map(function (o) { return '<button data-stop="' + o[0] + '" aria-pressed="' + (s.stop === o[0]) + '">' + o[1] + '</button>'; }).join("") + '</div></div>';
+    document.getElementById("settings").innerHTML = h;
+  }
+  document.getElementById("settings").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-set],[data-stop]"); if (!b) return;
+    if (b.hasAttribute("data-set")) { var k = b.getAttribute("data-set"); FP.setSetting(k, !FP.settings()[k]); }
+    else FP.setSetting("stop", +b.getAttribute("data-stop"));
+    renderSettings();
+  });
+
+  function renderSources() {
+    document.getElementById("sources").innerHTML = STORY_ORDER.map(function (id) {
+      var S = STORIES[id];
+      return '<div class="feature"><img src="' + S.art + '" alt=""><span><b>' + esc(S.title) + '</b>' + esc(S.ref) + ' · <a href="' + S.freescripture + '" rel="noopener">Read it on freescripture.org</a> · <a href="' + S.page + '">Play</a></span></div>';
+    }).join("");
+  }
+
+  var armed = false;
+  document.getElementById("resetBtn").onclick = function () {
+    var b = this;
+    if (!armed) { armed = true; b.textContent = "Tap again to clear"; setTimeout(function () { armed = false; b.textContent = "Clear this player’s stories"; }, 4000); return; }
+    var all = FP.allProgress(); delete all[FP.riderKey(viewIdx)];
+    try { localStorage.setItem("fp_stories", JSON.stringify(all)); } catch (e) {}
+    armed = false; b.textContent = "Cleared"; renderAll();
+  };
+
+  function renderAll() {
+    var list = storiesFor(viewIdx);
+    renderWho(); renderStats(list); renderMoments(list); renderPrompt(list); renderCards(list);
+    renderLenses(); renderSettings(); renderSources();
+  }
+  renderAll();
+})();
+</script>
+</body>
+</html>

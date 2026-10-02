@@ -12,7 +12,7 @@
 <link rel="canonical" href="https://fablepixels.com/word-search.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Crimson+Pro:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Lexend+Exa:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <style>
 .puzzle-area{padding:22px 0 0}
@@ -22,7 +22,7 @@
 .pa-world{display:flex;align-items:center;gap:10px;margin-bottom:3px}
 .pa-sil{width:34px;height:34px;flex-shrink:0;font-size:1.7rem;display:flex;align-items:center;justify-content:center}
 .pa-name{font-size:1.3rem;font-weight:700}
-.pa-flavor{font-family:var(--story);font-style:italic;font-size:.96rem;color:var(--acc-deep);margin-bottom:10px}
+.pa-flavor{font-family:var(--story);font-size:.96rem;color:var(--acc-deep);margin-bottom:10px}
 .diff-row{display:flex;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
 .diff-row .dl{font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
 .bank{border-bottom:1px solid var(--rule);padding:0 0 8px;margin-bottom:8px}
@@ -60,12 +60,7 @@
 .worlds-section{padding:30px 0 0;border-top:1px solid var(--rule);margin-top:28px}
 .ws-title{font-size:1.15rem;font-weight:700;margin-bottom:4px}
 .ws-sub{font-size:.9rem;color:var(--ink2);margin-bottom:14px}
-@media(max-width:600px){
-  .pa-name{font-size:1.18rem}
-  .words{gap:4px 12px}
-  .w{font-size:.94rem;padding:3px 0}
-  .sb,.tool-btn,.new-btn,.hint-btn{min-height:40px}
-}
+@media(max-width:600px){.col{padding-bottom:120px}.bank.sticky{position:fixed;bottom:0;left:0;right:0;z-index:10;margin:0;padding:10px 14px;background:var(--paper);border-top:1px solid var(--rule);border-bottom:none;box-shadow:0 -6px 16px rgba(40,30,10,.12);max-height:32vh;overflow-y:auto}}
 @media(prefers-reduced-motion:reduce){.cell{transition:background .01s}.cell.sealing{animation:none;background:var(--found);color:var(--found-ink);box-shadow:inset 0 0 0 1.5px var(--acc)}.word-flash.show{animation:none}.prog .fill{transition:none}}
 </style>
 </head>
@@ -74,9 +69,8 @@
   <div class="topbar-in">
     <a class="tb-brand" href="index.html"><span class="px-grid" id="pxBrand"></span><span>FablePixels</span></a>
     <nav class="tb-nav">
-      <a class="tb-link" href="index.html">Home</a>
-      <a class="tb-link active" href="word-search.html">Word Search</a>
-      <a class="tb-link" href="crossword.html">Crossword</a>
+      <a class="tb-link" href="index.html">Stories</a>
+      <a class="tb-link active" href="games.html">Games</a>
       <a class="tb-link" href="passport.html">Passport</a>
       <a class="tb-link" href="about.html">About</a>
     </nav>
@@ -156,8 +150,8 @@ document.addEventListener("pointermove",function(e){if(!down)return;var el=docum
 document.addEventListener("pointerup",onUp);
 function buildWords(){var s=puzzle.words.slice().sort();wordsEl.innerHTML="";for(var i=0;i<s.length;i++){var w=s[i],e=document.createElement("span");e.className="w"+(found.has(w)?" found":"");e.dataset.word=w;e.innerHTML='<span class="wl">'+w+'</span><span class="wc2">'+w.length+'</span>';wordsEl.appendChild(e)}}
 function hint(){var u=puzzle.words.filter(function(w){return!found.has(w)});if(!u.length)return;var c=puzzle.placements[u[0]];if(!c||!c.length)return;var el=cellEl(c[0]);if(!el)return;el.style.transition="background .15s";el.style.background=WORLDS[world].acc;setTimeout(function(){el.style.background="";setTimeout(function(){el.style.transition=""},200)},800)}
-function checkDone(){if(puzzle.words.length>0&&found.size===puzzle.words.length){if(typeof fpStamp==="function")fpStamp(world,"word-search");setTimeout(function(){dlineEl.textContent=WORLDS[world].lines[Math.floor(Math.random()*WORLDS[world].lines.length)];doneEl.classList.add("show");field.confetti([WORLDS[world].acc,WORLDS[world].accSoft,"#f5efe0","#e9c46a"]);setTimeout(function(){field.confetti([WORLDS[world].acc,WORLDS[world].accSoft,"#f5efe0"])},650)},500)}}
-function build(){counters[world]=counters[world]||1;puzzle=generate(world,diff,counters[world]);found.clear();pending=null;down=false;dragged=false;sel=[];doneEl.classList.remove("show");field.clear();flashEl.classList.remove("show");flashEl.textContent="";gridEl.style.setProperty("--fm",fm);document.getElementById("paMeta").textContent=diff.charAt(0).toUpperCase()+diff.slice(1)+" \u00b7 #"+counters[world];render();buildWords();prog();save()}
+function checkDone(){if(puzzle.words.length>0&&found.size===puzzle.words.length){setTimeout(function(){dlineEl.textContent=WORLDS[world].lines[Math.floor(Math.random()*WORLDS[world].lines.length)];doneEl.classList.add("show");field.confetti([WORLDS[world].acc,WORLDS[world].accSoft,"#f5efe0","#e9c46a"]);setTimeout(function(){field.confetti([WORLDS[world].acc,WORLDS[world].accSoft,"#f5efe0"])},650)},500)}}
+function build(){counters[world]=counters[world]||1;puzzle=generate(world,diff,counters[world]);found.clear();pending=null;down=false;dragged=false;sel=[];doneEl.classList.remove("show");field.clear();flashEl.classList.remove("show");flashEl.textContent="";gridEl.style.setProperty("--fm",fm);document.getElementById("paMeta").textContent=diff.charAt(0).toUpperCase()+diff.slice(1)+" \u00b7 #"+counters[world];render();buildWords();prog();save();if(window.innerWidth<=600)document.getElementById("bankWrap").classList.add("sticky")}
 function setActive(id,attr,val){var b=document.querySelectorAll("#"+id+" .sb");for(var i=0;i<b.length;i++)b[i].classList.toggle("active",b[i].dataset[attr]===String(val))}
 document.getElementById("diffSeg").addEventListener("click",function(e){var b=e.target.closest(".sb");if(!b)return;diff=b.dataset.diff;setActive("diffSeg","diff",diff);build()});
 document.getElementById("sizeSeg").addEventListener("click",function(e){var b=e.target.closest(".sb");if(!b)return;fm=parseFloat(b.dataset.size);setActive("sizeSeg","size",b.dataset.size);gridEl.style.setProperty("--fm",fm);save()});
@@ -169,13 +163,6 @@ buildPixelBrand(document.getElementById("pxBrand"));
 setActive("diffSeg","diff",diff);setActive("sizeSeg","size",fm.toFixed(2));
 skin();buildWorldCards();build();
 </script>
-<div class="tabbar-spacer"></div>
-<nav class="tabbar" aria-label="Primary">
-  <a class="tab" href="index.html"><span class="tab-ico" aria-hidden="true">🏠</span><span class="tab-lbl">Home</span></a>
-  <a class="tab active" href="word-search.html" aria-current="page"><span class="tab-ico" aria-hidden="true">🔍</span><span class="tab-lbl">Search</span></a>
-  <a class="tab" href="crossword.html"><span class="tab-ico" aria-hidden="true">✏️</span><span class="tab-lbl">Crossword</span></a>
-  <a class="tab" href="passport.html"><span class="tab-ico" aria-hidden="true">📖</span><span class="tab-lbl">Passport</span></a>
-  <a class="tab" href="about.html"><span class="tab-ico" aria-hidden="true">ℹ️</span><span class="tab-lbl">About</span></a>
-</nav>
+<script src="story-kit.js"></script>
 </body>
 </html>

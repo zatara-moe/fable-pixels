@@ -14,13 +14,14 @@
 <link rel="canonical" href="https://fablepixels.com/passport.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Crimson+Pro:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Lexend+Exa:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="stories.css">
 <style>
 .pp-hero{text-align:center;padding:36px 0 6px}
 .pp-hero .motif{font-size:2.4rem;margin-bottom:6px}
 .pp-hero h1{font-size:1.9rem;font-weight:700;letter-spacing:-.01em;margin-bottom:8px}
-.pp-hero .sub{font-family:var(--story);font-style:italic;font-size:1.12rem;color:var(--ink2);max-width:40ch;margin:0 auto 4px}
+.pp-hero .sub{font-family:var(--story);font-size:1.12rem;color:var(--ink2);max-width:40ch;margin:0 auto 4px}
 .pp-count{display:inline-block;margin-top:12px;font-size:.82rem;font-weight:700;letter-spacing:.04em;color:var(--ink2);background:var(--paper2);border:1px solid var(--rule);padding:7px 16px;border-radius:30px}
 
 /* the passport book */
@@ -40,7 +41,7 @@
 /* locked: faint dashed placeholder */
 .pp-stamp.locked .pp-disc{border:2px dashed var(--rule);color:var(--ink3);filter:grayscale(1);opacity:.5;font-size:1.3rem}
 .pp-stamp.locked{opacity:.86}
-.pp-arch{font-family:var(--story);font-style:italic;font-size:.92rem;font-weight:600;line-height:1.15;color:var(--ink)}
+.pp-arch{font-family:var(--story);font-size:.92rem;font-weight:600;line-height:1.15;color:var(--ink)}
 .pp-stamp.locked .pp-arch{color:var(--ink3);font-weight:400;font-style:normal}
 .pp-char{font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
 .pp-cta{font-size:.7rem;font-weight:700;color:var(--s-acc,#8a6220);margin-top:2px}
@@ -59,7 +60,7 @@
 .pp-win{display:none;text-align:center;background:var(--paper2);border:1px solid var(--rule);border-radius:14px;padding:20px 18px;margin:20px 0 0}
 .pp-win.show{display:block;animation:fade .5s ease}
 .pp-win .we{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--ink3);margin-bottom:6px}
-.pp-win .wl{font-family:var(--story);font-style:italic;font-size:1.3rem;color:var(--ink);max-width:32ch;margin:0 auto;line-height:1.4}
+.pp-win .wl{font-family:var(--story);font-size:1.3rem;color:var(--ink);max-width:32ch;margin:0 auto;line-height:1.4}
 @media(prefers-reduced-motion:reduce){.pp-stamp:hover{transform:none}.pp-win.show{animation:none}}
 </style>
 </head>
@@ -68,9 +69,8 @@
   <div class="topbar-in">
     <a class="tb-brand" href="index.html"><span class="px-grid" id="pxBrand"></span><span>FablePixels</span></a>
     <nav class="tb-nav">
-      <a class="tb-link" href="index.html">Home</a>
-      <a class="tb-link" href="word-search.html">Word Search</a>
-      <a class="tb-link" href="crossword.html">Crossword</a>
+      <a class="tb-link" href="index.html">Stories</a>
+      <a class="tb-link" href="games.html">Games</a>
       <a class="tb-link active" href="passport.html">Passport</a>
       <a class="tb-link" href="about.html">About</a>
     </nav>
@@ -93,6 +93,12 @@
   <section class="pp-book">
     <div class="pp-grid" id="ppGrid"></div>
     <p class="pp-note" id="ppNote"></p>
+  </section>
+
+  <section class="pp-explore">
+    <div class="ws-title">Story stamps</div>
+    <div class="ws-sub">Finish a Bible story to collect its stamp.</div>
+    <div class="badge-row" id="storyStamps" style="margin-top:12px"></div>
   </section>
 
   <section class="pp-explore">
@@ -142,7 +148,7 @@ buildPixelBrand(document.getElementById("pxBrand"));
     if(got)earned++;
     var a=document.createElement("a");
     a.className="pp-stamp "+(got?"got":"locked");
-    a.href=(got?"word-search.html?world="+key:key2slug(key)+"-word-search.html");
+    a.href="word-search.html?world="+key;
     a.style.setProperty("--s-acc",w.acc);
     a.style.setProperty("--s-soft",w.accSoft);
     a.innerHTML=
@@ -171,7 +177,7 @@ buildPixelBrand(document.getElementById("pxBrand"));
     var w=WORLDS[key];
     var c=document.createElement("a");
     c.className="wc";
-    c.href=key2slug(key)+"-word-search.html";
+    c.href="word-search.html?world="+key;
     c.style.setProperty("--wc-accent",w.acc);
     c.innerHTML='<span class="wc-sil">'+w.motif+'</span>'+
       '<span class="wc-text"><span class="wc-name">'+w.name+'</span>'+
@@ -187,13 +193,16 @@ buildPixelBrand(document.getElementById("pxBrand"));
   }
 })();
 </script>
-<div class="tabbar-spacer"></div>
-<nav class="tabbar" aria-label="Primary">
-  <a class="tab" href="index.html"><span class="tab-ico" aria-hidden="true">🏠</span><span class="tab-lbl">Home</span></a>
-  <a class="tab" href="word-search.html"><span class="tab-ico" aria-hidden="true">🔍</span><span class="tab-lbl">Search</span></a>
-  <a class="tab" href="crossword.html"><span class="tab-ico" aria-hidden="true">✏️</span><span class="tab-lbl">Crossword</span></a>
-  <a class="tab active" href="passport.html" aria-current="page"><span class="tab-ico" aria-hidden="true">📖</span><span class="tab-lbl">Passport</span></a>
-  <a class="tab" href="about.html"><span class="tab-ico" aria-hidden="true">ℹ️</span><span class="tab-lbl">About</span></a>
-</nav>
+<script src="stories.js"></script>
+<script src="story-kit.js"></script>
+<script>
+(function(){
+  var r=FP.riders(),box=document.getElementById("storyStamps");if(!box)return;
+  box.innerHTML=STORY_ORDER.map(function(id){
+    var S=STORIES[id],p=FP.progress(id,r.active),got=p&&p.done;
+    return '<a class="badge-k'+(got?'':' none')+'" href="'+S.page+'" style="text-decoration:none;color:inherit"><img src="'+S.art+'" alt=""><span><span class="bn">'+FP.esc(S.title)+'</span><br><span class="bc">'+(got?'Stamp collected':(p?'In progress':'Not yet played'))+'</span></span></a>';
+  }).join("");
+})();
+</script>
 </body>
 </html>

@@ -2,8 +2,8 @@
    FABLEPIXELS — SHARED STYLES
    ============================================================ */
 :root{
-  --body:'Atkinson Hyperlegible',system-ui,sans-serif;
-  --story:'Crimson Pro',Georgia,serif;
+  --body:'Lexend',system-ui,sans-serif;
+  --story:'Lexend',system-ui,sans-serif;
   --ink:#2c2620;--ink2:#6f6557;--ink3:#a09484;
   --rule:#ddd2bf;--paper:#faf5ec;--paper2:#f3ece0;--page:#ece5d8;
   --acc:var(--w-acc,#b5832e);--acc-deep:var(--w-acc-deep,#8a6220);--acc-soft:var(--w-acc-soft,#f0e1c2);
@@ -45,7 +45,7 @@ body{font-family:var(--body);background:var(--page);color:var(--ink);min-height:
 .wc-text{flex:1;min-width:0}
 .wc-name{font-size:1.05rem;font-weight:700;line-height:1.15}
 .wc-tag{font-size:.78rem;color:var(--ink3)}
-.wc-flavor{font-family:var(--story);font-style:italic;font-size:.88rem;color:var(--ink2);line-height:1.3;margin-top:3px}
+.wc-flavor{font-family:var(--story);font-size:.88rem;color:var(--ink2);line-height:1.3;margin-top:3px}
 .wc-arrow{font-size:1.1rem;color:var(--ink3);flex-shrink:0;transition:transform .12s}
 .wc:hover .wc-arrow{transform:translateX(3px)}
 
@@ -62,48 +62,14 @@ body{font-family:var(--body);background:var(--page);color:var(--ink);min-height:
 .done.show{display:block;animation:fade .5s ease}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 .done .eyebrow{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--acc-deep);opacity:.8;margin-bottom:5px}
-.done .dline{font-family:var(--story);font-style:italic;font-size:1.3rem;color:var(--ink);max-width:30ch;line-height:1.4;margin:0 auto 12px}
+.done .dline{font-family:var(--story);font-size:1.3rem;color:var(--ink);max-width:30ch;line-height:1.4;margin:0 auto 12px}
 .done .next-btn{font-family:var(--body);font-weight:700;font-size:.92rem;background:var(--acc);color:#fff;border:none;padding:10px 22px;border-radius:6px;cursor:pointer}
 .done .next-btn:hover{background:var(--acc-deep)}
 
 /* footer */
 .foot{text-align:center;padding:28px 0 40px;font-size:.82rem;color:var(--ink3);line-height:1.6}
-.foot .fline{font-family:var(--story);font-style:italic;font-size:.98rem;color:var(--ink2);margin-bottom:5px}
+.foot .fline{font-family:var(--story);font-size:.98rem;color:var(--ink2);margin-bottom:5px}
 .foot a{color:var(--ink2)}
-
-/* ============================================================
-   MOBILE BOTTOM TAB BAR — primary nav on phones.
-   Hidden on tablet/desktop (top nav takes over there).
-   ============================================================ */
-.tabbar{display:none}
-.tabbar-spacer{display:none}
-@media(max-width:640px){
-  /* top nav links collapse on phone; brand stays put */
-  .tb-nav{display:none}
-  .topbar-in{justify-content:center}
-
-  .tabbar{
-    display:flex;position:fixed;bottom:0;left:0;right:0;z-index:60;
-    background:rgba(250,245,236,.96);backdrop-filter:blur(10px);
-    border-top:1px solid var(--rule);
-    padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));
-    box-shadow:0 -4px 16px -8px rgba(40,30,10,.18)}
-  .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-    min-height:52px;padding:5px 2px;border-radius:10px;
-    text-decoration:none;color:var(--ink3);font-family:var(--body);
-    -webkit-tap-highlight-color:transparent;transition:color .14s,background .14s}
-  .tab:active{background:var(--paper2)}
-  .tab-ico{font-size:1.18rem;line-height:1;width:24px;height:24px;display:flex;align-items:center;justify-content:center}
-  .tab-lbl{font-size:.62rem;font-weight:700;letter-spacing:.01em}
-  .tab.active{color:var(--ink)}
-  .tab.active .tab-ico{position:relative}
-  .tab.active .tab-ico::after{content:"";position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);
-    width:5px;height:5px;border-radius:50%;background:var(--acc,#b5832e)}
-
-  /* clear the tab bar so nothing hides behind it */
-  .tabbar-spacer{display:block;height:calc(64px + env(safe-area-inset-bottom,0px))}
-  .foot{padding-bottom:14px}
-}
 
 @media(max-width:560px){.col{padding:0 14px}}
 @media(prefers-reduced-motion:reduce){
@@ -111,6 +77,16 @@ body{font-family:var(--body);background:var(--page);color:var(--ink);min-height:
   .px-grid span{animation:none;opacity:.55}
   body{transition:none}.done.show{animation:none}
   .wc:hover{transform:none}
-  .tab,.tab:active{transition:none}
 }
 
+
+/* readability settings shared by every page (set in the grown-ups corner, applied by story-kit.js) */
+body{letter-spacing:.01em;line-height:1.5}
+html.fp-wide body{font-family:'Lexend Exa','Lexend',system-ui,sans-serif;letter-spacing:.03em;word-spacing:.16em}
+html.fp-calm *,html.fp-calm *::before,html.fp-calm *::after{animation:none !important;transition:none !important}
+/* nav: scroll sideways on narrow screens instead of overflowing */
+.tb-nav{min-width:0;overflow-x:auto;scrollbar-width:none}
+.tb-nav::-webkit-scrollbar{display:none}
+.tb-link{white-space:nowrap}
+.tb-brand{flex-shrink:0}
+@media(max-width:560px){.tb-link{padding:6px 8px}.tb-brand span:last-child{display:none}}

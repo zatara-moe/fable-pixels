@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Free Word Search &amp; Crossword Puzzles for Classic Stories | Fable Pixels</title>
+<meta name="description" content="Free word search and crossword puzzles starring Winnie the Pooh, Alice in Wonderland, the Wizard of Oz, Sherlock Holmes, Aesop's Fables and Bible stories. A new daily puzzle, a passport of stamps to collect, no sign-ups, no ads.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="FablePixels — Free Classic Puzzle Book">
+<meta property="og:description" content="Free word search and crossword puzzles starring the classic characters you already love. Collect a stamp for every story. A new puzzle every day.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fablepixels.com/games.html">
+<meta property="og:image" content="https://fablepixels.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://fablepixels.com/games.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Lexend+Exa:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"FablePixels","url":"https://fablepixels.com/games.html","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free word search and crossword puzzles starring classic public-domain characters. A new daily puzzle, a passport of stamps to collect, designed for accessibility."}
+</script>
+<style>
+/* ---- HERO ---- */
+.hero{text-align:center;padding:38px 0 6px}
+.hero-brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:6px}
+.hero-brand .px-grid{grid-template-columns:repeat(3,9px)}
+.hero-brand .px-grid span{width:9px;height:9px}
+.hero-brand .name{font-size:2rem;font-weight:700;letter-spacing:-.01em}
+.hero-tag{font-family:var(--story);font-size:1.2rem;color:var(--ink2);margin-bottom:14px}
+.hero-px-row{display:flex;justify-content:center;gap:5px;margin-bottom:14px}
+.hero-px-row span{width:8px;height:8px;border-radius:2px;animation:pfade var(--d,2s) var(--dl,0s) ease-in-out infinite alternate}
+@keyframes pfade{from{opacity:.18;transform:scaleY(.5)}to{opacity:1;transform:scaleY(1.4)}}
+.hero-note{font-size:.92rem;color:var(--ink3)}
+
+/* ---- RIDERS (who's playing) ---- */
+.riders{margin:22px 0 0}
+.riders-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;gap:10px}
+.riders-head h2{font-size:1.15rem;font-weight:700}
+.riders-head .rh-sub{font-size:.8rem;color:var(--ink3)}
+.rider-row{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.rider{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:76px;padding:11px 12px 9px;
+  background:#fff;border:2px solid var(--rule);border-radius:14px;cursor:pointer;font-family:var(--body);box-shadow:0 2px 8px -4px rgba(0,0,0,.08);transition:transform .14s,border-color .14s,box-shadow .14s}
+.rider:hover{transform:translateY(-2px)}
+.rider.on{border-color:var(--r-c,#b5832e);box-shadow:0 8px 18px -8px rgba(0,0,0,.16)}
+.rider .av{font-size:1.9rem;line-height:1}
+.rider.on .av{animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.rider .rn{font-weight:700;font-size:.84rem}
+.rider .rc{font-size:.66rem;font-weight:700;color:var(--ink3);letter-spacing:.04em}
+.rider-add{justify-content:center;border-style:dashed;color:var(--ink3);background:transparent;box-shadow:none}
+.rider-add .av{font-size:1.5rem;font-weight:400}
+.av-pick{display:flex;gap:7px;align-items:center;padding:9px 11px;background:#fff;border:1px solid var(--rule);border-radius:14px;flex-wrap:wrap;box-shadow:0 2px 8px -4px rgba(0,0,0,.08)}
+.av-opt{width:42px;height:42px;font-size:1.4rem;border:2px solid var(--rule);border-radius:10px;background:var(--paper2);cursor:pointer;transition:.14s}
+.av-opt:hover{transform:scale(1.08)}
+.av-x{width:32px;height:32px;border:none;border-radius:50%;background:var(--paper2);color:var(--ink3);cursor:pointer;font-size:.8rem}
+
+/* ---- RESUME bookmark ---- */
+.resume{display:none;background:#fff;border:1px solid var(--rule);border-left:4px solid var(--r-acc,#b5832e);border-radius:0 12px 12px 0;padding:13px 16px;margin:18px 0 0;align-items:center;gap:14px;text-decoration:none;color:var(--ink);box-shadow:0 2px 8px -4px rgba(0,0,0,.08)}
+.resume.show{display:flex}
+.resume .r-motif{font-size:1.7rem;flex-shrink:0}
+.resume .r-text{flex:1;min-width:0}
+.resume .r-label{display:block;font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.resume .r-name{font-size:1.02rem;font-weight:700}
+.resume .r-arrow{font-size:1.3rem;color:var(--ink3)}
+
+/* ---- FEATURED daily ---- */
+.featured{display:block;margin:22px 0 0;border-radius:16px;overflow:hidden;position:relative;border:1px solid var(--rule);box-shadow:0 6px 24px -10px rgba(60,45,20,.2);text-decoration:none}
+.featured-top{padding:22px 22px 20px;background:var(--f-soft,#FFF3D6)}
+.featured-badge{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--f-acc,#D4940E);color:#fff;padding:4px 11px;border-radius:5px;margin-bottom:14px}
+.featured-motif{font-size:3.2rem;line-height:1;margin-bottom:8px}
+.featured-name{font-size:1.7rem;font-weight:700;line-height:1.1;margin-bottom:3px;color:#2c2620}
+.featured-tag{font-size:.92rem;opacity:.7;margin-bottom:10px;color:#2c2620}
+.featured-flavor{font-family:var(--story);font-size:1.15rem;line-height:1.4;max-width:32ch;color:#2c2620;opacity:.9}
+.featured-cta{display:block;background:#fff;padding:15px 22px;text-align:center;font-weight:700;font-size:1rem;color:var(--f-deep,#8A6200);border-top:1px solid rgba(0,0,0,.06)}
+.featured-cta:hover{background:#fffdf8}
+
+/* ---- PASSPORT strip (mini, on home) ---- */
+.pp-strip{margin:30px 0 0;background:#fff;border:1px solid var(--rule);border-radius:16px;padding:18px 18px 16px;box-shadow:0 2px 10px -6px rgba(0,0,0,.1)}
+.pp-strip-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;gap:10px}
+.pp-strip-head h2{font-size:1.1rem;font-weight:700;display:flex;align-items:center;gap:7px}
+.pp-strip-head .av{font-size:1.2rem}
+.pp-strip-head a{font-size:.8rem;font-weight:700;color:var(--ink2);text-decoration:none}
+.pp-strip-head a:hover{text-decoration:underline}
+.pp-mini{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}
+@media(max-width:460px){.pp-mini{grid-template-columns:repeat(3,1fr)}}
+.pp-m{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none}
+.pp-m .disc{width:46px;height:46px;display:flex;align-items:center;justify-content:center;border-radius:11px;font-size:1.4rem}
+.pp-m.got .disc{background:var(--m-soft);border:2px solid var(--m-acc);box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 3px var(--m-acc);transform:rotate(-4deg)}
+.pp-m.locked .disc{border:2px dashed var(--rule);color:var(--ink3);filter:grayscale(1);opacity:.5;font-size:1rem}
+.pp-m .ml{font-size:.6rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink3);text-align:center;line-height:1.2}
+
+/* ---- WORLDS as tilt cards ---- */
+.cast-section{padding:34px 0 0}
+.cast-head{text-align:center;margin-bottom:18px}
+.cast-title{font-size:1.4rem;font-weight:700;margin-bottom:4px}
+.cast-sub{font-size:.95rem;color:var(--ink2)}
+.cast-grid{display:grid;gap:14px}
+@media(min-width:560px){.cast-grid{grid-template-columns:1fr 1fr}}
+.tilt{perspective:900px}
+.tilt-inner{position:relative;background:#fff;border:1px solid var(--rule);border-left:5px solid var(--t-acc,#ccc);border-radius:0 14px 14px 0;
+  padding:18px 18px 15px;cursor:pointer;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;min-height:140px;overflow:hidden;
+  transform:rotateX(var(--rx,0)) rotateY(var(--ry,0));transform-style:preserve-3d;
+  transition:transform 130ms ease,box-shadow .2s ease;box-shadow:0 2px 8px -4px rgba(0,0,0,.07)}
+.tilt.on .tilt-inner{box-shadow:0 18px 34px -16px rgba(0,0,0,.22)}
+.tilt-glare{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;mix-blend-mode:overlay;
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.8),transparent 46%)}
+.tilt.on .tilt-glare{opacity:.85}
+.cc-motif{font-size:2.4rem;line-height:1;margin-bottom:8px;transform:translateZ(28px)}
+.cc-name{font-size:1.15rem;font-weight:700;line-height:1.15;transform:translateZ(20px)}
+.cc-tag{font-size:.78rem;color:var(--ink3);margin-bottom:6px;transform:translateZ(16px)}
+.cc-flavor{font-family:var(--story);font-size:.95rem;color:var(--ink2);line-height:1.35;margin-top:auto;transform:translateZ(12px)}
+.cc-foot{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:9px;border-top:1px solid var(--rule);transform:translateZ(10px)}
+.cc-stamp{font-size:.66rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.cc-stamp.earned{color:var(--t-acc)}
+.cc-stamp.unearned{color:var(--ink3)}
+.cc-go{font-size:.8rem;font-weight:700;color:var(--t-acc)}
+
+/* ---- two games ---- */
+.games{padding:32px 0 0;text-align:center}
+.games-title{font-size:1.15rem;font-weight:700;margin-bottom:4px}
+.games-sub{font-size:.92rem;color:var(--ink2);margin-bottom:16px}
+.games-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:460px;margin:0 auto}
+.game-card{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:18px 14px;text-decoration:none;color:var(--ink);transition:transform .12s,box-shadow .12s;box-shadow:0 2px 8px -4px rgba(0,0,0,.06)}
+.game-card:hover{transform:translateY(-3px);box-shadow:0 10px 22px -10px rgba(0,0,0,.14)}
+.game-card .gc-icon{font-size:1.6rem;margin-bottom:6px}
+.game-card .gc-name{font-size:1.02rem;font-weight:700}
+.game-card .gc-desc{font-size:.8rem;color:var(--ink3);margin-top:2px;line-height:1.4}
+
+@media(max-width:560px){.hero{padding:28px 0 6px}.hero-brand .name{font-size:1.7rem}.featured-name{font-size:1.5rem}}
+@media(prefers-reduced-motion:reduce){
+  .hero-px-row span{animation:none;opacity:.6}
+  .rider:hover,.game-card:hover,.resume:hover{transform:none}
+  .rider.on .av{animation:none}
+  .tilt-inner{transform:none !important}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="tb-brand" href="index.html"><span class="px-grid" id="pxBrand"></span><span>FablePixels</span></a>
+    <nav class="tb-nav">
+      <a class="tb-link" href="index.html">Stories</a>
+      <a class="tb-link active" href="games.html">Games</a>
+      <a class="tb-link" href="passport.html">Passport</a>
+      <a class="tb-link" href="about.html">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="col">
+  <section class="hero">
+    <div class="hero-brand">
+      <span class="px-grid" id="pxHero"></span>
+      <span class="name">FablePixels</span>
+    </div>
+    <h1 class="hero-tag">Puzzle games from the stories everyone loves</h1>
+    <div class="hero-px-row" id="pxRow"></div>
+    <p class="hero-note">Free word searches and crosswords. Looking for Bible stories you can play? <a href="index.html">Visit the story library</a>.</p>
+  </section>
+
+  <!-- WHO'S PLAYING -->
+  <section class="riders">
+    <div class="riders-head">
+      <h2>Who's playing today?</h2>
+      <span class="rh-sub">Tap to switch</span>
+    </div>
+    <div class="rider-row" id="riderRow"></div>
+  </section>
+
+  <!-- RESUME -->
+  <a class="resume" id="resume" href="word-search.html">
+    <span class="r-motif" id="rMotif"></span>
+    <span class="r-text"><span class="r-label">Jump back in</span><span class="r-name" id="rName"></span></span>
+    <span class="r-arrow">&rsaquo;</span>
+  </a>
+
+  <!-- FEATURED DAILY -->
+  <a class="featured" id="featured" href="#">
+    <div class="featured-top" id="featuredTop">
+      <span class="featured-badge">Today's puzzle</span>
+      <div class="featured-motif" id="fMotif"></div>
+      <div class="featured-name" id="fName"></div>
+      <div class="featured-tag" id="fTag"></div>
+      <div class="featured-flavor" id="fFlavor"></div>
+    </div>
+    <span class="featured-cta" id="fCta">Play today's puzzle &rarr;</span>
+  </a>
+
+  <!-- PASSPORT STRIP -->
+  <section class="pp-strip">
+    <div class="pp-strip-head">
+      <h2><span class="av" id="ppAv"></span> <span id="ppTitle">Your passport</span></h2>
+      <a href="passport.html">View passport &rsaquo;</a>
+    </div>
+    <div class="pp-mini" id="ppMini"></div>
+  </section>
+
+  <!-- WORLDS (tilt cards) -->
+  <section class="cast-section">
+    <div class="cast-head">
+      <div class="cast-title">Step into a world</div>
+      <div class="cast-sub">Pick a character. Each one is a whole set of puzzles.</div>
+    </div>
+    <div class="cast-grid" id="castGrid"></div>
+  </section>
+
+  <!-- TWO GAMES -->
+  <section class="games">
+    <div class="games-title">Two ways to play</div>
+    <div class="games-sub">Every world works with both.</div>
+    <div class="games-row">
+      <a class="game-card" href="word-search.html"><div class="gc-icon">&#128270;</div><div class="gc-name">Word Search</div><div class="gc-desc">Find the hidden words</div></a>
+      <a class="game-card" href="crossword.html"><div class="gc-icon">&#9999;&#65039;</div><div class="gc-name">Crossword</div><div class="gc-desc">Solve clues that teach a story</div></a>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p class="fline">The classics, pixel by pixel.</p>
+    <p>Free forever. No sign-ups. No ads.<br>A <a href="about.html">Hope for Americans</a> project. Made with care in Flagstaff, Arizona.</p>
+  </footer>
+</main>
+
+<script src="worlds.js"></script>
+<script src="engine.js"></script>
+<script>
+/* ============================================================
+   HOMEPAGE — riders + passport + featured + tilt worlds
+   All data from worlds.js; progress from the shared fp_passport
+   store (same one the games write via fpStamp). No build step.
+   ============================================================ */
+(function(){
+  if(typeof WORLDS==="undefined"){console.error("worlds.js did not load");return;}
+  var keys=Object.keys(WORLDS);
+
+  /* brand marks + hero pixel row */
+  buildPixelBrand(document.getElementById("pxBrand"));
+  buildPixelBrand(document.getElementById("pxHero"));
+  (function(){var row=document.getElementById("pxRow");var C=["#FFBA4A","#A78BFA","#F48FB1","#FFD700","#6EE7B7","#FFBA4A","#A78BFA","#F48FB1","#FFD700","#6EE7B7","#FFBA4A","#A78BFA"];for(var i=0;i<C.length;i++){var s=document.createElement("span");s.style.background=C[i];s.style.setProperty("--d",(1.5+Math.random()*2)+"s");s.style.setProperty("--dl",(i*.09)+"s");row.appendChild(s)}})();
+
+  /* ---------- RIDERS (local, device-only) ---------- */
+  var AVATARS=[
+    {e:"\uD83E\uDD8A",c:"#D4940E"},{e:"\uD83D\uDC22",c:"#2BA868"},{e:"\uD83E\uDD89",c:"#7C5AC8"},
+    {e:"\uD83D\uDC1D",c:"#C79A3A"},{e:"\uD83D\uDC30",c:"#4E6FB5"},{e:"\uD83E\uDD94",c:"#6E9F5B"}
+  ];
+  var NAMES=["Player 1","Player 2","Player 3","Player 4","Player 5","Player 6"];
+  function loadRiders(){try{var r=JSON.parse(localStorage.getItem("fp_riders")||"null");if(r&&r.list&&r.list.length)return r}catch(e){}return{list:[{name:"Player 1",av:0}],active:0}}
+  function saveRiders(r){try{localStorage.setItem("fp_riders",JSON.stringify(r))}catch(e){}}
+  var riders=loadRiders();
+  function activeRider(){return riders.list[riders.active]||riders.list[0]}
+
+  var adding=false;
+  function renderRiders(){
+    var row=document.getElementById("riderRow");row.innerHTML="";
+    riders.list.forEach(function(p,i){
+      var a=AVATARS[p.av],on=i===riders.active;
+      var b=document.createElement("button");
+      b.className="rider"+(on?" on":"");
+      b.style.setProperty("--r-c",a.c);
+      var earned=keys.filter(function(k){return riderEarned(i,k)}).length;
+      b.innerHTML='<span class="av">'+a.e+'</span><span class="rn">'+esc(p.name)+'</span><span class="rc">'+earned+'/'+keys.length+'</span>';
+      b.onclick=function(){riders.active=i;saveRiders(riders);renderAll()};
+      row.appendChild(b);
+    });
+    if(!adding && riders.list.length<6){
+      var add=document.createElement("button");add.className="rider rider-add";
+      add.innerHTML='<span class="av">+</span><span class="rn">Add</span>';
+      add.onclick=function(){adding=true;renderRiders()};
+      row.appendChild(add);
+    }
+    if(adding){
+      var pick=document.createElement("div");pick.className="av-pick";
+      AVATARS.forEach(function(a,idx){
+        if(riders.list.some(function(p){return p.av===idx}))return;
+        var o=document.createElement("button");o.className="av-opt";o.textContent=a.e;
+        o.onclick=function(){riders.list.push({name:NAMES[riders.list.length]||("Player "+(riders.list.length+1)),av:idx});riders.active=riders.list.length-1;adding=false;saveRiders(riders);renderAll()};
+        pick.appendChild(o);
+      });
+      var x=document.createElement("button");x.className="av-x";x.textContent="\u2715";x.onclick=function(){adding=false;renderRiders()};
+      pick.appendChild(x);
+      row.appendChild(pick);
+    }
+  }
+
+  /* per-rider passport: namespaced in fp_passport under rider index.
+     Falls back to the global stamps written by the games for rider 0,
+     so a solo player's existing progress shows up immediately. */
+  function passportData(){try{return JSON.parse(localStorage.getItem("fp_passport")||"{}")}catch(e){return{}}}
+  function riderEarned(idx, worldKey){
+    var p=passportData();
+    // rider 0 inherits any legacy/global stamps from the games
+    if(idx===0 && p[worldKey] && (p[worldKey]["word-search"]||p[worldKey]["crossword"]))return true;
+    var rk="r"+idx;
+    return !!(p[rk] && p[rk][worldKey] && (p[rk][worldKey]["word-search"]||p[rk][worldKey]["crossword"]));
+  }
+
+  /* ---------- RESUME ---------- */
+  (function(){
+    var last=null;try{var sv=JSON.parse(localStorage.getItem("fp_ws")||"{}");if(sv.w&&WORLDS[sv.w])last=sv.w}catch(e){}
+    if(last){var w=WORLDS[last];var r=document.getElementById("resume");r.classList.add("show");r.style.setProperty("--r-acc",w.acc);r.href="word-search.html?world="+last;document.getElementById("rMotif").textContent=w.motif;document.getElementById("rName").textContent=w.name;}
+  })();
+
+  /* ---------- FEATURED daily ---------- */
+  (function(){
+    var dailyN=Math.floor(Date.now()/86400000);
+    var fk=keys[dailyN%keys.length],w=WORLDS[fk];
+    var top=document.getElementById("featuredTop");top.style.setProperty("--f-soft",w.accSoft);
+    var f=document.getElementById("featured");f.style.setProperty("--f-acc",w.acc);
+    var cta=document.getElementById("fCta");cta.style.setProperty("--f-deep",w.accDeep);cta.style.color=w.accDeep;
+    document.getElementById("fMotif").textContent=w.motif;document.getElementById("fName").textContent=w.name;
+    document.getElementById("fTag").textContent=w.tag;document.getElementById("fFlavor").textContent=w.flavor;
+    f.href="word-search.html?world="+fk;
+  })();
+
+  /* ---------- PASSPORT STRIP ---------- */
+  function renderPassportStrip(){
+    var a=AVATARS[activeRider().av];
+    document.getElementById("ppAv").textContent=a.e;
+    document.getElementById("ppTitle").textContent=activeRider().name+"'s passport";
+    var mini=document.getElementById("ppMini");mini.innerHTML="";
+    keys.forEach(function(k){
+      var w=WORLDS[k],got=riderEarned(riders.active,k);
+      var el=document.createElement(got?"a":"span");
+      el.className="pp-m "+(got?"got":"locked");
+      if(got){el.href="word-search.html?world="+k;el.style.setProperty("--m-acc",w.acc);el.style.setProperty("--m-soft",w.accSoft);}
+      el.innerHTML='<span class="disc">'+(got?w.motif:"\u2726")+'</span><span class="ml">'+(got?esc(w.archetype):"Locked")+'</span>';
+      mini.appendChild(el);
+    });
+  }
+
+  /* ---------- WORLDS as tilt cards ---------- */
+  function key2slug(k){var m={pooh:"winnie-the-pooh",alice:"alice-in-wonderland",oz:"wizard-of-oz",sherlock:"sherlock-holmes",aesop:"aesops-fables",bible:"bible-stories"};return m[k]||k;}
+  function renderWorlds(){
+    var grid=document.getElementById("castGrid");grid.innerHTML="";
+    keys.forEach(function(k){
+      var w=WORLDS[k],got=riderEarned(riders.active,k);
+      var wrap=document.createElement("div");wrap.className="tilt";
+      var a=document.createElement("a");a.className="tilt-inner";
+      a.href="word-search.html?world="+k;
+      a.style.setProperty("--t-acc",w.acc);
+      a.innerHTML=
+        '<span class="tilt-glare"></span>'+
+        '<div class="cc-motif">'+w.motif+'</div>'+
+        '<div class="cc-name">'+esc(w.name)+'</div>'+
+        '<div class="cc-tag">'+esc(w.tag)+'</div>'+
+        '<div class="cc-flavor">'+esc(w.flavor)+'</div>'+
+        '<div class="cc-foot"><span class="cc-stamp '+(got?"earned":"unearned")+'">'+(got?"\u2713 "+esc(w.archetype):"Stamp not yet earned")+'</span><span class="cc-go">Play &rarr;</span></div>';
+      wireTilt(wrap,a);
+      wrap.appendChild(a);grid.appendChild(wrap);
+    });
+  }
+  function wireTilt(wrap,inner){
+    if(reducedMotion&&reducedMotion())return;
+    wrap.addEventListener("pointermove",function(e){
+      var r=inner.getBoundingClientRect();
+      var px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+      inner.style.setProperty("--rx",((0.5-py)*12)+"deg");
+      inner.style.setProperty("--ry",((px-0.5)*12)+"deg");
+      inner.style.setProperty("--gx",(px*100)+"%");
+      inner.style.setProperty("--gy",(py*100)+"%");
+      wrap.classList.add("on");
+    });
+    wrap.addEventListener("pointerleave",function(){
+      inner.style.setProperty("--rx","0deg");inner.style.setProperty("--ry","0deg");
+      wrap.classList.remove("on");
+    });
+    wrap.addEventListener("pointerdown",function(){wrap.classList.add("on")});
+  }
+
+  function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+  function renderAll(){renderRiders();renderPassportStrip();renderWorlds();}
+  renderAll();
+})();
+</script>
+<script src="story-kit.js"></script>
+</body>
+</html>
