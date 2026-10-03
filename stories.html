@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>All Interactive Bible Stories for Kids | FablePixels</title>
+<meta name="description" content="Every FablePixels Bible story in one place. Browse by shelf, age or length. Every story is read aloud, dyslexia-friendly and free.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://fablepixels.com/stories.html">
+<meta property="og:title" content="All stories | FablePixels">
+<meta property="og:description" content="Every FablePixels Bible story in one place. Browse by shelf, age or length. Every story is read aloud, dyslexia-friendly and free.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fablepixels.com/stories.html">
+<meta property="og:image" content="https://fablepixels.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#6B4FD8">
+<link rel="apple-touch-icon" href="img/app/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FablePixels">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="stories.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="fpk" data-tab="stories">
+<header class="topbar">
+  <div class="topbar-in" style="max-width:1180px">
+    <a class="tb-brand" href="index.html"><span class="px-grid" id="pxBrand"></span><span>FablePixels</span></a>
+    <nav class="tb-nav">
+      <a class="tb-link" href="index.html">Home</a>
+      <a class="tb-link" href="paths.html">Paths</a>
+      <a class="tb-link" href="stories.html">Stories</a>
+      <a class="tb-link" href="games.html">Play</a>
+      <a class="tb-link" href="me.html">Me</a>
+    </nav>
+  </div>
+</header>
+
+<main class="k-wrap">
+  <div class="hub-head"><img src="img/3d/book.png" alt=""><div><h1>All stories</h1><p>Every story, with lots of ways to find the right one.</p></div></div>
+  <div class="filters">
+    <div class="view-toggle" role="group" aria-label="How to show the stories">
+      <button aria-pressed="true">Shelves</button>
+      <button onclick="location.href='timeline.html'" aria-pressed="false">Bible timeline</button>
+    </div>
+    <div class="chips" id="themes"></div>
+    <div class="chips" id="ages"></div>
+  </div>
+  <div class="shelf" id="shelf"></div>
+
+  <div class="sec-head"><h2>More ways to find a story</h2></div>
+  <div class="path-grid">
+    <a class="path-card" style="--pc:#FFE0E8" href="feelings.html"><span class="top"><img src="img/3d/heart.png" alt=""><span class="n">How are you feeling?</span></span><span class="b">Pick a feeling, and Pip will find stories that fit.</span></a>
+    <a class="path-card" style="--pc:#ECE6F6" href="timeline.html"><span class="top"><img src="img/3d/hourglass.png" alt=""><span class="n">Bible timeline</span></span><span class="b">See where each story fits, from Noah to Easter.</span></a>
+    <a class="path-card" style="--pc:#DFF0EF" href="ways.html"><span class="top"><img src="img/3d/brain.png" alt=""><span class="n">8 ways to know</span></span><span class="b">See it, feel it, trust it… find moments for each way of knowing.</span></a>
+    <a class="path-card" style="--pc:#E0F5D6" href="paths.html"><span class="top"><img src="img/3d/footprints.png" alt=""><span class="n">Paths</span></span><span class="b">Short journeys through stories that belong together.</span></a>
+  </div>
+
+  </main>
+<footer class="site-foot no-print">
+  <div class="sf-in">
+    <div class="sf-brand">
+      <a class="sf-logo" href="index.html"><span class="px-grid sf-px"><span style="background:#F4845F"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span><span style="background:#C99BE0"></span><span style="background:#F4A6C8"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span></span>FablePixels</a>
+      <p>Bible stories you step inside. Free forever. No sign-ups. No ads.</p>
+      <p class="sf-small">A <a href="about.html">Hope for Americans</a> project, made with care in Flagstaff, Arizona.</p>
+    </div>
+    <nav class="sf-col" aria-label="Explore"><b>Explore</b><a href="stories.html">Stories</a><a href="paths.html">Paths</a><a href="games.html">Puzzles and games</a><a href="me.html">My badges</a></nav>
+    <nav class="sf-col" aria-label="For grown-ups"><b>For grown-ups</b><a href="grown-ups.html">Grown-ups corner</a><a href="about.html">About FablePixels</a><a href="privacy.html">Privacy</a><a href="mailto:hello@luthersworld.com">Email us</a></nav>
+    <nav class="sf-col" aria-label="Sister sites"><b>Sister sites</b><a href="https://freescripture.org" rel="noopener" target="_blank">Free Scripture</a><a href="https://luthersworld.com" rel="noopener" target="_blank">Luther’s World</a><a href="https://digitallutheranchurch.com" rel="noopener" target="_blank">Digital Lutheran Church</a></nav>
+  </div>
+</footer>
+
+<script src="engine.js"></script>
+<script src="stories.js"></script>
+<script src="story-kit.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  var esc = FP.esc;
+  if (window.buildPixelBrand) buildPixelBrand(document.getElementById("pxBrand"));
+
+  var theme = "all", age = "all", sel = null;
+  var AGES = [ { id:"all", name:"All ages" }, { id:"little", name:"Little ones (4–6)" }, { id:"short", name:"Short (under 7 min)" }, { id:"older", name:"Older kids (10–12)" } ];
+  function bgFor(t) { var x = THEMES.filter(function (y) { return y.id === t; })[0]; return x && x.bg ? x.bg : "#EDE7FF"; }
+  function fits(S) {
+    if (theme !== "all" && S.theme !== theme) return false;
+    if (age === "little") return S.ages && S.ages[0] <= 4;
+    if (age === "short") return S.minutes < 7;
+    if (age === "older") return S.ages && S.ages[1] >= 11;
+    return true;
+  }
+  function renderThemes() {
+    document.getElementById("themes").innerHTML = THEMES.map(function (t) {
+      return '<button class="chip-k" data-theme="' + t.id + '" aria-pressed="' + (theme === t.id) + '"><img src="' + t.img + '" alt=""><span>' + esc(t.name) + '</span></button>';
+    }).join("");
+    document.getElementById("ages").innerHTML = AGES.map(function (a) {
+      return '<button class="chip-k" data-age="' + a.id + '" aria-pressed="' + (age === a.id) + '" style="padding-left:18px"><span>' + esc(a.name) + '</span></button>';
+    }).join("");
+  }
+  document.getElementById("themes").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-theme]"); if (!b) return;
+    theme = b.getAttribute("data-theme"); sel = null; FP.say(b.textContent); renderThemes(); renderShelf();
+  });
+  document.getElementById("ages").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-age]"); if (!b) return;
+    age = b.getAttribute("data-age"); sel = null; FP.say(b.textContent); renderThemes(); renderShelf();
+  });
+  function renderShelf() {
+    var h = "";
+    shelfOrder().forEach(function (id) {
+      var S = STORIES[id]; if (!fits(S)) return;
+      var p = FP.progress(id), tag = p ? (p.done ? '<span class="tag played">Played</span>' : '<span class="tag prog">In progress</span>') : '<span class="tag">New</span>';
+      var choices = S.scenes.filter(function (x) { return x.type === "choice"; }).length;
+      h += '<div class="card-k' + (sel === id ? ' sel' : '') + '"><button class="pick" data-story="' + id + '" aria-label="' + esc(S.title + '. ' + S.q) + '">' +
+        '<span class="art" style="background:' + bgFor(S.theme) + '"><img src="' + S.art + '" alt="">' + tag + '</span>' +
+        '<span class="t">' + esc(S.title) + '</span><span class="q">' + esc(S.q) + '</span><span class="meta">' + choices + ' choices · ' + S.minutes + ' min · Ages ' + S.ages[0] + '–' + S.ages[1] + '</span></button>' +
+        (sel === id ? '<div class="act k-rise"><a class="btn-main" href="' + S.page + '">Play</a></div>' : '') + '</div>';
+    });
+    COMING_SOON.forEach(function (c) {
+      if (theme !== "all" && c.theme !== theme) return;
+      h += '<div class="card-k"><div class="pick"><span class="art" style="background:' + bgFor(c.theme) + '"><img src="' + c.art + '" alt=""><span class="tag">Coming soon</span></span><span class="t">' + esc(c.title) + '</span><span class="q">' + esc(c.q) + '</span></div></div>';
+    });
+    document.getElementById("shelf").innerHTML = h || '<p style="font-size:18px">No stories match yet. Try another shelf!</p>';
+  }
+  document.getElementById("shelf").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-story]"); if (!b) return;
+    var id = b.getAttribute("data-story");
+    if (sel === id) { location.href = STORIES[id].page; return; }
+    sel = id; renderShelf(); FP.say(STORIES[id].title + ". " + STORIES[id].q);
+  });
+  var mt = /[?&]theme=([a-z]+)/.exec(location.search); if (mt) theme = mt[1];
+  renderThemes(); renderShelf();
+
+})();
+</script>
+</body>
+</html>

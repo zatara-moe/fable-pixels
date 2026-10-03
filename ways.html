@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>8 Ways of Knowing for Kids (Theory of Knowledge) | FablePixels</title>
+<meta name="description" content="See it, remember it, think it through, name it, feel it, trust it, imagine it, gut feeling: explore the 8 ways of knowing through Bible stories.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://fablepixels.com/ways.html">
+<meta property="og:title" content="8 ways to know | FablePixels">
+<meta property="og:description" content="See it, remember it, think it through, name it, feel it, trust it, imagine it, gut feeling: explore the 8 ways of knowing through Bible stories.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fablepixels.com/ways.html">
+<meta property="og:image" content="https://fablepixels.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#6B4FD8">
+<link rel="apple-touch-icon" href="img/app/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FablePixels">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="stories.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="fpk" data-tab="stories">
+<header class="topbar">
+  <div class="topbar-in" style="max-width:1180px">
+    <a class="tb-brand" href="index.html"><span class="px-grid" id="pxBrand"></span><span>FablePixels</span></a>
+    <nav class="tb-nav">
+      <a class="tb-link" href="index.html">Home</a>
+      <a class="tb-link" href="paths.html">Paths</a>
+      <a class="tb-link" href="stories.html">Stories</a>
+      <a class="tb-link" href="games.html">Play</a>
+      <a class="tb-link" href="me.html">Me</a>
+    </nav>
+  </div>
+</header>
+
+<main class="k-wrap">
+  <div class="hub-head"><img src="img/3d/brain.png" alt=""><div><h1>8 ways to know</h1><p>How do we know what’s true? Each way of knowing shows you something, and each one can miss something. Using more than one helps you see more.</p></div></div>
+  <div class="way-grid" id="lensGrid" style="margin-top:16px"></div>
+  <div id="lensMoments"></div>
+
+  </main>
+<footer class="site-foot no-print">
+  <div class="sf-in">
+    <div class="sf-brand">
+      <a class="sf-logo" href="index.html"><span class="px-grid sf-px"><span style="background:#F4845F"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span><span style="background:#C99BE0"></span><span style="background:#F4A6C8"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span></span>FablePixels</a>
+      <p>Bible stories you step inside. Free forever. No sign-ups. No ads.</p>
+      <p class="sf-small">A <a href="about.html">Hope for Americans</a> project, made with care in Flagstaff, Arizona.</p>
+    </div>
+    <nav class="sf-col" aria-label="Explore"><b>Explore</b><a href="stories.html">Stories</a><a href="paths.html">Paths</a><a href="games.html">Puzzles and games</a><a href="me.html">My badges</a></nav>
+    <nav class="sf-col" aria-label="For grown-ups"><b>For grown-ups</b><a href="grown-ups.html">Grown-ups corner</a><a href="about.html">About FablePixels</a><a href="privacy.html">Privacy</a><a href="mailto:hello@luthersworld.com">Email us</a></nav>
+    <nav class="sf-col" aria-label="Sister sites"><b>Sister sites</b><a href="https://freescripture.org" rel="noopener" target="_blank">Free Scripture</a><a href="https://luthersworld.com" rel="noopener" target="_blank">Luther’s World</a><a href="https://digitallutheranchurch.com" rel="noopener" target="_blank">Digital Lutheran Church</a></nav>
+  </div>
+</footer>
+
+<script src="engine.js"></script>
+<script src="stories.js"></script>
+<script src="story-kit.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  var esc = FP.esc;
+  if (window.buildPixelBrand) buildPixelBrand(document.getElementById("pxBrand"));
+
+  var week = Math.floor(Date.now() / (7 * 86400000)), wk = LENS_ORDER[week % LENS_ORDER.length];
+  var cur = (location.hash || "").replace("#", "") || wk;
+  var moments = {};
+  LENS_ORDER.forEach(function (k) { moments[k] = []; });
+  STORY_ORDER.forEach(function (id) {
+    STORIES[id].scenes.forEach(function (sc, i) {
+      (sc.lenses || []).forEach(function (l) { if (moments[l.k]) moments[l.k].push({ id: id, i: i, shows: l.shows, misses: l.misses }); });
+    });
+  });
+  function render() {
+    document.getElementById("lensGrid").innerHTML = LENS_ORDER.map(function (k) {
+      var L = LENSES[k];
+      return '<button class="way-card' + (k === cur ? ' lens-now' : '') + '" data-lens="' + k + '" aria-pressed="' + (k === cur) + '" style="--ls:' + L.soft + ';--lc:' + L.color + ';text-align:left;cursor:pointer;font:inherit">' +
+        '<span class="top"><img src="' + L.img + '" alt=""><span><span class="n">' + esc(L.kid) + '</span><br><span class="tk">' + esc(L.tok) + (k === wk ? ' · This week’s way' : '') + '</span></span></span>' +
+        '<span class="c">' + moments[k].length + ' moments in our stories</span></button>';
+    }).join("");
+    var L = LENSES[cur];
+    document.getElementById("lensMoments").innerHTML = '<div class="sec-head"><h2>' + esc(L.kid) + ': try it in a story</h2></div>' +
+      '<ul class="moments" style="max-width:820px">' + moments[cur].map(function (m) {
+        var S = STORIES[m.id];
+        return '<li><a href="' + S.page + '#scene-' + (m.i + 1) + '"><img src="' + S.art + '" alt=""><span><span>' + esc(m.shows) + '</span><span class="s">' + esc(S.title) + ' · Can miss: ' + esc(m.misses) + '</span></span></a></li>';
+      }).join("") + '</ul>';
+  }
+  document.getElementById("lensGrid").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-lens]"); if (!b) return;
+    cur = b.getAttribute("data-lens"); history.replaceState(null, "", "#" + cur); render();
+    FP.say(LENSES[cur].kid + ". " + moments[cur].length + " moments.");
+    document.getElementById("lensMoments").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  render();
+
+})();
+</script>
+</body>
+</html>

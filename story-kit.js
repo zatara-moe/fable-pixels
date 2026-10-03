@@ -32,7 +32,7 @@
   FP.riderKey = function (idx) { return "r" + (typeof idx === "number" ? idx : FP.riders().active); };
 
   /* ---------- settings (set by grown-ups, used everywhere) ---------- */
-  var DEFAULTS = { read: true, wide: false, calm: false, refs: true, stop: 0 };
+  var DEFAULTS = { read: true, wide: false, calm: false, refs: true, stop: 0, older: false, sound: true, together: false };
   FP.settings = function () {
     var s = read("fp_settings", {}), out = {};
     for (var k in DEFAULTS) out[k] = (s && k in s) ? s[k] : DEFAULTS[k];
@@ -49,6 +49,43 @@
   };
   FP.applySettings();
 
+  /* ---------- little sounds (made in the browser, no audio files) ----------
+     Soft and short. Calm mode makes them quieter and skips the bigger ones.
+     Turn them off in the grown-ups corner or on a story's start screen. */
+  var actx = null;
+  function ctx() {
+    if (actx) return actx;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    try { actx = new AC(); } catch (e) { actx = null; }
+    return actx;
+  }
+  function tone(c, f, t0, dur, vol, type) {
+    var o = c.createOscillator(), g = c.createGain();
+    o.type = type || "sine"; o.frequency.setValueAtTime(f, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol, t0 + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + dur + 0.02);
+  }
+  var SOUNDS = {
+    tap:    [[660, 0, .09]],
+    pick:   [[523, 0, .14], [784, .07, .2]],
+    reveal: [[523, 0, .18], [659, .08, .2], [784, .16, .3]],
+    lens:   [[440, 0, .16], [660, .06, .22]],
+    place:  [[587, 0, .1]],
+    oops:   [[392, 0, .16], [349, .1, .22]],
+    finish: [[523, 0, .2], [659, .1, .2], [784, .2, .2], [1047, .32, .5]]
+  };
+  FP.sfx = function (name) {
+    var s = FP.settings(); if (!s.sound || !SOUNDS[name]) return;
+    if (s.calm && (name === "finish" || name === "reveal")) name = "pick";
+    var c = ctx(); if (!c) return;
+    if (c.state === "suspended" && c.resume) c.resume();
+    var vol = s.calm ? 0.035 : 0.07, t = c.currentTime + 0.01;
+    SOUNDS[name].forEach(function (n) { tone(c, n[0], t + n[1], n[2], vol, name === "finish" ? "triangle" : "sine"); });
+  };
+
   /* ---------- story progress, per player ---------- */
   FP.allProgress = function () { return read("fp_stories", {}); };
   FP.progress = function (storyId, idx) {
@@ -62,16 +99,20 @@
     all[rk][storyId] = data;
     write("fp_stories", all);
   };
-  /* badges earned by a player across every story */
+  /* badges earned by a player: each FINISHED story gives one badge for each
+     character trait it explores (no wrong answers, but you have to finish) */
+  FP.storyTraits = function (st) {
+    var out = [];
+    st.scenes.forEach(function (sc) { if (sc.type === "choice" && sc.trait && out.indexOf(sc.trait) < 0) out.push(sc.trait); });
+    return out;
+  };
   FP.traitCounts = function (idx) {
     var out = {}, all = FP.allProgress()[FP.riderKey(idx)] || {};
     if (typeof STORIES === "undefined") return out;
     Object.keys(all).forEach(function (id) {
       var st = STORIES[id], p = all[id];
-      if (!st || !p || !p.picks) return;
-      st.scenes.forEach(function (sc, i) {
-        if (sc.type === "choice" && p.picks[i] != null) out[sc.trait] = (out[sc.trait] || 0) + 1;
-      });
+      if (!st || !p || !p.done) return;
+      FP.storyTraits(st).forEach(function (t) { out[t] = (out[t] || 0) + 1; });
     });
     return out;
   };
@@ -90,6 +131,7 @@
     var on = document.querySelectorAll(".w.hi");
     for (var i = 0; i < on.length; i++) on[i].classList.remove("hi");
   };
+  FP.isSpeaking = function () { try { return !!(window.speechSynthesis && window.speechSynthesis.speaking); } catch (e) { return false; } };
   FP.wordsHTML = function (text) {
     return String(text).split(" ").map(function (w) { return '<span class="w">' + FP.esc(w) + "</span>"; }).join(" ");
   };

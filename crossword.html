@@ -10,10 +10,9 @@
 <meta property="og:description" content="Crosswords where every clue teaches a story. Free, accessible, unlimited.">
 <meta property="og:image" content="https://fablepixels.com/og-image.png">
 <link rel="canonical" href="https://fablepixels.com/crossword.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Lexend+Exa:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="stories.css">
 <style>
 .puzzle-area{padding:22px 0 0}
 .pa-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;flex-wrap:wrap}
@@ -109,17 +108,24 @@
 @media(max-width:560px){.col{padding:0 12px}.clue-bar{padding:9px 11px;gap:8px}.clue-bar .cb-text{font-size:.92rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.px-grid span{animation:none;opacity:.55}body{transition:none}.done.show{animation:none}}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#6B4FD8">
+<link rel="apple-touch-icon" href="img/app/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FablePixels">
+<link rel="stylesheet" href="app.css">
 </head>
-<body>
+<body class="fpk game">
 
 <header class="topbar">
-  <div class="topbar-in">
+  <div class="topbar-in" style="max-width:1180px">
     <a class="tb-brand" href="index.html"><span class="px-grid" id="pxBrand"></span><span>FablePixels</span></a>
     <nav class="tb-nav">
-      <a class="tb-link" href="index.html">Stories</a>
-      <a class="tb-link active" href="games.html">Games</a>
-      <a class="tb-link" href="passport.html">Passport</a>
-      <a class="tb-link" href="about.html">About</a>
+      <a class="tb-link" href="index.html">Home</a>
+      <a class="tb-link" href="paths.html">Paths</a>
+      <a class="tb-link" href="stories.html">Stories</a>
+      <a class="tb-link" href="games.html">Play</a>
+      <a class="tb-link" href="me.html">Me</a>
     </nav>
   </div>
 </header>
@@ -194,11 +200,19 @@
     <div class="worlds" id="worldGrid"></div>
   </section>
 
-  <footer class="foot">
-    <p class="fline">The classics, pixel by pixel.</p>
-    <p>Free forever. No sign-ups. No ads.</p>
-  </footer>
-</main>
+  </main>
+<footer class="site-foot no-print">
+  <div class="sf-in">
+    <div class="sf-brand">
+      <a class="sf-logo" href="index.html"><span class="px-grid sf-px"><span style="background:#F4845F"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span><span style="background:#C99BE0"></span><span style="background:#F4A6C8"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span></span>FablePixels</a>
+      <p>Bible stories you step inside. Free forever. No sign-ups. No ads.</p>
+      <p class="sf-small">A <a href="about.html">Hope for Americans</a> project, made with care in Flagstaff, Arizona.</p>
+    </div>
+    <nav class="sf-col" aria-label="Explore"><b>Explore</b><a href="stories.html">Stories</a><a href="paths.html">Paths</a><a href="games.html">Puzzles and games</a><a href="me.html">My badges</a></nav>
+    <nav class="sf-col" aria-label="For grown-ups"><b>For grown-ups</b><a href="grown-ups.html">Grown-ups corner</a><a href="about.html">About FablePixels</a><a href="privacy.html">Privacy</a><a href="mailto:hello@luthersworld.com">Email us</a></nav>
+    <nav class="sf-col" aria-label="Sister sites"><b>Sister sites</b><a href="https://freescripture.org" rel="noopener" target="_blank">Free Scripture</a><a href="https://luthersworld.com" rel="noopener" target="_blank">Luther’s World</a><a href="https://digitallutheranchurch.com" rel="noopener" target="_blank">Digital Lutheran Church</a></nav>
+  </div>
+</footer>
 
 <script src="worlds.js"></script>
 <script src="engine.js"></script>
@@ -562,5 +576,6 @@ buildWorldCards();
 build();
 </script>
 <script src="story-kit.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

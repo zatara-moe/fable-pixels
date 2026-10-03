@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Put the Bible Story in Order: Sequencing Game for Kids | FablePixels</title>
+<meta name="description" content="A gentle sequencing game: tap the pictures from each Bible story in the order they happened. No timer, no score. Builds memory and retelling skills.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://fablepixels.com/order.html">
+<meta property="og:title" content="Put it in order | FablePixels">
+<meta property="og:description" content="A gentle sequencing game: tap the pictures from each Bible story in the order they happened. No timer, no score. Builds memory and retelling skills.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fablepixels.com/order.html">
+<meta property="og:image" content="https://fablepixels.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#6B4FD8">
+<link rel="apple-touch-icon" href="img/app/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FablePixels">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="stories.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="fpk" data-tab="play">
+<header class="topbar">
+  <div class="topbar-in" style="max-width:1180px">
+    <a class="tb-brand" href="index.html"><span class="px-grid" id="pxBrand"></span><span>FablePixels</span></a>
+    <nav class="tb-nav">
+      <a class="tb-link" href="index.html">Home</a>
+      <a class="tb-link" href="paths.html">Paths</a>
+      <a class="tb-link" href="stories.html">Stories</a>
+      <a class="tb-link" href="games.html">Play</a>
+      <a class="tb-link" href="me.html">Me</a>
+    </nav>
+  </div>
+</header>
+
+<main class="k-wrap">
+  <div id="orderView"></div>
+
+  </main>
+<footer class="site-foot no-print">
+  <div class="sf-in">
+    <div class="sf-brand">
+      <a class="sf-logo" href="index.html"><span class="px-grid sf-px"><span style="background:#F4845F"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span><span style="background:#C99BE0"></span><span style="background:#F4A6C8"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span></span>FablePixels</a>
+      <p>Bible stories you step inside. Free forever. No sign-ups. No ads.</p>
+      <p class="sf-small">A <a href="about.html">Hope for Americans</a> project, made with care in Flagstaff, Arizona.</p>
+    </div>
+    <nav class="sf-col" aria-label="Explore"><b>Explore</b><a href="stories.html">Stories</a><a href="paths.html">Paths</a><a href="games.html">Puzzles and games</a><a href="me.html">My badges</a></nav>
+    <nav class="sf-col" aria-label="For grown-ups"><b>For grown-ups</b><a href="grown-ups.html">Grown-ups corner</a><a href="about.html">About FablePixels</a><a href="privacy.html">Privacy</a><a href="mailto:hello@luthersworld.com">Email us</a></nav>
+    <nav class="sf-col" aria-label="Sister sites"><b>Sister sites</b><a href="https://freescripture.org" rel="noopener" target="_blank">Free Scripture</a><a href="https://luthersworld.com" rel="noopener" target="_blank">Luther’s World</a><a href="https://digitallutheranchurch.com" rel="noopener" target="_blank">Digital Lutheran Church</a></nav>
+  </div>
+</footer>
+
+<script src="engine.js"></script>
+<script src="stories.js"></script>
+<script src="story-kit.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  var esc = FP.esc;
+  if (window.buildPixelBrand) buildPixelBrand(document.getElementById("pxBrand"));
+
+  var m = /[?&]s=([a-z0-9-]+)/.exec(location.search), sid = m && STORIES[m[1]] ? m[1] : null;
+  var view = document.getElementById("orderView");
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+
+  function renderPicker() {
+    var played = STORY_ORDER.filter(function (id) { var p = FP.progress(id); return p && p.done; });
+    var rest = STORY_ORDER.filter(function (id) { return played.indexOf(id) < 0; });
+    function card(id) {
+      var S = STORIES[id], got = (function () { try { var p = JSON.parse(localStorage.getItem("fp_passport") || "{}"); return !!((p["r" + FP.riders().active] || {})["order:" + id]); } catch (e) { return false; } })();
+      return '<a class="mini-card" href="order.html?s=' + id + '"><span class="art" style="background:' + S.cover + '"><img src="' + S.art + '" alt="">' + (got ? '<span class="tag played">★ Done</span>' : '') + '</span>' +
+        '<span class="t">' + esc(S.title) + '</span><span class="meta">' + S.acts.length + ' pictures to order</span></a>';
+    }
+    view.innerHTML = '<div class="hub-head"><img src="img/3d/puzzle.png" alt=""><div><h1>Put it in order</h1><p>Pick a story. Then tap the pictures in the order they happened. No timer, no score, as many tries as you like.</p></div></div>' +
+      (played.length ? '<div class="sec-head"><h2>Stories you’ve played</h2></div><div class="mini-grid">' + played.map(card).join("") + '</div>' : '') +
+      '<div class="sec-head"><h2>' + (played.length ? 'More stories' : 'All stories') + '</h2></div><div class="mini-grid">' + rest.map(card).join("") + '</div>';
+  }
+
+  function renderGame() {
+    var S = STORIES[sid], n = S.acts.length;
+    var order = [], i; for (i = 0; i < n; i++) order.push(i);
+    var pile = shuffle(order.slice());
+    if (pile.every(function (v, k) { return v === k; })) pile.reverse();
+    var slots = []; for (i = 0; i < n; i++) slots.push(null);
+    var locked = []; for (i = 0; i < n; i++) locked.push(false);
+    var tries = 0, hintFor = null;
+    document.title = "Put it in order: " + S.title + " | FablePixels";
+
+    function firstLine(actIdx) {
+      var sc = S.scenes.filter(function (x) { return x.act === actIdx; })[0];
+      return sc ? sc.line : "";
+    }
+    function draw(msg, kind) {
+      var slotH = slots.map(function (a, k) {
+        var A = a == null ? null : S.acts[a];
+        return '<button class="o-slot' + (A ? ' full' : '') + (locked[k] ? ' ok' : '') + '" data-slot="' + k + '" aria-label="Place ' + (k + 1) + (A ? ': ' + esc(A.name) : ', empty') + '"' + (locked[k] ? ' disabled' : '') + '>' +
+          '<span class="o-num">' + (k + 1) + '</span>' + (A ? '<img src="' + A.img + '" alt=""><span class="o-name">' + esc(A.name) + '</span>' : '<span class="o-empty">?</span>') + '</button>';
+      }).join("");
+      var pileH = pile.map(function (a) {
+        var A = S.acts[a];
+        return '<button class="o-card' + (hintFor === a ? ' hint' : '') + '" data-card="' + a + '"><img src="' + A.img + '" alt=""><span class="o-name">' + esc(A.name) + '</span></button>';
+      }).join("");
+      var done = locked.every(Boolean);
+      view.innerHTML =
+        '<p style="margin:16px 0 0"><a href="order.html" style="font-weight:600;color:var(--k-acc-deep)">← Pick another story</a></p>' +
+        '<div class="hub-head" style="margin-top:8px"><img src="' + S.art + '" alt=""><div><h1>Put it in order</h1><p>' + esc(S.title) + ': tap the pictures in the order they happened.</p></div>' +
+          '<button class="round" id="hearHow" aria-label="Hear how to play" style="margin-left:auto">' + FP.ICON_SPEAK + '</button></div>' +
+        '<div class="o-slots" style="--n:' + n + '">' + slotH + '</div>' +
+        (msg ? '<div class="o-msg ' + (kind || '') + ' k-rise"><img src="img/3d/dove.png" alt="Pip"><span id="oMsg">' + esc(msg) + '</span></div>' : '') +
+        (done ? '' : '<div class="o-pile">' + (pileH || '') + '</div>') +
+        '<div class="cover-btns" style="margin-top:14px">' +
+          (done ? '<a class="btn-main" href="order.html">Pick another story</a><a class="btn-soft" href="' + S.page + '">Play the story again</a>'
+                : '<button class="btn-soft" id="hintBtn"' + (pile.length ? '' : ' disabled') + '>Give me a hint</button>' +
+                  '<button class="btn-soft" id="clearBtn">Start over</button>') +
+        '</div>' +
+        (done ? '<div class="panel" style="margin-top:16px;max-width:760px"><span class="eyebrow">For grown-ups</span><h2 style="font-size:22px">Tell it back</h2>' +
+          '<p style="font-size:17px">Ask your child to tell the story using the pictures, one at a time. Putting events in order builds memory and the “first, then, finally” language that helps with reading.</p></div>' : '');
+      document.getElementById("hearHow").onclick = function () { FP.speak([{ text: "Put " + S.title + " in order. Tap the pictures in the order they happened. Tap a placed picture to take it back. There’s no timer." }]); };
+      if (!done) {
+        document.getElementById("hintBtn").onclick = hint;
+        document.getElementById("clearBtn").onclick = function () { for (var k = 0; k < n; k++) if (!locked[k] && slots[k] != null) { pile.push(slots[k]); slots[k] = null; } hintFor = null; draw(); };
+      }
+    }
+    function nextEmpty() { for (var k = 0; k < n; k++) if (slots[k] == null) return k; return -1; }
+    function hint() {
+      var k = nextEmpty(); if (k < 0) return;
+      /* if the right picture is sitting in a wrong place, take it back to the pile first */
+      var at = slots.indexOf(k);
+      if (at >= 0 && !locked[at]) { slots[at] = null; pile.push(k); }
+      hintFor = k; /* the act that belongs in the next empty place is act number k */
+      var line = firstLine(k);
+      FP.sfx("lens");
+      draw("Hint: the glowing picture comes next. It starts like this: " + line, "hint");
+      FP.say("Hint. The glowing picture comes next. It starts like this: " + line);
+    }
+    function check() {
+      tries++;
+      var wrong = 0;
+      for (var k = 0; k < n; k++) {
+        if (locked[k]) continue;
+        if (slots[k] === k) locked[k] = true; else { pile.push(slots[k]); slots[k] = null; wrong++; }
+      }
+      hintFor = null;
+      if (!wrong) {
+        if (typeof fpStamp === "function") fpStamp("order:" + sid, "order");
+        var msg = tries === 1 ? "You remembered the whole story, in order! " : "You did it! ";
+        msg += S.acts.map(function (a, k) { return (k === 0 ? "First " : (k === n - 1 ? "and finally " : "then ")) + a.name.replace(/^The /, "the "); }).join(", ") + ".";
+        draw(msg, "win"); FP.sfx("finish"); FP.say(msg);
+      } else {
+        var right = locked.filter(Boolean).length;
+        var m2 = right ? "Nice try! The green ones are in the right place. Try the others again." : "Not quite yet! Try again, or tap “Give me a hint.” There’s no rush.";
+        draw(m2, "try"); FP.sfx("oops"); FP.say(m2);
+      }
+    }
+    view.addEventListener("click", function (e) {
+      var c = e.target.closest("[data-card]"), sl = e.target.closest("[data-slot]");
+      if (c) {
+        var a = +c.getAttribute("data-card"), k = nextEmpty(); if (k < 0) return;
+        slots[k] = a; pile.splice(pile.indexOf(a), 1); if (hintFor === a) hintFor = null;
+        FP.sfx("place"); FP.say(S.acts[a].name);
+        if (nextEmpty() < 0) check(); else draw();
+      } else if (sl) {
+        var k2 = +sl.getAttribute("data-slot");
+        if (locked[k2] || slots[k2] == null) return;
+        pile.push(slots[k2]); slots[k2] = null; draw();
+      }
+    });
+    draw();
+  }
+  if (sid) renderGame(); else renderPicker();
+
+})();
+</script>
+</body>
+</html>

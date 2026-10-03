@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Bible Stories for Big Feelings: Scared, Sad, Angry | FablePixels</title>
+<meta name="description" content="How are you feeling? Pick a feeling and find Bible stories that fit, plus one small calming thing to try. Made for kids with big feelings.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://fablepixels.com/feelings.html">
+<meta property="og:title" content="How are you feeling? | FablePixels">
+<meta property="og:description" content="How are you feeling? Pick a feeling and find Bible stories that fit, plus one small calming thing to try. Made for kids with big feelings.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fablepixels.com/feelings.html">
+<meta property="og:image" content="https://fablepixels.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#6B4FD8">
+<link rel="apple-touch-icon" href="img/app/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FablePixels">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="stories.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="fpk" data-tab="stories">
+<header class="topbar">
+  <div class="topbar-in" style="max-width:1180px">
+    <a class="tb-brand" href="index.html"><span class="px-grid" id="pxBrand"></span><span>FablePixels</span></a>
+    <nav class="tb-nav">
+      <a class="tb-link" href="index.html">Home</a>
+      <a class="tb-link" href="paths.html">Paths</a>
+      <a class="tb-link" href="stories.html">Stories</a>
+      <a class="tb-link" href="games.html">Play</a>
+      <a class="tb-link" href="me.html">Me</a>
+    </nav>
+  </div>
+</header>
+
+<main class="k-wrap">
+  <div class="hub-head"><img src="img/3d/heart.png" alt=""><div><h1>How are you feeling?</h1><p>Every feeling is okay. Tap one, and Pip will find stories that fit.</p></div></div>
+  <div class="feel-row" id="feelRow" style="margin-top:16px"></div>
+  <div id="feelPanel"></div>
+
+  </main>
+<footer class="site-foot no-print">
+  <div class="sf-in">
+    <div class="sf-brand">
+      <a class="sf-logo" href="index.html"><span class="px-grid sf-px"><span style="background:#F4845F"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span><span style="background:#C99BE0"></span><span style="background:#F4A6C8"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span></span>FablePixels</a>
+      <p>Bible stories you step inside. Free forever. No sign-ups. No ads.</p>
+      <p class="sf-small">A <a href="about.html">Hope for Americans</a> project, made with care in Flagstaff, Arizona.</p>
+    </div>
+    <nav class="sf-col" aria-label="Explore"><b>Explore</b><a href="stories.html">Stories</a><a href="paths.html">Paths</a><a href="games.html">Puzzles and games</a><a href="me.html">My badges</a></nav>
+    <nav class="sf-col" aria-label="For grown-ups"><b>For grown-ups</b><a href="grown-ups.html">Grown-ups corner</a><a href="about.html">About FablePixels</a><a href="privacy.html">Privacy</a><a href="mailto:hello@luthersworld.com">Email us</a></nav>
+    <nav class="sf-col" aria-label="Sister sites"><b>Sister sites</b><a href="https://freescripture.org" rel="noopener" target="_blank">Free Scripture</a><a href="https://luthersworld.com" rel="noopener" target="_blank">Luther’s World</a><a href="https://digitallutheranchurch.com" rel="noopener" target="_blank">Digital Lutheran Church</a></nav>
+  </div>
+</footer>
+
+<script src="engine.js"></script>
+<script src="stories.js"></script>
+<script src="story-kit.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  var esc = FP.esc;
+  if (window.buildPixelBrand) buildPixelBrand(document.getElementById("pxBrand"));
+
+  var cur = (location.hash || "").replace("#", "");
+  function render() {
+    document.getElementById("feelRow").innerHTML = FEELINGS.map(function (f) {
+      return '<button class="feel" style="--fc:' + f.color + '" data-feel="' + f.id + '" aria-pressed="' + (cur === f.id) + '"><img src="' + f.img + '" alt=""><span>' + esc(f.name) + '</span></button>';
+    }).join("");
+    var f = FEELINGS.filter(function (x) { return x.id === cur; })[0], el = document.getElementById("feelPanel");
+    if (!f) {
+      el.innerHTML = '<div class="feel-panel" style="--fc:#F6F2FF"><div class="pip"><img src="img/3d/dove.png" alt="Pip the dove"><div class="say">Hi, I’m Pip. However you feel today, there’s a story for that. Tap a feeling above.</div></div></div>';
+      return;
+    }
+    el.innerHTML = '<div class="feel-panel k-rise" style="--fc:' + f.color + '">' +
+      '<div class="pip"><img src="img/3d/dove.png" alt="Pip the dove"><div><div class="say" id="pipSay">' + esc(f.pip) + '</div>' +
+      '<button class="btn-soft" id="hearPip" style="margin-top:10px;min-height:44px">' + FP.ICON_SPEAK.replace('viewBox', 'width="20" height="20" viewBox') + 'Hear it</button></div></div>' +
+      '<div class="try"><img src="img/3d/sparkles.png" alt="" style="width:36px;height:36px"><span><b>Try this:</b> ' + esc(f.tryThis) + '</span></div>' +
+      '<div class="mini-grid">' + f.stories.map(function (id) { return FP.storyCard(id); }).join("") + '</div></div>';
+    document.getElementById("hearPip").onclick = function () { FP.speak([{ text: f.pip, el: document.getElementById("pipSay") }, { text: "Try this: " + f.tryThis }]); };
+  }
+  document.getElementById("feelRow").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-feel]"); if (!b) return;
+    cur = b.getAttribute("data-feel"); history.replaceState(null, "", "#" + cur); render();
+    var f = FEELINGS.filter(function (x) { return x.id === cur; })[0]; FP.say(f.name + ". " + f.pip);
+    document.getElementById("feelPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+  render();
+
+})();
+</script>
+</body>
+</html>

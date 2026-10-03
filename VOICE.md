@@ -10,7 +10,7 @@ Use this guide with `STORIES.md` whenever you write or edit a story.
 | **The story itself** (what happens) | **Jesse Lyman Hurlbut**, *Hurlbut's Story of the Bible* (1904) | Warm, clear, paced for reading aloud. "Now the father had watched the road every day." |
 | **Pip's narration and feelings** | **A. A. Milne**, *Winnie-the-Pooh* (1926) | Gentle, a little funny, never rushed. Small asides that make a child smile: "(You can't. But Jonah hadn't worked that out yet.)" |
 | **The lens cards** (what it shows / what it can miss) | **Lewis Carroll**, *Alice's Adventures in Wonderland* (1865) | Curious about words and thinking. One playful idea, then plain words: "Memories are like old photos we carry everywhere. But photos never change, and people can." |
-| **Older-kids mode** (ages 10–12, planned) | **Mark Twain**, *The Adventures of Tom Sawyer* (1876) | Plain, honest, dry humor from a kid's point of view. Says what everyone is thinking. |
+| **Older-kids mode** (ages 10–12) | **Mark Twain**, *The Adventures of Tom Sawyer* (1876) | Plain, honest, dry humor from a kid's point of view. Says what everyone is thinking. |
 
 We borrow **rhythm and warmth**, never their exact sentences, dialect or old-fashioned attitudes.
 
@@ -47,7 +47,7 @@ never to God, Jesus or Scripture. Check every sacred line against the BSB for me
 **Reveals.** Never "wrong." Say what the character did, kindly, and one reason why.
 > That's the honest thing to do. But Jonah kept quiet, at least at first.
 
-**Older-kids mode (Twain), planned.** The same events, told a little drier and more honest:
+**Older-kids mode (Twain).** The same events, told a little drier and more honest. Lines live in the `OLDER` block at the bottom of `stories.js`; up to about 32 words each:
 > Jonah had a pretty good idea what would happen if he went. The people would say sorry, God would forgive them, and Jonah would have walked all that way to help his enemies. So he bought a boat ticket instead.
 > Jonah slept through the storm like a boy who has decided that a problem you can't see isn't really there.
 > Jonah had done his job, and it had worked, which as far as he was concerned was the worst thing that could have happened.

@@ -13,4 +13,10 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-Files were renamed to short names (e.g. `whale.png`). People use the "Medium" skin tone.
+We use the **Color** (vector SVG) versions, so pictures stay sharp at any size. Files were renamed to short names (e.g. `whale.svg`). People use the "Medium" skin tone.
+
+
+Our own pictures, made from Fluent emoji parts (same MIT license): `ark.svg` (the Hut emoji on a drawn wooden hull), `brothers.svg` (three face emoji), `mat.svg` (Person in bed on a drawn woven mat), `bush.svg` (a Deciduous tree crown with Fire emoji) and `staff.svg` (drawn).
+
+Story covers (img/covers/*.webp), Goliath (giant.png), seed.png and cup.png are arranged
+from Microsoft Fluent Emoji 3D pictures (MIT licence) by make_3d_art.py.

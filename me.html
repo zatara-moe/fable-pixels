@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Me: Badges, Stamps and Progress | FablePixels</title>
+<meta name="description" content="Your FablePixels badges, story stamps, path stamps and ways of knowing. Saved on your own device, no sign-up.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://fablepixels.com/me.html">
+<meta property="og:title" content="Me | FablePixels">
+<meta property="og:description" content="Your FablePixels badges, story stamps, path stamps and ways of knowing. Saved on your own device, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fablepixels.com/me.html">
+<meta property="og:image" content="https://fablepixels.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#6B4FD8">
+<link rel="apple-touch-icon" href="img/app/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FablePixels">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="stories.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="fpk" data-tab="me">
+<header class="topbar">
+  <div class="topbar-in" style="max-width:1180px">
+    <a class="tb-brand" href="index.html"><span class="px-grid" id="pxBrand"></span><span>FablePixels</span></a>
+    <nav class="tb-nav">
+      <a class="tb-link" href="index.html">Home</a>
+      <a class="tb-link" href="paths.html">Paths</a>
+      <a class="tb-link" href="stories.html">Stories</a>
+      <a class="tb-link" href="games.html">Play</a>
+      <a class="tb-link" href="me.html">Me</a>
+    </nav>
+  </div>
+</header>
+
+<main class="k-wrap">
+  <div class="lib-tools"><div class="who" id="who"></div><button class="pill dark" data-gate><img src="img/3d/lock.png" alt=""><span>Grown-ups</span></button></div>
+  <div class="hub-head"><img src="img/3d/star.png" alt=""><div><h1 id="meTitle">Me</h1><p>Everything you’ve found so far. It’s saved on this device only.</p></div></div>
+  <div class="me-stats" id="stats"></div>
+
+  <div class="sec-head"><h2>Badges</h2></div>
+  <div class="badge-row" id="badges"></div>
+
+  <div class="sec-head"><h2>Path stamps</h2><a class="more" href="paths.html">See paths</a></div>
+  <div class="stamp-row" id="pathStamps"></div>
+
+  <div class="sec-head"><h2>Story stamps</h2><a class="more" href="stories.html">All stories</a></div>
+  <div class="stamp-row" id="storyStamps"></div>
+
+  <div class="sec-head"><h2>Ways of knowing you’ve used</h2><a class="more" href="ways.html">All 8 ways</a></div>
+  <div class="lens-used" id="lensUsed"></div>
+
+  <div class="sec-head"><h2>Puzzle passport</h2></div>
+  <a class="path-card" style="--pc:#F5ECDA;max-width:560px" href="passport.html"><span class="top"><img src="img/3d/puzzle.png" alt=""><span class="n">My puzzle passport</span></span><span class="b">Stamps from word searches and crosswords.</span></a>
+
+  </main>
+<footer class="site-foot no-print">
+  <div class="sf-in">
+    <div class="sf-brand">
+      <a class="sf-logo" href="index.html"><span class="px-grid sf-px"><span style="background:#F4845F"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span><span style="background:#C99BE0"></span><span style="background:#F4A6C8"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span></span>FablePixels</a>
+      <p>Bible stories you step inside. Free forever. No sign-ups. No ads.</p>
+      <p class="sf-small">A <a href="about.html">Hope for Americans</a> project, made with care in Flagstaff, Arizona.</p>
+    </div>
+    <nav class="sf-col" aria-label="Explore"><b>Explore</b><a href="stories.html">Stories</a><a href="paths.html">Paths</a><a href="games.html">Puzzles and games</a><a href="me.html">My badges</a></nav>
+    <nav class="sf-col" aria-label="For grown-ups"><b>For grown-ups</b><a href="grown-ups.html">Grown-ups corner</a><a href="about.html">About FablePixels</a><a href="privacy.html">Privacy</a><a href="mailto:hello@luthersworld.com">Email us</a></nav>
+    <nav class="sf-col" aria-label="Sister sites"><b>Sister sites</b><a href="https://freescripture.org" rel="noopener" target="_blank">Free Scripture</a><a href="https://luthersworld.com" rel="noopener" target="_blank">Luther’s World</a><a href="https://digitallutheranchurch.com" rel="noopener" target="_blank">Digital Lutheran Church</a></nav>
+  </div>
+</footer>
+
+<script src="engine.js"></script>
+<script src="stories.js"></script>
+<script src="story-kit.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  var esc = FP.esc;
+  if (window.buildPixelBrand) buildPixelBrand(document.getElementById("pxBrand"));
+
+  function renderWho(onChange) {
+    var r = FP.riders(), h = '<span class="who-label">Who’s playing?</span>';
+    r.list.forEach(function (p, i) {
+      var a = FP.AVATARS[p.av] || FP.AVATARS[0];
+      h += '<button class="rider-chip' + (i === r.active ? ' on' : '') + '" data-rider="' + i + '" aria-pressed="' + (i === r.active) + '" style="--rc:' + a.c + '"><span class="av">' + a.e + '</span><span>' + esc(p.name) + '</span></button>';
+    });
+    if (r.list.length < 6) h += '<button class="rider-chip" data-rider="add" aria-label="Add a player"><span class="av">+</span><span>Add</span></button>';
+    var el = document.getElementById("who"); el.innerHTML = h;
+    el.onclick = function (e) {
+      var b = e.target.closest("[data-rider]"); if (!b) return;
+      var rr = FP.riders(), v = b.getAttribute("data-rider");
+      if (v === "add") {
+        var used = rr.list.map(function (p) { return p.av; }), av = 0;
+        while (used.indexOf(av) >= 0 && av < 5) av++;
+        rr.list.push({ name: "Player " + (rr.list.length + 1), av: av }); rr.active = rr.list.length - 1;
+      } else rr.active = +v;
+      FP.saveRiders(rr); onChange();
+    };
+  }
+
+  function render() {
+    var r = FP.riders(), me = r.list[r.active], all = FP.allProgress()[FP.riderKey()] || {};
+    document.getElementById("meTitle").textContent = me ? me.name : "Me";
+    var done = STORY_ORDER.filter(function (id) { return all[id] && all[id].done; });
+    var counts = FP.traitCounts(r.active), badges = Object.keys(counts).reduce(function (n, k) { return n + counts[k]; }, 0);
+    var used = {};
+    Object.keys(all).forEach(function (id) { var l = all[id].lenses || {}; Object.keys(l).forEach(function (i) { (l[i] || []).forEach(function (k) { used[k] = 1; }); }); });
+    var pathsDone = PATHS.filter(function (P) { return FP.path(P.id).complete; });
+    var ordered = 0; try { var pp = JSON.parse(localStorage.getItem("fp_passport") || "{}")["r" + r.active] || {}; ordered = Object.keys(pp).filter(function (k) { return k.indexOf("order:") === 0; }).length; } catch (e) {}
+    document.getElementById("stats").innerHTML =
+      '<div class="me-stat"><b>' + done.length + '</b><span>of ' + STORY_ORDER.length + ' stories</span></div>' +
+      '<div class="me-stat"><b>' + badges + '</b><span>badges</span></div>' +
+      '<div class="me-stat"><b>' + pathsDone.length + '</b><span>of ' + PATHS.length + ' paths</span></div>' +
+      '<div class="me-stat"><b>' + Object.keys(used).length + '</b><span>of 8 ways to know</span></div>' +
+      '<div class="me-stat"><b>' + ordered + '</b><span>put in order</span></div>';
+    document.getElementById("badges").innerHTML = Object.keys(TRAITS).map(function (t) {
+      var n = counts[t] || 0, T = TRAITS[t];
+      return '<div class="badge-k' + (n ? '' : ' none') + '"><img src="' + T.img + '" alt=""><span><span class="bn">' + esc(T.name) + '</span><br><span class="bc">' + (n ? '× ' + n : 'Still to find') + '</span></span></div>';
+    }).join("");
+    document.getElementById("pathStamps").innerHTML = PATHS.map(function (P) {
+      var st = FP.path(P.id);
+      return '<a class="stamp' + (st.complete ? ' got' : '') + '" href="paths.html?p=' + P.id + '"><span class="disc"><img src="' + P.img + '" alt=""></span>' + esc(P.title) + '<span class="sub">' + st.done + ' of ' + st.total + '</span></a>';
+    }).join("");
+    document.getElementById("storyStamps").innerHTML = timelineOrder().map(function (id) {
+      var S = STORIES[id], got = all[id] && all[id].done;
+      return '<a class="stamp' + (got ? ' got' : '') + '" href="' + S.page + '"><span class="disc"><img src="' + S.art + '" alt=""></span>' + esc(S.title.split(":")[0]) + '</a>';
+    }).join("");
+    document.getElementById("lensUsed").innerHTML = LENS_ORDER.map(function (k) {
+      var L = LENSES[k];
+      return '<span style="--ls:' + (used[k] ? L.soft : '#F4F2F6') + ';opacity:' + (used[k] ? 1 : .55) + '"><img src="' + L.img + '" alt="">' + esc(L.kid) + (used[k] ? '' : ' (not yet)') + '</span>';
+    }).join("");
+  }
+  function renderAll() { renderWho(renderAll); render(); }
+  renderAll();
+
+})();
+</script>
+</body>
+</html>

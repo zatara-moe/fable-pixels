@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Paths: Guided Bible Story Journeys for Kids | FablePixels</title>
+<meta name="description" content="Short guided journeys through Bible stories that belong together: Start here, Christmas, Easter, Brave hearts, Second chances and more. Free, read aloud.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://fablepixels.com/paths.html">
+<meta property="og:title" content="Paths | FablePixels">
+<meta property="og:description" content="Short guided journeys through Bible stories that belong together: Start here, Christmas, Easter, Brave hearts, Second chances and more. Free, read aloud.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fablepixels.com/paths.html">
+<meta property="og:image" content="https://fablepixels.com/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#6B4FD8">
+<link rel="apple-touch-icon" href="img/app/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FablePixels">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="stories.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="fpk" data-tab="paths">
+<header class="topbar">
+  <div class="topbar-in" style="max-width:1180px">
+    <a class="tb-brand" href="index.html"><span class="px-grid" id="pxBrand"></span><span>FablePixels</span></a>
+    <nav class="tb-nav">
+      <a class="tb-link" href="index.html">Home</a>
+      <a class="tb-link" href="paths.html">Paths</a>
+      <a class="tb-link" href="stories.html">Stories</a>
+      <a class="tb-link" href="games.html">Play</a>
+      <a class="tb-link" href="me.html">Me</a>
+    </nav>
+  </div>
+</header>
+
+<main class="k-wrap">
+  <div id="pathsView"></div>
+
+  </main>
+<footer class="site-foot no-print">
+  <div class="sf-in">
+    <div class="sf-brand">
+      <a class="sf-logo" href="index.html"><span class="px-grid sf-px"><span style="background:#F4845F"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span><span style="background:#C99BE0"></span><span style="background:#F4A6C8"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span></span>FablePixels</a>
+      <p>Bible stories you step inside. Free forever. No sign-ups. No ads.</p>
+      <p class="sf-small">A <a href="about.html">Hope for Americans</a> project, made with care in Flagstaff, Arizona.</p>
+    </div>
+    <nav class="sf-col" aria-label="Explore"><b>Explore</b><a href="stories.html">Stories</a><a href="paths.html">Paths</a><a href="games.html">Puzzles and games</a><a href="me.html">My badges</a></nav>
+    <nav class="sf-col" aria-label="For grown-ups"><b>For grown-ups</b><a href="grown-ups.html">Grown-ups corner</a><a href="about.html">About FablePixels</a><a href="privacy.html">Privacy</a><a href="mailto:hello@luthersworld.com">Email us</a></nav>
+    <nav class="sf-col" aria-label="Sister sites"><b>Sister sites</b><a href="https://freescripture.org" rel="noopener" target="_blank">Free Scripture</a><a href="https://luthersworld.com" rel="noopener" target="_blank">Luther’s World</a><a href="https://digitallutheranchurch.com" rel="noopener" target="_blank">Digital Lutheran Church</a></nav>
+  </div>
+</footer>
+
+<script src="engine.js"></script>
+<script src="stories.js"></script>
+<script src="story-kit.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  var esc = FP.esc;
+  if (window.buildPixelBrand) buildPixelBrand(document.getElementById("pxBrand"));
+
+  function pathCard(P) {
+    var st = FP.path(P.id), steps = "";
+    for (var i = 0; i < st.total; i++) steps += '<span class="s' + (i < st.done ? ' past' : '') + '"></span>';
+    return '<a class="path-card" style="--pc:' + P.color + '" href="paths.html?p=' + P.id + '">' +
+      '<span class="top"><img src="' + P.img + '" alt=""><span><span class="n">' + esc(P.title) + '</span><br><span class="a">' + st.total + ' stories · ' + esc(P.ages) + '</span></span></span>' +
+      '<span class="b">' + esc(P.blurb) + '</span>' +
+      (st.complete ? '<span class="stamp-badge">★ Path stamp earned</span>' : '<span class="steps">' + steps + '<span class="lbl">' + (st.done ? st.done + ' of ' + st.total : 'Start') + '</span></span>') + '</a>';
+  }
+
+  var m = /[?&]p=([a-z0-9-]+)/.exec(location.search), pid = m ? m[1] : null;
+  var view = document.getElementById("pathsView");
+  function renderList() {
+    document.title = "Paths: Guided Bible Story Journeys for Kids | FablePixels";
+    view.innerHTML = '<div class="hub-head"><img src="img/3d/footprints.png" alt=""><div><h1>Paths</h1><p>Short journeys through a few stories that belong together. Finish every story on a path to earn its stamp.</p></div></div>' +
+      '<div class="path-grid" style="margin-top:18px">' + pathOrder().map(pathCard).join("") + '</div>';
+  }
+  function renderPath() {
+    var st = FP.path(pid); if (!st) { renderList(); return; }
+    var P = st.P, steps = "";
+    document.title = P.title + " (Path) | FablePixels";
+    for (var i = 0; i < st.total; i++) steps += '<span class="s' + (i < st.done ? ' past' : '') + '"></span>';
+    var trail = P.stories.map(function (id, i) {
+      var S = STORIES[id], pr = FP.progress(id), done = pr && pr.done, isNext = id === st.next;
+      return '<li class="' + (done ? 'done' : (isNext ? 'next' : '')) + '"><span class="dot"><b>' + (done ? '✓' : (i + 1)) + '</b><i></i></span>' +
+        '<a class="stop" href="' + FP.pathLink(id, P.id) + '"><img src="' + S.art + '" alt=""><span><span class="t">' + esc(S.title) + '</span><br><span class="q">' + esc(S.q) + ' · ' + S.minutes + ' min</span></span>' +
+        '<span class="go">' + (done ? 'Play again' : (pr ? 'Keep going' : (isNext ? 'Play' : ''))) + '</span></a></li>';
+    }).join("");
+    view.innerHTML =
+      '<p style="margin:16px 0 0"><a class="more" href="paths.html" style="font-weight:600;color:var(--k-acc-deep)">← All paths</a></p>' +
+      '<div class="path-card" style="--pc:' + P.color + ';margin-top:10px;max-width:760px">' +
+        '<span class="top"><img src="' + P.img + '" alt=""><span><span class="n" style="font-size:30px">' + esc(P.title) + '</span><br><span class="a">' + st.total + ' stories · ' + esc(P.ages) + '</span></span>' +
+        '<button class="round" id="hearPath" aria-label="Hear about this path" style="margin-left:auto">' + FP.ICON_SPEAK + '</button></span>' +
+        '<span class="b" style="font-size:18px">' + esc(P.blurb) + '</span>' +
+        (st.complete ? '<span class="stamp-badge">★ You finished this path and earned its stamp!</span>' : '<span class="steps">' + steps + '<span class="lbl">' + st.done + ' of ' + st.total + ' done</span></span>') +
+        (st.complete ? '' : '<a class="btn-main" style="align-self:flex-start" href="' + FP.pathLink(st.next, P.id) + '">' + (st.done ? 'Keep going' : 'Start the path') + '</a>') +
+      '</div>' +
+      '<ol class="trail" style="max-width:760px">' + trail + '</ol>';
+    document.getElementById("hearPath").onclick = function () {
+      FP.speak([{ text: P.title + ". " + P.blurb + " The stories are: " + P.stories.map(function (id) { return STORIES[id].title; }).join(", ") + "." }]);
+    };
+  }
+  if (pid) renderPath(); else renderList();
+
+})();
+</script>
+</body>
+</html>

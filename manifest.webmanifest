@@ -1,0 +1,66 @@
+{
+  "name": "FablePixels: Bible stories you step inside",
+  "short_name": "FablePixels",
+  "description": "Interactive Bible stories for kids. Every word read aloud. Free, no ads, no sign-ups.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FDF6EC",
+  "theme_color": "#6B4FD8",
+  "categories": [
+    "education",
+    "kids",
+    "books"
+  ],
+  "icons": [
+    {
+      "src": "img/app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "img/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "img/app/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Paths",
+      "url": "./paths.html",
+      "icons": [
+        {
+          "src": "img/3d/footprints.png",
+          "sizes": "256x256"
+        }
+      ]
+    },
+    {
+      "name": "How are you feeling?",
+      "url": "./feelings.html",
+      "icons": [
+        {
+          "src": "img/3d/heart.png",
+          "sizes": "256x256"
+        }
+      ]
+    },
+    {
+      "name": "All stories",
+      "url": "./stories.html",
+      "icons": [
+        {
+          "src": "img/3d/book.png",
+          "sizes": "256x256"
+        }
+      ]
+    }
+  ]
+}

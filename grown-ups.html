@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Grown-ups Corner: See Their Choices and Talk About It | FablePixels</title>
 <meta name="description" content="For parents and caregivers: see the choices your child made in each FablePixels Bible story, get a question to ask in the car, at dinner or at bedtime, and set up read-aloud, wider letters and calm mode.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -12,21 +12,26 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fablepixels.com/grown-ups.html">
 <meta property="og:image" content="https://fablepixels.com/og-image.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Lexend+Exa:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="stories.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#6B4FD8">
+<link rel="apple-touch-icon" href="img/app/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FablePixels">
+<link rel="stylesheet" href="app.css">
 </head>
 <body class="fpk">
 <header class="topbar no-print">
   <div class="topbar-in" style="max-width:1180px">
     <a class="tb-brand" href="index.html"><span class="px-grid" id="pxBrand"></span><span>FablePixels</span></a>
     <nav class="tb-nav">
-      <a class="tb-link" href="index.html">Stories</a>
-      <a class="tb-link" href="games.html">Games</a>
-      <a class="tb-link" href="passport.html">Passport</a>
-      <a class="tb-link" href="about.html">About</a>
+      <a class="tb-link" href="index.html">Home</a>
+      <a class="tb-link" href="paths.html">Paths</a>
+      <a class="tb-link" href="stories.html">Stories</a>
+      <a class="tb-link" href="games.html">Play</a>
+      <a class="tb-link" href="me.html">Me</a>
     </nav>
   </div>
 </header>
@@ -100,6 +105,26 @@
   </section>
 
   <section class="gu-sec no-print">
+    <h2>Use it like an app</h2>
+    <div class="install" id="installCard">
+      <img src="img/app/icon-192.png" alt="">
+      <div style="flex:1">
+        <div class="t">Put FablePixels on your home screen</div>
+        <div class="d" id="installHow">It opens full-screen like an app, with no browser bar, and every story works offline once it’s been opened here once. Still free, still no sign-up.</div>
+      </div>
+      <button class="btn-main" id="installBtn" style="display:none">Add to home screen</button>
+    </div>
+    <div class="install" style="margin-top:12px;background:#E3F0DF">
+      <img src="img/3d/home.png" alt="" style="border-radius:0">
+      <div style="flex:1">
+        <div class="t">Save every story for offline</div>
+        <div class="d" id="offlineHow">For car rides and places without internet. Downloads all stories and pictures once (about 6 MB).</div>
+      </div>
+      <button class="btn-soft" id="offlineBtn">Save for offline</button>
+    </div>
+  </section>
+
+  <section class="gu-sec no-print">
     <h2>Settings for this device</h2>
     <p>Set it up once, so it’s right when your child plays alone.</p>
     <div class="settings" id="settings"></div>
@@ -107,7 +132,7 @@
 
   <section class="gu-sec no-print">
     <h2>Read the stories together</h2>
-    <p>Each story is our own retelling for kids. The full Bible text is on our sister site, freescripture.org.</p>
+    <p>Each story is our own retelling for kids. The full Bible text is on our sister site, <a href="https://freescripture.org" rel="noopener">Free Scripture</a>.</p>
     <div class="grid-auto" id="sources"></div>
   </section>
 
@@ -120,11 +145,20 @@
     </div>
   </section>
 
-  <footer class="foot no-print">
-    <p class="fline">Bible stories you step inside.</p>
-    <p>Free forever. No sign-ups. No ads.<br>Stories retold from freescripture.org. Bible quotations: Berean Standard Bible, public domain.<br>A <a href="about.html">Hope for Americans</a> project. Made with care in Flagstaff, Arizona.</p>
-  </footer>
+  <section class="k-wrap" style="padding:0 20px 10px"><section class="sis-wrap" aria-labelledby="sisTitle"><span class="eyebrow">Our sister sites</span><h2 id="sisTitle">More free help from Hope for Americans</h2><div class="sis-grid"><a class="sis" href="https://freescripture.org" rel="noopener" target="_blank"><span class="sis-art" style="background:linear-gradient(160deg,#E7F0FF,#A9C6F2)"><img src="img/3d/book.png" alt=""></span><span class="sis-body"><span class="sis-name">Free Scripture</span><span class="sis-dom">freescripture.org</span><span class="sis-who">Grown-ups and older kids</span><span class="sis-txt">Every story here in the full Bible text, told one scene at a time with the verse beside it.</span><span class="sis-go">Visit Free Scripture <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span></a><a class="sis" href="https://luthersworld.com" rel="noopener" target="_blank"><span class="sis-art" style="background:linear-gradient(160deg,#FFF1D6,#F2C47C)"><img src="img/3d/footprints.png" alt=""></span><span class="sis-body"><span class="sis-name">Luther’s World</span><span class="sis-dom">luthersworld.com</span><span class="sis-who">Ages 10 and up</span><span class="sis-txt">Short faith lessons, Luther’s Trail and stamps to collect. Good for confirmation years.</span><span class="sis-go">Visit Luther’s World <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span></a><a class="sis" href="https://digitallutheranchurch.com" rel="noopener" target="_blank"><span class="sis-art" style="background:linear-gradient(160deg,#F1E8FF,#C6B1F0)"><img src="img/3d/pray.png" alt=""></span><span class="sis-body"><span class="sis-name">Digital Lutheran Church</span><span class="sis-dom">digitallutheranchurch.com</span><span class="sis-who">Families</span><span class="sis-txt">A daily prayer to pray together and this Sunday’s reading, explained plainly.</span><span class="sis-go">Visit Digital Lutheran Church <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span></a></div></section></section>
 </main>
+<footer class="site-foot no-print">
+  <div class="sf-in">
+    <div class="sf-brand">
+      <a class="sf-logo" href="index.html"><span class="px-grid sf-px"><span style="background:#F4845F"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span><span style="background:#C99BE0"></span><span style="background:#F4A6C8"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span></span>FablePixels</a>
+      <p>Bible stories you step inside. Free forever. No sign-ups. No ads.</p>
+      <p class="sf-small">A <a href="about.html">Hope for Americans</a> project, made with care in Flagstaff, Arizona.</p>
+    </div>
+    <nav class="sf-col" aria-label="Explore"><b>Explore</b><a href="stories.html">Stories</a><a href="paths.html">Paths</a><a href="games.html">Puzzles and games</a><a href="me.html">My badges</a></nav>
+    <nav class="sf-col" aria-label="For grown-ups"><b>For grown-ups</b><a href="grown-ups.html">Grown-ups corner</a><a href="about.html">About FablePixels</a><a href="privacy.html">Privacy</a><a href="mailto:hello@luthersworld.com">Email us</a></nav>
+    <nav class="sf-col" aria-label="Sister sites"><b>Sister sites</b><a href="https://freescripture.org" rel="noopener" target="_blank">Free Scripture</a><a href="https://luthersworld.com" rel="noopener" target="_blank">Luther’s World</a><a href="https://digitallutheranchurch.com" rel="noopener" target="_blank">Digital Lutheran Church</a></nav>
+  </div>
+</footer>
 
 <style>
 .print-only-title{display:none}
@@ -138,6 +172,7 @@
 <script src="engine.js"></script>
 <script src="stories.js"></script>
 <script src="story-kit.js"></script>
+<script src="app.js"></script>
 <script>
 (function () {
   var esc = FP.esc, viewIdx = FP.riders().active, when = "car";
@@ -248,7 +283,9 @@
     var rows = [
       ["read", "Read aloud", "Reads every line and choice out loud when a screen opens."],
       ["wide", "Wider letters and spaces", "Wider type and more space between words, on every page."],
-      ["calm", "Calm mode", "No moving pictures, and the scariest pictures (robbers, a wolf) are left out."],
+      ["calm", "Calm mode", "No moving pictures or sparkles, gentler words in the scary parts, and the scariest pictures (a wolf, lions, a storm) are left out."],
+      ["sound", "Little sounds", "Soft taps and chimes when your child makes a choice or finishes a story. Quieter in calm mode."],
+      ["older", "Older-kids mode (ages 10–12)", "Same stories and choices, told in a drier, more honest voice with a bit more history."],
       ["refs", "Show Bible references", "Adds the key verse (BSB) at the end of each story."]
     ];
     var h = rows.map(function (r) {
@@ -268,7 +305,7 @@
   function renderSources() {
     document.getElementById("sources").innerHTML = STORY_ORDER.map(function (id) {
       var S = STORIES[id];
-      return '<div class="feature"><img src="' + S.art + '" alt=""><span><b>' + esc(S.title) + '</b>' + esc(S.ref) + ' · <a href="' + S.freescripture + '" rel="noopener">Read it on freescripture.org</a> · <a href="' + S.page + '">Play</a></span></div>';
+      return '<div class="feature"><img src="' + S.art + '" alt=""><span><b>' + esc(S.title) + '</b>' + esc(S.ref) + ' · <a href="' + S.freescripture + '" rel="noopener">Read it on Free Scripture</a> · <a href="' + S.page + '">Play</a></span></div>';
     }).join("");
   }
 
@@ -287,6 +324,30 @@
     renderLenses(); renderSettings(); renderSources();
   }
   renderAll();
+})();
+</script>
+<script>
+(function () {
+  var btn = document.getElementById("installBtn"), how = document.getElementById("installHow");
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  function show() {
+    if (FP.isInstalled()) { how.textContent = "It’s already on this device’s home screen. Every story you’ve opened works offline."; btn.style.display = "none"; return; }
+    if (FP.installEvent) { btn.style.display = ""; return; }
+    if (ios) how.textContent = "On iPhone or iPad: tap the Share button in Safari, then “Add to Home Screen.” It opens full-screen like an app, and stories work offline once opened.";
+  }
+  btn.onclick = function () { FP.install().then(show); };
+  document.addEventListener("fp-can-install", show);
+  var ob = document.getElementById("offlineBtn"), oh = document.getElementById("offlineHow");
+  if (FP.offlineSaved()) { ob.textContent = "Update offline copy"; oh.textContent = "Every story is saved on this device. It works without internet."; }
+  if (!("serviceWorker" in navigator)) { ob.style.display = "none"; oh.textContent = "This browser can’t save stories for offline."; }
+  ob.onclick = function () {
+    ob.disabled = true; ob.textContent = "Saving…";
+    FP.saveOffline(function (m) {
+      if (m.type === "cache-progress") ob.textContent = "Saving… " + Math.round(100 * m.done / m.total) + "%";
+      if (m.type === "cache-done") { ob.disabled = false; ob.textContent = "Saved ✓"; oh.textContent = "Every story is saved on this device. It works without internet."; }
+    });
+  };
+  show();
 })();
 </script>
 </body>

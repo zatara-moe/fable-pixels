@@ -24,7 +24,30 @@ Two or three choices should put the child in **someone else's place** ("Now YOU 
 4. **Make the page**: copy `lost-sheep.html`, rename it to match `page`, then change the title, description, canonical URL, `window.FP_STORY = "…"`, and the "About this story" text.
 5. Add the page to `sitemap.xml`.
 
-That's it. The library, passport, badges and grown-ups corner pick it up automatically.
+6. In `stories.js`, add the story to `STORY_META` (its Bible-timeline `era` and `order`, `ages`, `feelings`, and a one-line `heads` heads-up for the “What to expect” card: say plainly what’s scary or sad, and how it ends up okay), and add its id to any `FEELINGS` and `PATHS` it fits.
+
+That's it. The library, paths, feelings, timeline, ways to know, passport, badges and grown-ups corner pick it up automatically. (See `APP-FRAMEWORK.md`.)
+
+## Older-kids mode (ages 10–12)
+
+At the bottom of `stories.js`, the `OLDER` block holds the Twain-voice version of each story: a `line` (and for choice scenes, a `why`) per scene, in the same order as the story's scenes, plus a `noticed`. Leave a scene as `{}` to keep the younger wording. Kids turn it on from the story's start screen, and grown-ups can set it in the grown-ups corner. See `VOICE.md` for the voice.
+
+## Two-part stories
+
+A long story can be split in two. Give Part 1 `next:"<part-2 id>"` and Part 2 `prev:"<part-1 id>"`, and title them "Name, Part 1: …" and "Name, Part 2: …". Part 1's ending then shows a "Play Part 2" button, and Part 2's start screen suggests playing Part 1 first (until it's been finished). Joseph is the example.
+
+## Seasonal stories (Christmas, Easter)
+
+`SEASONAL` near the bottom of `stories.js` lists stories that take over the homepage feature for part of the year:
+
+```js
+var SEASONAL = [
+  { id:"christmas", from:"11-15", to:"01-06", label:"Christmas story" },
+  { id:"easter", easterBefore:21, easterAfter:14, label:"Easter story" }
+];
+```
+
+Fixed dates are month-day and can wrap the new year. Easter moves every year, so it's set as days before and after Easter Sunday, which the site works out itself. While a story is in season, it replaces "Story of the week" and moves to the front of the shelf.
 
 ## Writing rules (for kids, dyslexic readers and ADHD)
 
@@ -59,16 +82,16 @@ Colors and names match CONTENT-MAP.md, so MOEx can use the same spec.
 
 ## Pictures
 
-Story art is Microsoft's **Fluent 3D Emoji** (MIT license), saved in `img/3d/`. To add one:
-find it at github.com/microsoft/fluentui-emoji (folder `assets/<Name>/3D/`), download the PNG,
-rename it to a short lowercase name (e.g. `camel.png`), and upload it to `img/3d/`.
+Story art is Microsoft's **Fluent Emoji** (MIT license), using the **Color** vector versions so pictures stay sharp on every screen. They're saved in `img/3d/` as `.svg`. To add one:
+find it at github.com/microsoft/fluentui-emoji (folder `assets/<Name>/Color/`, or `assets/<Name>/Medium/Color/` for people), download the SVG,
+rename it to a short lowercase name (e.g. `camel.svg`), and upload it to `img/3d/`. In `stories.js`, `IMG("camel")` finds it.
 For people, use the **Medium** skin-tone version. Never picture God as a person (we use sparkles),
 and we don't picture Jesus; Pip the dove tells his stories.
 
 ### Scene prop format
 
 ```js
-{ img:IMG("whale"), x:50, y:56, s:270, name:"The big fish" }
+{ img:IMG("whale"), x:50, y:56, s:230, name:"The big fish" }
 ```
 
 `x` and `y` are where the center sits, as a percent of the scene (0–100). `s` is the size
