@@ -53,6 +53,7 @@
   <div class="hub-head"><img src="img/3d/star.png" alt=""><div><h1 id="meTitle">Me</h1><p>Everything you’ve found so far. It’s saved on this device only.</p></div></div>
   <div class="me-stats" id="stats"></div>
 
+  <div id="meNext"></div>
   <div class="sec-head"><h2>Badges</h2></div>
   <div class="badge-row" id="badges"></div>
 
@@ -70,15 +71,13 @@
 
   </main>
 <footer class="site-foot no-print">
-  <div class="sf-in">
+  <div class="sf-in sf-slim">
     <div class="sf-brand">
       <a class="sf-logo" href="index.html"><span class="px-grid sf-px"><span style="background:#F4845F"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span><span style="background:#C99BE0"></span><span style="background:#F4A6C8"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span></span>FablePixels</a>
       <p>Interactive Bible stories for kids. Free forever. No sign-ups. No ads.</p>
       <p class="sf-small">A <a href="about.html">Hope for Americans</a> project, made with care in Flagstaff, Arizona.</p>
     </div>
-    <nav class="sf-col" aria-label="Explore"><b>Explore</b><a href="stories.html">Stories</a><a href="paths.html">Paths</a><a href="games.html">Puzzles and games</a><a href="me.html">My badges</a></nav>
-    <nav class="sf-col" aria-label="For grown-ups"><b>For grown-ups</b><a href="grown-ups.html">Grown-ups corner</a><a href="about.html">About FablePixels</a><a href="privacy.html">Privacy</a><a href="mailto:hello@luthersworld.com">Email us</a></nav>
-    <nav class="sf-col" aria-label="Sister sites"><b>Sister sites</b><a href="https://freescripture.org" rel="noopener" target="_blank">Free Scripture</a><a href="https://luthersworld.com" rel="noopener" target="_blank">Luther’s World</a><a href="https://digitallutheranchurch.com" rel="noopener" target="_blank">Digital Lutheran Church</a></nav>
+    <nav class="sf-row" aria-label="For grown-ups"><a href="grown-ups.html" data-gate>Grown-ups corner</a><a href="about.html">About</a><a href="privacy.html">Privacy</a></nav>
   </div>
 </footer>
 
@@ -126,6 +125,14 @@
       '<div class="me-stat"><b>' + pathsDone.length + '</b><span>of ' + PATHS.length + ' paths</span></div>' +
       '<div class="me-stat"><b>' + Object.keys(used).length + '</b><span>of 8 ways to know</span></div>' +
       '<div class="me-stat"><b>' + ordered + '</b><span>put in order</span></div>';
+    /* Your next passport: after 10 stories or 2 paths, once per player until "Not now" */
+    var nx = document.getElementById("meNext"), earned = done.length >= 10 || pathsDone.length >= 2;
+    nx.innerHTML = (earned && typeof FP_HANDOFF !== "undefined" && !FP_HANDOFF.mine()["me-milestone"])
+      ? '<div class="lw-next me-next" id="lwNext"><span class="eyebrow">Your next passport</span><p>You’ve finished ' + (done.length >= 10 ? done.length + ' stories' : pathsDone.length + ' paths') + '. That’s a lot of Bible! When you’re ready for something bigger, Luther’s World has its own passport: eleven stops on Martin Luther’s trail, each with a stamp to collect.</p>' +
+        '<div class="cover-btns" style="margin:0"><a class="btn-main" href="https://luthersworld.com/passport" rel="noopener" target="_blank" id="meGo">See that passport</a><button class="btn-soft" id="meLater">Not now</button></div>' +
+        '<span class="lw-next-note">Luther’s World is our sister site for ages 10 and up. Free, no ads, no sign-up.</span></div>'
+      : "";
+    ["meGo", "meLater"].forEach(function (b) { var e = document.getElementById(b); if (e) e.addEventListener("click", function () { FP_HANDOFF.hide("me-milestone"); if (b === "meLater") nx.innerHTML = ""; }); });
     document.getElementById("badges").innerHTML = Object.keys(TRAITS).map(function (t) {
       var n = counts[t] || 0, T = TRAITS[t];
       return '<div class="badge-k' + (n ? '' : ' none') + '"><img src="' + T.img + '" alt=""><span><span class="bn">' + esc(T.name) + '</span><br><span class="bc">' + (n ? '× ' + n : 'Still to find') + '</span></span></div>';

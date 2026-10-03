@@ -50,3 +50,7 @@ The grown-ups corner (`grown-ups.html`) stays behind the press-and-hold gate. An
 | `app.js` | Tabs, grown-ups gate, path progress, story cards, offline and install |
 | `app.css` | Tab bar and hub page styles |
 | `story-player.js` | Shows the “What to expect” card (length, who you'll be, heads-up, calm mode), the screens-left counter, "Path: … story 2 of 4", "Where it fits in the Bible", and "Next on the path" or "Path complete!" at the end |
+
+## Links to other sites
+
+Inside the app, links to sister sites appear in only three places: the "Ready for more?" card at the end of a story (Older-kids mode only, from `LW_NEXT` in `stories.js`), the "Your next passport" card on Me (after 10 stories or 2 paths), and "When they're ready" in the grown-ups corner. Each story's "Going deeper?" line links to that story on Free Scripture. Everything else lives on the About page. Dismissals are saved per player in `fp_handoff`.

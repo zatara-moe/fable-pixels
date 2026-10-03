@@ -105,3 +105,4 @@ and we don't picture Jesus; Pip the dove tells his stories.
 | `fp_stories` | Each player's progress, choices and lenses per story |
 | `fp_settings` | Read aloud, wider letters, calm mode, Bible references, stopping point |
 | `fp_passport` | Puzzle stamps, plus `story:<id>` stamps |
+| `fp_handoff` | Which "Ready for more?" and "Your next passport" cards each player has dismissed |

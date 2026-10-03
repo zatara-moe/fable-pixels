@@ -3,7 +3,7 @@
    Pictures: saved copy first (they never change), internet if missing.
    CORE is saved on the first visit (small). ALL is saved when a grown-up taps
    "Save every story for offline", or automatically once added to the home screen. */
-var VERSION = "fp-seo3-2026-10-03";
+var VERSION = "fp-handoff-2026-10-03";
 var CORE = [
 "about.html",
 "app.css",

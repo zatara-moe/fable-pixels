@@ -787,3 +787,20 @@ body.game .featured-tag{display:none}
 /* every main "go" button is yellow with ink text, on every page and every surface */
 .btn-main{background:var(--k-sun)!important;color:var(--k-ink)!important;box-shadow:0 5px 0 var(--k-sun-deep)!important;border:0!important}
 .btn-main:active{box-shadow:0 2px 0 var(--k-sun-deep)!important}
+
+/* ---------- Ready for more? (Luther's World hand-off, Oct 2026) ---------- */
+.lw-next{display:flex;flex-direction:column;gap:10px;margin:14px 0;padding:18px 20px;border-radius:24px;background:#FFF6E0;border:1px solid #F2DDA4}
+.lw-next p{margin:0;font-size:18px;line-height:1.6;color:var(--k-ink)}
+.lw-next-note{font-size:14px;color:var(--k-ink3)}
+.me-next{margin:22px 0 4px}
+/* ---------- slim footer: the tab bar is the menu ---------- */
+.sf-in.sf-slim{grid-template-columns:1fr auto;align-items:end}
+.sf-row{display:flex;flex-wrap:wrap;gap:4px 20px}
+.sf-row a{display:flex;align-items:center;min-height:44px;font-size:16px;font-weight:500;color:var(--k-ink);text-decoration:none}
+.sf-row a:hover,.sf-row a:focus-visible{color:var(--k-acc);text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){.sf-in.sf-slim{grid-template-columns:1fr}}
+/* small phones (320px): let grids and cards shrink instead of spilling sideways */
+.gu-hero{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.grid-auto{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+.ab-card>*,.feature>span{min-width:0}
+@media (max-width:360px){.ab-card{padding:18px 16px;gap:12px}.ab-card img{width:52px;height:52px}}

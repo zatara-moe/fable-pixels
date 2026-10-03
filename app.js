@@ -65,7 +65,7 @@
       document.body.appendChild(gate);
     }
     var hold = document.getElementById("hold"), fill = document.getElementById("holdFill"), iv = null, pct = 0, last = null;
-    function open(e) { last = e && e.currentTarget; gate.classList.add("show"); pct = 0; fill.style.width = "0"; hold.focus(); }
+    function open(e) { if (e && e.preventDefault) e.preventDefault(); last = e && e.currentTarget; gate.classList.add("show"); pct = 0; fill.style.width = "0"; hold.focus(); }
     function close() { gate.classList.remove("show"); stop(); if (last) last.focus(); }
     function start() { if (iv) return; iv = setInterval(function () { pct += 5; fill.style.width = pct + "%"; if (pct >= 100) { clearInterval(iv); iv = null; location.href = "grown-ups.html"; } }, 150); }
     function stop() { clearInterval(iv); iv = null; if (pct < 100) { pct = 0; fill.style.width = "0"; } }

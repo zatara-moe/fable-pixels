@@ -11,6 +11,19 @@
 
 No build step and no new services. Everything still runs as plain static files.
 
+## Newest: Luther's World hand-off, and fewer links (October 3, 2026)
+
+**The rule:** inside the app, no links to other sites except where a grown-up decides, or where a child has earned the next step. Sister sites live on the About page.
+
+- **Footer, every page:** now just the FablePixels blurb plus Grown-ups corner, About and Privacy. The "Explore" column (the tab bar already does that) and the "Sister sites" column are gone. The Grown-ups corner link now opens the press-and-hold gate like every other grown-ups button.
+- **"Ready for more?" at the end of a story:** only in Older-kids mode. It names the place on Luther's World that continues that story (Jonah → the Bible Stories stop, Easter → the Christ Is Risen lesson, the Prodigal Son → Forgive Us, and so on). "Not now" hides it for that story and that player. The map is `LW_NEXT` at the bottom of `stories.js`.
+- **Me tab: "Your next passport":** after 10 stories or 2 finished paths, one card points to the Luther's World passport. "Not now" hides it for that player.
+- **Grown-ups corner:** the three sister-site cards became **"When they're ready"**: Luther's World as the next step, with one line pointing to About for the others.
+- **Story end, For grown-ups:** the "Going deeper?" line now links only to that story on Free Scripture.
+- **"Safe to use alone"** in the grown-ups corner now says the one exception to "no links out": the Older-kids card.
+- **Small phones (320px):** the grown-ups hero and the About cards no longer spill sideways.
+- `sw.js` VERSION is now `fp-handoff-2026-10-03`.
+
 ## Newest: one reading order (October 3, 2026)
 
 **Colours stay soft.** We tried deep colours with white text on every card and went back to the soft look:

@@ -35,7 +35,7 @@ Grown-ups area: grown-ups.html, behind a press-and-hold gate.
 
 ## Where things live
 
-- **Story list, feelings, paths, seasonal picks:** `stories.js`
+- **Story list, feelings, paths, seasonal picks, and the Luther's World hand-off map (`LW_NEXT`):** `stories.js`
 - **One page per story:** e.g. `lost-sheep.html`. Each one sets `FP_STORY` and loads `story-kit.js` + `story-player.js`
 - **Tabs, gate, offline, story cards:** `app.js`
 - **Styles:** `stories.css` (story look), `app.css` (app shell + overrides), `styles.css` (puzzles)

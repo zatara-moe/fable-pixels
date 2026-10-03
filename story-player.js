@@ -329,6 +329,9 @@
         '<div class="pip end1-pip"><img src="' + PIP.img + '" alt="Pip the dove"><div><div class="who">' + esc(S.bigIdea.title) + '</div><div class="say" id="say-noticed">' + W(noticedOf()) + '</div>' +
           '<button class="btn-soft" style="margin-top:8px;min-height:44px" data-act="hear-noticed">' + ICON.speak.replace('viewBox', 'width="20" height="20" viewBox') + 'Hear it</button></div></div>' +
         nextHTML +
+        (FP_HANDOFF.showFor(ID) ? '<div class="lw-next" id="lwNext"><span class="eyebrow">Ready for more?</span><p>' + esc(LW_NEXT[ID].line) + '</p>' +
+          '<div class="cover-btns" style="margin:0"><a class="btn-main" href="' + FP_HANDOFF.url(ID) + '" rel="noopener" target="_blank" data-act="lw-go">Go to Luther’s World</a><button class="btn-soft" data-act="lw-later">Not now</button></div>' +
+          '<span class="lw-next-note">Luther’s World is our sister site for ages 10 and up. Free, no ads, no sign-up.</span></div>' : '') +
         '<a class="end1-order" href="order.html?s=' + ID + '"><img src="img/3d/puzzle.png" alt=""><span><b>Put it in order</b><br>Can you remember what happened first?</span></a>' +
         /* everything for grown-ups, one tap away */
         '<details class="end1-grown"><summary>For grown-ups: verse, questions and an “Ask me” card</summary><div class="end1-gbody">' +
@@ -339,7 +342,7 @@
             S.talk.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") + '</ol>' +
           (S.calmNote ? '<p style="font-size:15px;color:var(--k-ink3)">' + esc(S.calmNote) + '</p>' : '') +
           '<a href="grown-ups.html" style="font-size:16px;font-weight:600">See every choice in the grown-ups corner</a>' +
-          '<p class="sister">Going deeper? Read the whole story on <a href="' + S.freescripture + '" rel="noopener" target="_blank">Free Scripture</a>. <a href="https://luthersworld.com" rel="noopener" target="_blank">Luther’s World</a> has short faith lessons for ages 10 and up, and <a href="https://digitallutheranchurch.com" rel="noopener" target="_blank">Digital Lutheran Church</a> has a daily prayer to pray together.</p>' +
+          '<p class="sister">Going deeper? Read the whole story on <a href="' + S.freescripture + '" rel="noopener" target="_blank">Free Scripture</a>.</p>' +
         '</div></details>' +
       '</div>';
   }
@@ -470,6 +473,7 @@
     else if (act === "more") { st.more[st.i] = true; FP.hush(); renderPlay(); FP.speak([{ text: whyOf(scene()), el: el("say-why") }]); var w = el("say-why"); if (w && w.scrollIntoView) w.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
     else if (act === "voice") { if (FP.isSpeaking()) { FP.hush(); voiceBtn(false); } else speakScene(true); }
     else if (act === "cover") { save(false); go("cover"); }
+    else if (act === "lw-later" || act === "lw-go") { FP_HANDOFF.hide(ID); if (act === "lw-later") { var ln = el("lwNext"); if (ln) ln.remove(); } return; }
     else if (act === "replay") speakScene(true);
     else if (act === "hear-noticed") FP.speak([{ text: noticedOf(), el: el("say-noticed") }]);
     else if (act === "hear-preview") FP.speak([{ text: previewText() }]);

@@ -2604,3 +2604,43 @@ var BIBLE_WORDS = {
   "6": "John 20:15–16"
  }
 };
+
+/* ============================================================
+   READY FOR MORE? — the hand-off to Luther's World
+   Shown only in Older kids mode, at the end of a story, once per
+   story per player (or until "Not now"). Plus one milestone card on
+   Me and one section in the grown-ups corner. No other links to
+   sister sites inside the app: they live on About.
+   Each story points to the place on Luther's World that continues it.
+   ============================================================ */
+var LW_HOME = "https://luthersworld.com/";
+var LW_NEXT = {
+  "jonah":          { u:"worlds/scripture", t:"Bible Stories", line:"Jonah tried to outrun God and found out God doesn’t give up on people. Luther’s World puts Jonah beside Noah, Joseph, David and Daniel, with more to dig into." },
+  "noah":           { u:"worlds/scripture", t:"Bible Stories", line:"Noah trusted God before he could see how it would end. Luther’s World has Noah and five more big Bible stories, with a timeline to see where each one fits." },
+  "joseph-1":       { u:"worlds/scripture", t:"Bible Stories", line:"Joseph’s story is long, and it gets better the more you know. Luther’s World looks at it beside other big Bible stories, with a timeline and games." },
+  "joseph-2":       { u:"worlds/scripture", t:"Bible Stories", line:"Joseph forgave the brothers who hurt him. Luther’s World looks at his story beside other big Bible stories, with a timeline and games." },
+  "david":          { u:"learn/kings-and-prophets", t:"Kings and Prophets", line:"David went from shepherd boy to king. Luther’s World picks up from there: the kings who came after him, and the prophets who told them the truth." },
+  "daniel":         { u:"worlds/scripture", t:"Bible Stories", line:"Daniel kept praying when it was against the rules. Luther’s World has more people who stood firm, including Martin Luther himself." },
+  "moses":          { u:"learn/rescued-and-led", t:"Rescued and Led", line:"Moses didn’t feel ready, and God sent him anyway. Luther’s World tells what happened next: how God led a whole people out of Egypt." },
+  "ruth":           { u:"learn/the-big-story", t:"The Big Story", line:"Ruth’s great-grandson was King David. Luther’s World shows how stories like hers fit into the Bible’s one big story." },
+  "esther":         { u:"learn/the-big-story", t:"The Big Story", line:"Esther spoke up when it was scary. Luther’s World shows where her story fits in the Bible’s one big story." },
+  "elijah":         { u:"learn/kings-and-prophets", t:"Kings and Prophets", line:"Elijah was one of the prophets who told kings the truth. Luther’s World has the rest of the kings and prophets." },
+  "christmas":      { u:"learn/the-messiah", t:"The Messiah", line:"God’s people waited a very long time for a promised king, and he came as a baby in a manger. Luther’s World looks at what they hoped for, and how Jesus surprised them." },
+  "easter":         { u:"learn/christ-is-risen", t:"Christ Is Risen", line:"Easter morning changes everything. Luther’s World takes a closer look at the empty tomb, and why it matters." },
+  "good-samaritan": { u:"learn/the-neighbor", t:"The Neighbor", line:"Jesus told this story to answer a trick question: who is my neighbor? Luther’s World asks what loving your neighbor looks like today." },
+  "prodigal-son":   { u:"learn/forgive-us", t:"Forgive Us", line:"This story is about coming home and being forgiven. Luther’s World looks at the line in the Lord’s Prayer that asks God to forgive us, as we forgive others." },
+  "lost-sheep":     { u:"learn/forgive-us", t:"Forgive Us", line:"The shepherd went looking for just one. Luther’s World looks at forgiveness in the Lord’s Prayer: being forgiven, and forgiving others." },
+  "zacchaeus":      { u:"learn/forgive-us", t:"Forgive Us", line:"Zacchaeus changed after Jesus came to his house. Luther’s World looks at forgiveness in the Lord’s Prayer: being forgiven, and forgiving others." },
+  "four-friends":   { u:"learn/forgive-us", t:"Forgive Us", line:"Before Jesus healed the man, he said, “Your sins are forgiven.” Luther’s World looks at what forgiveness means, starting with the Lord’s Prayer." },
+  "storm":          { u:"learn/teach-us-to-pray", t:"Teach Us to Pray", line:"In the storm, the friends cried out to Jesus. Luther’s World has a whole set of lessons on prayer, one line of the Lord’s Prayer at a time." },
+  "mustard-seed":   { u:"learn/kingdom-and-will", t:"Thy Kingdom Come", line:"Jesus said God’s kingdom starts small, like a seed. Luther’s World looks at what we mean when we pray “Thy kingdom come.”" }
+};
+var FP_HANDOFF = {
+  key: "fp_handoff",
+  all: function () { try { return JSON.parse(localStorage.getItem(this.key) || "{}"); } catch (e) { return {}; } },
+  mine: function () { return this.all()[FP.riderKey()] || {}; },
+  hide: function (id) { try { var a = this.all(), rk = FP.riderKey(); a[rk] = a[rk] || {}; a[rk][id] = 1; localStorage.setItem(this.key, JSON.stringify(a)); } catch (e) {} },
+  /* the story-end card: Older kids mode only, once per story per player */
+  showFor: function (id) { return !!LW_NEXT[id] && !!FP.settings().older && !this.mine()[id]; },
+  url: function (id) { return LW_HOME + (LW_NEXT[id] ? LW_NEXT[id].u : ""); }
+};
