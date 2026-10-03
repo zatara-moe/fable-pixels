@@ -6,7 +6,7 @@ Needs: pip install playwright && playwright install chromium
 
 Story cards read stories.js (cover gradient, art, question, ref, minutes) and the
 story page itself (its <h1> and "educationalLevel" ages). Hub cards come from HUBS below.
-Writes img/og/<page>.png. Home keeps the hand-made og-image.png.
+Writes img/og/<page>.png, plus og-image.png for Home.
 See docs/SEO.md for the rules every page follows.
 """
 import os, re, html
@@ -18,7 +18,7 @@ def P(*a): return os.path.join(ROOT,*a)
 # eyebrow, title, sentence, chips, art (img/3d/<art>.png), gradient start, gradient end
 HUBS={'stories.html': ('Every story',
                   'All Bible stories',
-                  'Pick a story and step inside. You make the choices.',
+                  'Every story read aloud. Kids make the choices.',
                   ['19 stories', 'Ages 4–12', 'Read aloud'],
                   'book',
                   '#E6E8FF',
@@ -87,9 +87,9 @@ HUBS={'stories.html': ('Every story',
                     '#FFD3C2',
                     '#E8836B'),
  'about.html': ('About us',
-                'Bible stories you step inside',
-                'Free read-aloud stories built for every kind of mind.',
-                ['No ads', 'No sign-ups', 'A Hope for Americans project'],
+                'Interactive Bible stories',
+                'Read aloud, free, and built for every kind of mind.',
+                ['No ads', 'No sign-ups', 'Nonprofit'],
                 'sparkles',
                 '#ECE3FF',
                 '#9C8FD8'),
@@ -155,6 +155,29 @@ p{{font-size:32px;line-height:1.3;color:#3D3358}}
 <div class="eb">{e(eyebrow)}</div><h1>{e(title)}</h1><p>{e(sentence)}</p><div class="ch">{chips}</div></div>
 <div class="tile"><img src="file://{SITE}/img/3d/{art}.png"></div></body></html>'''
 
+
+def home_card():
+    """Home share card (og-image.png): the brand line with four story pictures."""
+    px="".join(f'<i style="background:{c}"></i>' for c in PX)
+    tiles="".join(f'<div class="t" style="background:{bg}"><img src="file://{SITE}/img/3d/{a}.png"></div>'
+                  for a,bg in [("lion","#EDE6FF"),("whale","#FFE07D"),("ewe","#DDEFE3"),("rainbow","#FFE1D6")])
+    return f'''<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="file://{SITE}/fonts/fonts.css"><style>
+*{{box-sizing:border-box;margin:0}}
+body{{width:1200px;height:630px;background:#FDF6EC;font-family:Lexend,sans-serif;color:#2A2140;display:flex;align-items:center;padding:0 80px;gap:48px;overflow:hidden}}
+.l{{flex:1;display:flex;flex-direction:column;gap:24px}}
+.brand{{display:flex;align-items:center;gap:12px;font-weight:600;font-size:28px;color:#6B4FD8}}
+.px{{display:grid;grid-template-columns:repeat(3,11px);gap:3px}} .px i{{width:11px;height:11px;border-radius:3px}}
+h1{{font-weight:700;font-size:68px;line-height:1.08;letter-spacing:-.5px}}
+p{{font-size:31px;line-height:1.35;color:#3D3358}}
+.g{{display:grid;grid-template-columns:170px 170px;gap:22px;flex:none}}
+.t{{width:170px;height:170px;border-radius:32px;display:flex;align-items:center;justify-content:center}}
+.t img{{width:128px;height:128px;filter:drop-shadow(0 8px 10px rgba(42,33,64,.15))}}
+</style></head><body><div class="l"><div class="brand"><span class="px">{px}</span>FablePixels</div>
+<h1>Interactive Bible stories for kids</h1>
+<p>Your child makes the choices,<br>then hears what really happened.<br>Read aloud. Free, no ads.</p></div>
+<div class="g">{tiles}</div></body></html>'''
+
 def main():
     jobs=stories()
     for p,(eb,t,s,det,art,c1,c2) in HUBS.items():
@@ -168,6 +191,10 @@ def main():
             pg.goto("file://"+tmp); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(150)
             if pg.evaluate("document.body.scrollHeight>630"): print("TOO TALL, shorten the text:",p)
             pg.screenshot(path=P("img","og",p.replace(".html",".png")))
+        open(tmp,"w",encoding="utf-8").write(home_card())
+        pg.goto("file://"+tmp); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(150)
+        if pg.evaluate("document.body.scrollHeight>630"): print("TOO TALL: home card")
+        pg.screenshot(path=P("og-image.png"))
         b.close()
     os.remove(tmp)
     print(len(jobs),"share cards written to img/og/")

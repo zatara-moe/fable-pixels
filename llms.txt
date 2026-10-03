@@ -1,6 +1,6 @@
 # FablePixels
 
-> Free, ad-free, interactive Bible stories for kids ages 4–12. Children step inside each story, make choices as the characters, then see what really happened. Every line is read aloud. Designed for dyslexic, ADHD and autistic kids: no timers, no scores, no wrong answers, calm mode and wide-letter settings. No accounts or tracking; progress stays on the device. A project of Hope for Americans, a nonprofit in Flagstaff, Arizona.
+> Free, ad-free, interactive Bible stories for kids ages 4–12. Children decide what they would do as the characters, then hear what really happened in the Bible. Every line is read aloud. Designed for dyslexic, ADHD and autistic kids: no timers, no scores, no wrong answers, calm mode and wide-letter settings. No accounts or tracking; progress stays on the device. A project of Hope for Americans, a nonprofit in Flagstaff, Arizona.
 
 ## Bible stories
 
@@ -42,7 +42,7 @@
 ## For parents and caregivers
 
 - [Grown-ups corner](https://fablepixels.com/grown-ups.html): For parents: see the choices your child made in each FablePixels Bible story, get a question to talk about, and set up read-aloud, wide letters and calm mode.
-- [Bible stories you step inside](https://fablepixels.com/about.html): FablePixels is a free, ad-free set of read-aloud Bible stories where kids make the choices, built for every kind of mind. A Hope for Americans project.
+- [About FablePixels](https://fablepixels.com/about.html): FablePixels is a free, ad-free set of read-aloud Bible stories where kids make the choices, built for every kind of mind. A Hope for Americans project.
 - [We collect nothing](https://fablepixels.com/privacy.html): FablePixels collects nothing: no accounts, no ads, no tracking. Progress is saved only on your own device.
 
 ## Sister sites
