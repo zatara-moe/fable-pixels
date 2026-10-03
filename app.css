@@ -804,3 +804,10 @@ body.game .featured-tag{display:none}
 .grid-auto{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
 .ab-card>*,.feature>span{min-width:0}
 @media (max-width:360px){.ab-card{padding:18px 16px;gap:12px}.ab-card img{width:52px;height:52px}}
+/* links: never the browser's default blue. :where() keeps this weaker than any styled link */
+:where(a){color:#43299E;text-underline-offset:3px;text-decoration-thickness:1px}
+:where(a):hover{color:var(--k-acc)}
+a.featured{color:var(--k-ink);text-decoration:none}
+.src-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.src-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--k-line);border-radius:14px;background:#fff;color:var(--k-ink);font-size:15px;font-weight:600;text-decoration:none}
+.src-btn:hover,.src-btn:focus-visible{border-color:var(--k-acc)}

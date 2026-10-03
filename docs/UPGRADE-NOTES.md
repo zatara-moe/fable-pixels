@@ -22,7 +22,8 @@ No build step and no new services. Everything still runs as plain static files.
 - **Story end, For grown-ups:** the "Going deeper?" line now links only to that story on Free Scripture.
 - **"Safe to use alone"** in the grown-ups corner now says the one exception to "no links out": the Older-kids card.
 - **Small phones (320px):** the grown-ups hero and the About cards no longer spill sideways.
-- `sw.js` VERSION is now `fp-handoff-2026-10-03`.
+- **No more browser-blue links.** The "About this story" box under every story now has two buttons (Read the whole story on Free Scripture, and Grown-ups corner, which opens the gate) instead of underlined blue links. The grown-ups "Read the stories together" list uses small Play and Free Scripture buttons. Every remaining text link (Privacy, story start screen) uses the brand ink colour. Privacy points to About for the sister sites instead of listing them.
+- `sw.js` VERSION is now `fp-handoff2-2026-10-03`.
 
 ## Newest: one reading order (October 3, 2026)
 

@@ -315,7 +315,7 @@
   function renderSources() {
     document.getElementById("sources").innerHTML = STORY_ORDER.map(function (id) {
       var S = STORIES[id];
-      return '<div class="feature"><img src="' + S.art + '" alt=""><span><b>' + esc(S.title) + '</b>' + esc(S.ref) + ' · <a href="' + S.freescripture + '" rel="noopener">Read it on Free Scripture</a> · <a href="' + S.page + '">Play</a></span></div>';
+      return '<div class="feature"><img src="' + S.art + '" alt=""><span><b>' + esc(S.title) + '</b>' + esc(S.ref) + '<span class="src-links"><a class="src-btn" href="' + S.page + '">Play</a><a class="src-btn" href="' + S.freescripture + '" rel="noopener" target="_blank">Read it on Free Scripture</a></span></span></div>';
     }).join("");
   }
 
