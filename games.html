@@ -133,6 +133,14 @@
   .rider.on .av{animation:none}
   .tilt-inner{transform:none !important}
 }
+
+/* 3. Today's puzzle: picture in its own column at the right, sized to the card */
+body.game .featured-top{display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:center;text-align:left}
+body.game .featured-top > *{grid-column:1;justify-self:start}
+body.game .featured-motif{grid-column:2;grid-row:1 / span 5;margin:0;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.75),rgba(255,255,255,0));display:flex;align-items:center;justify-content:center}
+body.game .featured-motif img.e3d{max-width:150px!important;max-height:150px!important;width:150px;height:150px}
+@media (max-width:600px){body.game .featured-motif{width:110px;height:110px}body.game .featured-motif img.e3d{width:92px!important;height:92px!important}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#6B4FD8">
@@ -185,13 +193,13 @@
   <!-- FEATURED DAILY -->
   <a class="featured" id="featured" href="#">
     <div class="featured-top" id="featuredTop">
-      <span class="featured-badge">Today's puzzle</span>
+      <span class="featured-badge">Bible puzzles</span>
       <div class="featured-motif" id="fMotif"></div>
       <div class="featured-name" id="fName"></div>
       <div class="featured-tag" id="fTag"></div>
       <div class="featured-flavor" id="fFlavor"></div>
     </div>
-    <span class="featured-cta" id="fCta">Play today's puzzle &rarr;</span>
+    <span class="featured-cta" id="fCta">Play Bible puzzles &rarr;</span>
   </a>
 
   <!-- PASSPORT STRIP -->
@@ -206,8 +214,8 @@
   <!-- WORLDS (tilt cards) -->
   <section class="cast-section">
     <div class="cast-head">
-      <div class="cast-title">Step into a world</div>
-      <div class="cast-sub">Pick a character. Each one is a whole set of puzzles.</div>
+      <div class="cast-title">More puzzle worlds</div>
+      <div class="cast-sub">Puzzles from classic books. Each world is a whole set of puzzles.</div>
     </div>
     <div class="cast-grid" id="castGrid"></div>
   </section>
@@ -246,7 +254,7 @@
    ============================================================ */
 (function(){
   if(typeof WORLDS==="undefined"){console.error("worlds.js did not load");return;}
-  var keys=Object.keys(WORLDS);
+  var keys=["bible"].concat(Object.keys(WORLDS).filter(function(k){return k!=="bible";}));
 
   /* brand marks + hero pixel row */
   buildPixelBrand(document.getElementById("pxBrand"));
@@ -318,7 +326,7 @@
   /* ---------- FEATURED daily ---------- */
   (function(){
     var dailyN=Math.floor(Date.now()/86400000);
-    var fk=keys[dailyN%keys.length],w=WORLDS[fk];
+    var fk="bible",w=WORLDS[fk]; /* FablePixels is Bible stories first */
     var top=document.getElementById("featuredTop");top.style.setProperty("--f-soft",w.accSoft);
     var f=document.getElementById("featured");f.style.setProperty("--f-acc",w.acc);
     var cta=document.getElementById("fCta");cta.style.setProperty("--f-deep",w.accDeep);cta.style.color=w.accDeep;
@@ -348,6 +356,7 @@
   function renderWorlds(){
     var grid=document.getElementById("castGrid");grid.innerHTML="";
     keys.forEach(function(k){
+      if(k==="bible")return; /* the Bible world is "Today's puzzle" at the top */
       var w=WORLDS[k],got=riderEarned(riders.active,k);
       var wrap=document.createElement("div");wrap.className="tilt";
       var a=document.createElement("a");a.className="tilt-inner";
@@ -356,8 +365,8 @@
       a.innerHTML=
         '<span class="tilt-glare"></span>'+
         '<div class="cc-motif">'+w.motif+'</div>'+
+        '<div class="cc-tag eyebrow">'+esc(w.tag)+'</div>'+
         '<div class="cc-name">'+esc(w.name)+'</div>'+
-        '<div class="cc-tag">'+esc(w.tag)+'</div>'+
         '<div class="cc-flavor">'+esc(w.flavor)+'</div>'+
         '<div class="cc-foot"><span class="cc-stamp '+(got?"earned":"unearned")+'">'+(got?"\u2713 "+esc(w.archetype):"Stamp not yet earned")+'</span><span class="cc-go">Play &rarr;</span></div>';
       wireTilt(wrap,a);

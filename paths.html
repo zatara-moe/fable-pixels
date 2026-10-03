@@ -67,8 +67,9 @@
     var st = FP.path(P.id), steps = "";
     for (var i = 0; i < st.total; i++) steps += '<span class="s' + (i < st.done ? ' past' : '') + '"></span>';
     return '<a class="path-card" style="--pc:' + P.color + '" href="paths.html?p=' + P.id + '">' +
-      '<span class="top"><img src="' + P.img + '" alt=""><span><span class="n">' + esc(P.title) + '</span><br><span class="a">' + st.total + ' stories · ' + esc(P.ages) + '</span></span></span>' +
+      '<span class="top"><img src="' + P.img + '" alt=""><span class="n">' + esc(P.title) + '</span></span>' +
       '<span class="b">' + esc(P.blurb) + '</span>' +
+      '<span class="a">' + st.total + ' stories · ' + esc(P.ages) + '</span>' +
       (st.complete ? '<span class="stamp-badge">★ Path stamp earned</span>' : '<span class="steps">' + steps + '<span class="lbl">' + (st.done ? st.done + ' of ' + st.total : 'Start') + '</span></span>') + '</a>';
   }
 
@@ -93,9 +94,10 @@
     view.innerHTML =
       '<p style="margin:16px 0 0"><a class="more" href="paths.html" style="font-weight:600;color:var(--k-acc-deep)">← All paths</a></p>' +
       '<div class="path-card" style="--pc:' + P.color + ';margin-top:10px;max-width:760px">' +
-        '<span class="top"><img src="' + P.img + '" alt=""><span><span class="n" style="font-size:30px">' + esc(P.title) + '</span><br><span class="a">' + st.total + ' stories · ' + esc(P.ages) + '</span></span>' +
+        '<span class="top"><img src="' + P.img + '" alt=""><span><span class="eyebrow">Path</span><span class="n" style="font-size:30px">' + esc(P.title) + '</span></span>' +
         '<button class="round" id="hearPath" aria-label="Hear about this path" style="margin-left:auto">' + FP.ICON_SPEAK + '</button></span>' +
         '<span class="b" style="font-size:18px">' + esc(P.blurb) + '</span>' +
+        '<span class="a">' + st.total + ' stories · ' + esc(P.ages) + '</span>' +
         (st.complete ? '<span class="stamp-badge">★ You finished this path and earned its stamp!</span>' : '<span class="steps">' + steps + '<span class="lbl">' + st.done + ' of ' + st.total + ' done</span></span>') +
         (st.complete ? '' : '<a class="btn-main" style="align-self:flex-start" href="' + FP.pathLink(st.next, P.id) + '">' + (st.done ? 'Keep going' : 'Start the path') + '</a>') +
       '</div>' +

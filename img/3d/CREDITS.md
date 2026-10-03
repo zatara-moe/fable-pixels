@@ -20,3 +20,11 @@ Our own pictures, made from Fluent emoji parts (same MIT license): `ark.svg` (th
 
 Story covers (img/covers/*.webp), Goliath (giant.png), seed.png and cup.png are arranged
 from Microsoft Fluent Emoji 3D pictures (MIT licence) by make_3d_art.py.
+
+
+## Added in the October 3 picture pass
+From Microsoft Fluent 3D Emoji (MIT): `cactus`, `hut`, `manger` (basket), `hugface` (hugging face),
+`megaphone`, `lawteacher` (old man), `levite` (man), `daniel` (man).
+Made from Fluent 3D parts: `coat` and `royalrobe` (recoloured coat), `cup` (trophy made silver),
+`sandal` (thong sandal made leather), `helmet` and `giant` (helmet made bronze), `moses` (man with beard + staff),
+`cross` (wooden cross drawn to match).

@@ -38,7 +38,7 @@ var LENS_ORDER = ["sense","memory","reason","language","emotion","faith","imagin
 var TRAITS = {
   mercy:     { name:"Mercy",        img:IMG("heart") },
   courage:   { name:"Courage",      img:IMG("lion") },
-  honesty:   { name:"Honesty",      img:IMG("talk") },
+  honesty:   { name:"Honesty",      img:IMG("speech") },
   humility:  { name:"Humility",     img:IMG("bow") },
   loyalty:   { name:"Loyalty",      img:IMG("hearthands") },
   restraint: { name:"Self-control", img:IMG("shield") }
@@ -95,7 +95,7 @@ var STORIES = {
     page:"jonah-and-the-big-fish.html",
     title:"Jonah and the Big Fish", q:"Can you run away from God?",
     ref:"Jonah 1–4", theme:"feelings", art:IMG("whale"),
-    cover:"linear-gradient(135deg,#7FC4F5 0%,#2B6CB0 100%)", minutes:10,
+    cover:"linear-gradient(135deg,#CDEBFF 0%,#6AA6E4 100%)", minutes:10,
     freescripture:"https://freescripture.org/stories/jonah/",
     verse:{ t:"“I knew that You are a gracious and compassionate God, slow to anger, abounding in loving devotion…”", r:"Jonah 4:2" },
     acts:[ {name:"The Call", img:IMG("sparkles")}, {name:"The Storm", img:IMG("boat")}, {name:"The Big Fish", img:IMG("whale")}, {name:"Nineveh", img:IMG("city")} ],
@@ -125,7 +125,7 @@ var STORIES = {
         props:[ {img:IMG("storm"),x:20,y:28,s:160,name:"A great big storm"}, {img:IMG("boat"),x:50,y:58,s:230,name:"The ship, rocking and rolling"}, {img:IMG("jonahsleep"),x:64,y:50,s:110,name:"Jonah, fast asleep below deck"}, {img:IMG("wave"),x:84,y:66,s:170,name:"Waves as tall as houses"} ],
         line:"Wake up, sleepyhead! How can you sleep in a storm like this? Get up and pray to your God!",
         ask:"You know this storm is because of you. What do you do?",
-        choices:[ {img:IMG("talk"),label:"Tell the truth"}, {img:IMG("zip"),label:"Stay quiet"} ],
+        choices:[ {img:IMG("speech"),label:"Tell the truth"}, {img:IMG("zip"),label:"Stay quiet"} ],
         taken:1, who:"Jonah chose",
         same:"Jonah kept quiet too, at least at first.",
         diff:"That’s the honest thing to do. But Jonah kept quiet, at least at first.",
@@ -165,7 +165,7 @@ var STORIES = {
         grownAsk:"When things feel dark or scary, what helps you know you’re not alone?" },
 
       { type:"choice", act:2, bg:BG.beach, speaker:PIP,
-        props:[ {img:IMG("jonah"),x:32,y:58,s:200,name:"Jonah, a bit soggy"}, {img:IMG("sparkles"),x:54,y:26,s:110,name:"God speaks again"}, {img:IMG("sunrise"),x:78,y:50,s:160,name:"A brand-new morning"} ],
+        props:[ {img:IMG("jonah"),x:32,y:58,s:200,name:"Jonah, a bit soggy"}, {img:IMG("sparkles"),x:54,y:26,s:110,name:"God speaks again"}, {img:IMG("sun"),x:78,y:50,s:160,name:"A brand-new morning"} ],
         line:"Then the fish spat Jonah out onto the beach. It was messy, but Jonah didn’t mind one bit. And God said again, “Go to Nineveh.”",
         ask:"Jonah ran away once. What should he do now?",
         choices:[ {img:IMG("walk"),label:"Go this time"}, {img:IMG("run"),label:"Run away again"} ],
@@ -217,14 +217,14 @@ var STORIES = {
   "good-samaritan": {
     page:"good-samaritan.html",
     title:"The Good Samaritan", q:"Who stops to help a stranger?",
-    ref:"Luke 10:25–37", theme:"kind", art:IMG("donkey"),
+    ref:"Luke 10:25–37", theme:"kind", art:IMG("traveler"),
     cover:"linear-gradient(135deg,#FFD3C2 0%,#E8836B 100%)", minutes:9,
     freescripture:"https://freescripture.org/parables/good-samaritan/",
     verse:{ t:"“The one who showed him mercy,” replied the expert in the law. Then Jesus told him, “Go and do likewise.”", r:"Luke 10:37" },
     acts:[ {name:"The Question", img:IMG("scroll")}, {name:"The Road", img:IMG("traveler")}, {name:"The Helper", img:IMG("donkey")}, {name:"The Answer", img:IMG("hearthands")} ],
     scenes:[
-      { type:"lens", act:0, bg:BG.sky, speaker:{img:IMG("teacher"),name:"A teacher of God’s law"},
-        props:[ {img:IMG("teacher"),x:30,y:56,s:200,name:"A teacher of God’s law"}, {img:IMG("scroll"),x:52,y:62,s:110,name:"God’s law: love God, and love your neighbor"}, {img:IMG("home"),x:78,y:54,s:160,name:"Neighbors"} ],
+      { type:"lens", act:0, bg:BG.sky, speaker:{img:IMG("lawteacher"),name:"A teacher of God’s law"},
+        props:[ {img:IMG("lawteacher"),x:30,y:56,s:200,name:"A teacher of God’s law"}, {img:IMG("scroll"),x:52,y:62,s:110,name:"God’s law: love God, and love your neighbor"}, {img:IMG("home"),x:78,y:54,s:160,name:"Neighbors"} ],
         line:"I know God’s law says to love my neighbor as myself. But tell me, who exactly is my neighbor?",
         ask:"How would you figure out who your neighbor is?",
         lenses:[
@@ -234,7 +234,7 @@ var STORIES = {
         grownAsk:"Who is the first person you picture when you hear the word “neighbor”?" },
 
       { type:"lens", act:1, bg:BG.road, speaker:PIP,
-        props:[ {img:IMG("traveler"),x:58,y:66,s:150,name:"A hurt traveler"}, {img:IMG("ninja"),x:16,y:56,s:130,name:"Robbers running away",calmHide:true}, {img:IMG("mountain"),x:84,y:44,s:170,name:"The rocky road to Jericho"} ],
+        props:[ {img:IMG("traveler"),x:58,y:66,s:150,name:"A hurt traveler"}, {img:IMG("run"),x:16,y:56,s:130,name:"Robbers running away",calmHide:true}, {img:IMG("mountain"),x:84,y:44,s:170,name:"The rocky road to Jericho"} ],
         line:"So Jesus told a story. Once a man was walking the lonely road down to Jericho. Robbers jumped out, took everything, and left him hurt.",
         calmLine:"So Jesus told a story. Once a man was walking the lonely road down to Jericho. Some robbers took his things and left him hurt by the road.",
         ask:"What do you notice first?",
@@ -277,7 +277,7 @@ var STORIES = {
         trait:"mercy", grownAsk:"Who is someone we might not expect much from? How could we be surprised?" },
 
       { type:"choice", act:2, bg:BG.dusk, speaker:{img:IMG("samaritan"),name:"The Samaritan"},
-        props:[ {img:IMG("hotel"),x:22,y:52,s:180,name:"The inn"}, {img:IMG("samaritan"),x:50,y:56,s:150,name:"The Samaritan"}, {img:IMG("coin"),x:68,y:64,s:90,name:"Two silver coins"}, {img:IMG("amphora"),x:84,y:62,s:110,name:"Oil and wine for his hurts"} ],
+        props:[ {img:IMG("hut"),x:22,y:52,s:180,name:"The inn"}, {img:IMG("samaritan"),x:50,y:56,s:150,name:"The Samaritan"}, {img:IMG("coin"),x:68,y:64,s:90,name:"Two silver coins"}, {img:IMG("amphora"),x:84,y:62,s:110,name:"Oil and wine for his hurts"} ],
         line:"I stayed with him all night at the inn. Now it’s morning, and I have to be on my way.",
         ask:"What should the Samaritan do?",
         choices:[ {img:IMG("coin"),label:"Pay for the man’s care"}, {img:IMG("walk"),label:"Leave. He’s done enough."} ],
@@ -288,7 +288,7 @@ var STORIES = {
         trait:"loyalty", grownAsk:"What’s something kind that costs us something?" },
 
       { type:"choice", act:3, bg:BG.sky, speaker:PIP,
-        props:[ {img:IMG("teacher"),x:26,y:56,s:190,name:"The teacher of God’s law"}, {img:IMG("priest"),x:52,y:56,s:120,name:"The priest"}, {img:IMG("levite"),x:66,y:56,s:120,name:"The temple helper"}, {img:IMG("samaritan"),x:82,y:56,s:120,name:"The Samaritan"} ],
+        props:[ {img:IMG("lawteacher"),x:26,y:56,s:190,name:"The teacher of God’s law"}, {img:IMG("priest"),x:52,y:56,s:120,name:"The priest"}, {img:IMG("levite"),x:66,y:56,s:120,name:"The temple helper"}, {img:IMG("samaritan"),x:82,y:56,s:120,name:"The Samaritan"} ],
         line:"When the story was over, Jesus asked the teacher, “Which of these three was a neighbor to the man who was hurt?”",
         ask:"Which one was a neighbor?",
         choices:[ {img:IMG("kneel"),label:"The Samaritan, who helped"}, {img:IMG("priest"),label:"The priest, who knew the rules"} ],
@@ -299,7 +299,7 @@ var STORIES = {
         trait:"humility", grownAsk:"Who could you be a good neighbor to this week?" },
 
       { type:"lens", act:3, bg:BG.sky, speaker:PIP,
-        props:[ {img:IMG("hearthands"),x:50,y:52,s:180,name:"Being a neighbor"}, {img:IMG("teacher"),x:20,y:58,s:140,name:"The teacher"}, {img:IMG("samaritan"),x:80,y:58,s:140,name:"The Samaritan"} ],
+        props:[ {img:IMG("hearthands"),x:50,y:52,s:180,name:"Being a neighbor"}, {img:IMG("lawteacher"),x:20,y:58,s:140,name:"The teacher"}, {img:IMG("samaritan"),x:80,y:58,s:140,name:"The Samaritan"} ],
         line:"Did you notice? The teacher asked, “Who is my neighbor?” But Jesus turned the question around: who acted like a neighbor?",
         ask:"How do you want to look at that?",
         lenses:[
@@ -323,8 +323,8 @@ var STORIES = {
     verse:{ t:"“Rejoice with me, for I have found my lost sheep!”", r:"Luke 15:6" },
     acts:[ {name:"The Grumbling", img:IMG("steam")}, {name:"One Is Missing", img:IMG("ewe")}, {name:"Found!", img:IMG("party")} ],
     scenes:[
-      { type:"lens", act:0, bg:BG.sky, speaker:{img:IMG("teacher"),name:"Some leaders"},
-        props:[ {img:IMG("teacher"),x:22,y:56,s:170,name:"Grumbling leaders"}, {img:IMG("bread"),x:52,y:64,s:110,name:"Jesus eating with everyone"}, {img:IMG("hug"),x:78,y:56,s:160,name:"People others left out"} ],
+      { type:"lens", act:0, bg:BG.sky, speaker:{img:IMG("lawteacher"),name:"Some leaders"},
+        props:[ {img:IMG("lawteacher"),x:22,y:56,s:170,name:"Grumbling leaders"}, {img:IMG("bread"),x:52,y:64,s:110,name:"Jesus eating with everyone"}, {img:IMG("brothers"),x:78,y:56,s:160,name:"People others left out"} ],
         line:"This man welcomes sinners and eats with them!",
         ask:"How do you want to understand the grumbling?",
         lenses:[
@@ -366,10 +366,10 @@ var STORIES = {
         trait:"courage", grownAsk:"When you feel lost or scared, how can you let someone know?" },
 
       { type:"choice", act:2, bg:BG.field, speaker:PIP, pov:"Now YOU are the shepherd again!",
-        props:[ {img:IMG("shepherd"),x:34,y:54,s:190,name:"The shepherd"}, {img:IMG("ewe"),x:58,y:64,s:140,name:"The lost sheep, found!"}, {img:IMG("sunrise"),x:84,y:40,s:130,name:"Morning"} ],
+        props:[ {img:IMG("shepherd"),x:34,y:54,s:190,name:"The shepherd"}, {img:IMG("ewe"),x:58,y:64,s:140,name:"The lost sheep, found!"}, {img:IMG("sun"),x:84,y:40,s:130,name:"Morning"} ],
         line:"And there it is! The lost sheep, tired and scared and a little bit muddy.",
         ask:"What do you do with the sheep?",
-        choices:[ {img:IMG("hug"),label:"Carry it home on my shoulders"}, {img:IMG("stop"),label:"Scold it for running off"} ],
+        choices:[ {img:IMG("hugface"),label:"Carry it home on my shoulders"}, {img:IMG("stop"),label:"Scold it for running off"} ],
         taken:0, who:"The shepherd chose",
         same:"That’s just what he did!",
         diff:"The shepherd didn’t scold, not even a little.",
@@ -446,7 +446,7 @@ var STORIES = {
         trait:"mercy", grownAsk:"How does it feel to be welcomed back after you messed up?" },
 
       { type:"lens", act:2, bg:BG.party, speaker:{img:IMG("father"),name:"The father"},
-        props:[ {img:IMG("robe"),x:20,y:56,s:130,name:"The best robe"}, {img:IMG("ring"),x:38,y:62,s:100,name:"A ring for his finger"}, {img:IMG("party"),x:60,y:40,s:120,name:"A big party"}, {img:IMG("music"),x:82,y:52,s:120,name:"Music and dancing"} ],
+        props:[ {img:IMG("royalrobe"),x:20,y:56,s:130,name:"The best robe"}, {img:IMG("ring"),x:38,y:62,s:100,name:"A ring for his finger"}, {img:IMG("party"),x:60,y:40,s:120,name:"A big party"}, {img:IMG("music"),x:82,y:52,s:120,name:"Music and dancing"} ],
         line:"Quick! Bring the best robe and a ring! Let’s have a feast! My son was lost, and now he is found!",
         ask:"How do you want to understand the party?",
         lenses:[
@@ -538,7 +538,7 @@ var STORIES = {
         props:[ {img:IMG("david"),x:26,y:58,s:170,name:"David, bringing food for his brothers"}, {img:IMG("eliab"),x:56,y:54,s:170,name:"Eliab, cross with David"}, {img:IMG("giant"),x:86,y:42,s:150,name:"The giant, far away"} ],
         line:"Why did you come down here? You just want to watch the battle!",
         ask:"Your big brother is cross with you. What do you do?",
-        choices:[ {img:IMG("walk"),label:"Go home like he says"}, {img:IMG("talk"),label:"Keep asking about the giant"} ],
+        choices:[ {img:IMG("walk"),label:"Go home like he says"}, {img:IMG("speech"),label:"Keep asking about the giant"} ],
         taken:1, who:"David chose",
         same:"David kept going too!",
         diff:"David didn’t go home.",
@@ -598,7 +598,7 @@ var STORIES = {
     page:"the-first-christmas.html",
     title:"The First Christmas", q:"Why would a King be born in a stable?",
     ref:"Luke 1–2; Matthew 2", theme:"trust", art:IMG("star"),
-    cover:"linear-gradient(135deg,#3A3F7A 0%,#E8B95A 100%)", minutes:9,
+    cover:"linear-gradient(135deg,#E6E8FF 0%,#8A90DC 100%)", minutes:9,
     freescripture:"https://freescripture.org/stories/the-birth-of-jesus/",
     verse:{ t:"“Do not be afraid! For behold, I bring you good news of great joy that will be for all the people: Today in the city of David a Savior has been born to you. He is Christ the Lord!”", r:"Luke 2:10–11" },
     acts:[ {name:"The Angel", img:IMG("glow")}, {name:"The Journey", img:IMG("donkey")}, {name:"The Shepherds", img:IMG("ewe")}, {name:"The Star", img:IMG("star")} ],
@@ -636,10 +636,10 @@ var STORIES = {
         trait:"loyalty", grownAsk:"Who sticks with you on hard days?" },
 
       { type:"choice", act:1, bg:BG.dusk, speaker:PIP,
-        props:[ {img:IMG("hotel"),x:22,y:50,s:150,name:"The inn. Full!"}, {img:IMG("joseph"),x:48,y:58,s:140,name:"Joseph"}, {img:IMG("mary"),x:64,y:60,s:140,name:"Mary"}, {img:IMG("cow"),x:86,y:64,s:120,name:"Where the animals sleep"} ],
+        props:[ {img:IMG("hut"),x:22,y:50,s:150,name:"The inn. Full!"}, {img:IMG("joseph"),x:48,y:58,s:140,name:"Joseph"}, {img:IMG("mary"),x:64,y:60,s:140,name:"Mary"}, {img:IMG("cow"),x:86,y:64,s:120,name:"Where the animals sleep"} ],
         line:"When they got to Bethlehem, the town was full. There was no room for them at the inn. And the baby was coming that night.",
         ask:"There’s no room anywhere. What would you do?",
-        choices:[ {img:IMG("hotel"),label:"Keep looking for a nice room"}, {img:IMG("cow"),label:"Stay where the animals sleep"} ],
+        choices:[ {img:IMG("hut"),label:"Keep looking for a nice room"}, {img:IMG("cow"),label:"Stay where the animals sleep"} ],
         taken:1, who:"Mary and Joseph chose",
         same:"That’s where they stayed!",
         diff:"They stayed where they could.",
@@ -647,7 +647,7 @@ var STORIES = {
         trait:"humility", grownAsk:"Why do you think God’s Son was born in such a plain place?" },
 
       { type:"lens", act:1, bg:BG.stable, speaker:PIP,
-        props:[ {img:IMG("mary"),x:24,y:56,s:150,name:"Mary"}, {img:IMG("rice"),x:50,y:68,s:120,name:"The manger, full of hay"}, {img:IMG("glow"),x:50,y:50,s:90,name:"Baby Jesus, fast asleep"}, {img:IMG("joseph"),x:74,y:56,s:140,name:"Joseph"}, {img:IMG("cow"),x:90,y:66,s:100,name:"A sleepy cow"} ],
+        props:[ {img:IMG("mary"),x:24,y:56,s:150,name:"Mary"}, {img:IMG("manger"),x:50,y:68,s:120,name:"The manger, full of hay"}, {img:IMG("glow"),x:50,y:50,s:90,name:"Baby Jesus, fast asleep"}, {img:IMG("joseph"),x:74,y:56,s:140,name:"Joseph"}, {img:IMG("cow"),x:90,y:66,s:100,name:"A sleepy cow"} ],
         line:"The King that God promised was sleeping in a feeding box, with animals for neighbors. Nobody in town even knew.",
         ask:"How do you want to look at the manger?",
         lenses:[
@@ -668,7 +668,7 @@ var STORIES = {
         trait:"courage", grownAsk:"Why do you think the angels told shepherds first?" },
 
       { type:"choice", act:2, bg:BG.stable, speaker:PIP, pov:"Now YOU are Mary!",
-        props:[ {img:IMG("shepherd"),x:18,y:58,s:140,name:"The shepherds"}, {img:IMG("speech"),x:34,y:36,s:90,name:"Everyone talking at once"}, {img:IMG("rice"),x:56,y:68,s:110,name:"The manger"}, {img:IMG("glow"),x:56,y:52,s:80,name:"Baby Jesus"}, {img:IMG("mary"),x:80,y:58,s:160,name:"You, Mary"} ],
+        props:[ {img:IMG("shepherd"),x:18,y:58,s:140,name:"The shepherds"}, {img:IMG("speech"),x:34,y:36,s:90,name:"Everyone talking at once"}, {img:IMG("manger"),x:56,y:68,s:110,name:"The manger"}, {img:IMG("glow"),x:56,y:52,s:80,name:"Baby Jesus"}, {img:IMG("mary"),x:80,y:58,s:160,name:"You, Mary"} ],
         line:"The shepherds found the baby, just like the angel said. They told everyone what they had seen, and everyone was amazed.",
         ask:"Everyone is talking about your baby. What do you do?",
         choices:[ {img:IMG("speech"),label:"Join in the talking"}, {img:IMG("heart"),label:"Think quietly about it"} ],
@@ -719,7 +719,7 @@ var STORIES = {
         props:[ {img:IMG("princess"),x:26,y:58,s:180,name:"You, Esther"}, {img:IMG("crown"),x:48,y:34,s:100,name:"The queen’s crown"}, {img:IMG("mordecai"),x:74,y:58,s:170,name:"Mordecai, who raised you"} ],
         line:"Esther, the king has chosen you to be queen! But don’t tell anyone at the palace that you are Jewish. Not yet.",
         ask:"Your cousin asks you to keep a secret. What do you do?",
-        choices:[ {img:IMG("zip"),label:"Keep the secret"}, {img:IMG("talk"),label:"Tell everyone"} ],
+        choices:[ {img:IMG("zip"),label:"Keep the secret"}, {img:IMG("megaphone"),label:"Tell everyone"} ],
         taken:0, who:"Esther chose",
         same:"Esther kept it too.",
         diff:"Esther kept the secret, for now.",
@@ -773,7 +773,7 @@ var STORIES = {
         props:[ {img:IMG("xerxes"),x:26,y:54,s:180,name:"King Xerxes"}, {img:IMG("crown"),x:26,y:26,s:80,name:"His gold scepter meant: you may come in"}, {img:IMG("princess"),x:66,y:58,s:170,name:"Queen Esther"} ],
         line:"Queen Esther! What do you want? I’ll give it to you, even up to half my kingdom!",
         ask:"The king held out his gold scepter. You’re safe! Now what do you do?",
-        choices:[ {img:IMG("talk"),label:"Tell him everything right now"}, {img:IMG("bread"),label:"Invite him to dinner first"} ],
+        choices:[ {img:IMG("speech"),label:"Tell him everything right now"}, {img:IMG("bread"),label:"Invite him to dinner first"} ],
         taken:1, who:"Esther chose",
         same:"That’s what Esther did!",
         diff:"Esther waited.",
@@ -781,10 +781,10 @@ var STORIES = {
         trait:"restraint", grownAsk:"When is waiting for the right moment a smart thing to do?" },
 
       { type:"choice", act:3, bg:BG.night, speaker:PIP, pov:"Now YOU are Haman!",
-        props:[ {img:IMG("xerxes"),x:22,y:56,s:160,name:"The king, wide awake"}, {img:IMG("scroll"),x:42,y:64,s:100,name:"The palace record book"}, {img:IMG("haman"),x:66,y:56,s:160,name:"You, Haman"}, {img:IMG("robe"),x:88,y:52,s:100,name:"A royal robe"} ],
+        props:[ {img:IMG("xerxes"),x:22,y:56,s:160,name:"The king, wide awake"}, {img:IMG("scroll"),x:42,y:64,s:100,name:"The palace record book"}, {img:IMG("haman"),x:66,y:56,s:160,name:"You, Haman"}, {img:IMG("royalrobe"),x:88,y:52,s:100,name:"A royal robe"} ],
         line:"One night the king couldn’t sleep. He read in the palace records that Mordecai had once saved his life, and nobody had ever thanked him.",
         ask:"The king asks you, “How should I honor a man I’m pleased with?” You think he means you! What do you say?",
-        choices:[ {img:IMG("robe"),label:"A royal robe and a parade"}, {img:IMG("coin"),label:"A small thank-you gift"} ],
+        choices:[ {img:IMG("royalrobe"),label:"A royal robe and a parade"}, {img:IMG("coin"),label:"A small thank-you gift"} ],
         taken:0, who:"Haman chose",
         same:"Haman said that too!",
         diff:"Haman asked for a lot more.",
@@ -795,7 +795,7 @@ var STORIES = {
         props:[ {img:IMG("princess"),x:24,y:58,s:170,name:"Queen Esther"}, {img:IMG("amphora"),x:44,y:68,s:90,name:"The dinner"}, {img:IMG("xerxes"),x:62,y:54,s:160,name:"The king"}, {img:IMG("haman"),x:86,y:58,s:140,name:"Haman, getting nervous"} ],
         line:"If it pleases the king, spare my life and the lives of my people. Someone has planned to destroy us.",
         ask:"The king asks, “Who would do such a thing?” What does Esther do?",
-        choices:[ {img:IMG("shrug"),label:"Say nothing, to stay safe"}, {img:IMG("talk"),label:"Name him"} ],
+        choices:[ {img:IMG("shrug"),label:"Say nothing, to stay safe"}, {img:IMG("megaphone"),label:"Name him"} ],
         taken:1, who:"Esther chose",
         same:"Esther named him too!",
         diff:"Esther named him.",
@@ -822,7 +822,7 @@ var STORIES = {
   "ruth": {
     page:"ruth-and-naomi.html",
     title:"Ruth Stays", q:"What does it mean to stick with someone?",
-    ref:"Ruth 1–4", theme:"kind", art:IMG("rice"),
+    ref:"Ruth 1–4", theme:"kind", art:IMG("ruth"),
     cover:"linear-gradient(135deg,#FFF1C9 0%,#E2B55A 100%)", minutes:8,
     freescripture:"https://freescripture.org/stories/ruth-and-naomi/",
     verse:{ t:"“…For wherever you go, I will go, and wherever you live, I will live; your people will be my people, and your God will be my God.”", r:"Ruth 1:16" },
@@ -924,11 +924,11 @@ var STORIES = {
   "easter": {
     page:"the-easter-story.html",
     title:"The Easter Story", q:"Can the saddest day turn into the happiest?",
-    ref:"John 12–21; Luke 22–24", theme:"trust", art:IMG("sunrise"),
+    ref:"John 12–21; Luke 22–24", theme:"trust", art:IMG("sun"),
     cover:"linear-gradient(135deg,#FFD6B8 0%,#F5A05A 100%)", minutes:11,
     freescripture:"https://freescripture.org/stories/the-resurrection/",
     verse:{ t:"“Why do you look for the living among the dead? He is not here; He has risen!”", r:"Luke 24:5–6" },
-    acts:[ {name:"The Parade", img:IMG("palm")}, {name:"The Supper", img:IMG("bread")}, {name:"The Dark Day", img:IMG("moon")}, {name:"The Sunrise", img:IMG("sunrise")} ],
+    acts:[ {name:"The Parade", img:IMG("palm")}, {name:"The Supper", img:IMG("bread")}, {name:"The Dark Day", img:IMG("moon")}, {name:"The Sunrise", img:IMG("sun")} ],
     scenes:[
       { type:"lens", act:0, bg:BG.city, speaker:PIP,
         props:[ {img:IMG("palm"),x:18,y:50,s:170,name:"Palm branches, waving"}, {img:IMG("donkey"),x:46,y:62,s:150,name:"A young donkey. Jesus rode on it."}, {img:IMG("clap"),x:70,y:44,s:100,name:"The crowd, cheering"}, {img:IMG("houses"),x:88,y:62,s:110,name:"Jerusalem"} ],
@@ -965,7 +965,7 @@ var STORIES = {
         props:[ {img:IMG("peter"),x:26,y:58,s:160,name:"You, Peter"}, {img:IMG("fire"),x:48,y:68,s:100,name:"A fire in the courtyard"}, {img:IMG("servant"),x:70,y:56,s:150,name:"A servant girl"}, {img:IMG("rooster"),x:90,y:66,s:90,name:"A rooster, asleep. For now."} ],
         line:"This man was with Jesus too!",
         ask:"Soldiers have taken Jesus away. You followed and sat by a fire. Everyone is looking at you. What do you say?",
-        choices:[ {img:IMG("talk"),label:"Yes, I’m his friend"}, {img:IMG("zip"),label:"I don’t know him"} ],
+        choices:[ {img:IMG("speech"),label:"Yes, I’m his friend"}, {img:IMG("zip"),label:"I don’t know him"} ],
         taken:1, who:"Peter chose",
         same:"Peter said that too.",
         diff:"Peter said he didn’t know Jesus.",
@@ -987,7 +987,7 @@ var STORIES = {
         props:[ {img:IMG("magdalene"),x:24,y:58,s:170,name:"You, Mary Magdalene"}, {img:IMG("rock"),x:56,y:62,s:150,name:"The big stone, rolled away"}, {img:IMG("glow"),x:80,y:40,s:110,name:"Two angels in white"} ],
         line:"Early Sunday morning, Mary Magdalene went to the tomb. The huge stone had been rolled away. The tomb was empty!",
         ask:"The tomb is empty. What do you think happened?",
-        choices:[ {img:IMG("tears"),label:"Someone took him away"}, {img:IMG("sunrise"),label:"He’s alive!"} ],
+        choices:[ {img:IMG("tears"),label:"Someone took him away"}, {img:IMG("glow"),label:"He’s alive!"} ],
         taken:0, who:"Mary thought",
         same:"That’s what Mary thought too.",
         diff:"Mary thought someone had taken him.",
@@ -995,10 +995,10 @@ var STORIES = {
         trait:"loyalty", grownAsk:"Why do you think Mary stayed when the others went home?" },
 
       { type:"choice", act:3, bg:BG.dawn, speaker:PIP,
-        props:[ {img:IMG("magdalene"),x:28,y:58,s:170,name:"Mary Magdalene"}, {img:IMG("sunrise"),x:68,y:46,s:170,name:"Jesus, alive!"} ],
+        props:[ {img:IMG("magdalene"),x:28,y:58,s:170,name:"Mary Magdalene"}, {img:IMG("glow"),x:68,y:46,s:170,name:"Jesus, alive!"} ],
         line:"Someone behind her asked why she was crying. She thought he was the gardener. Then he said, “Mary.” She knew that voice. It was Jesus!",
         ask:"Jesus is alive! What would you do?",
-        choices:[ {img:IMG("hug"),label:"Hold on and never let go"}, {img:IMG("run"),label:"Go and tell the others"} ],
+        choices:[ {img:IMG("hugface"),label:"Hold on and never let go"}, {img:IMG("run"),label:"Go and tell the others"} ],
         taken:1, who:"Mary chose",
         same:"Mary went and told them too!",
         diff:"Mary went and told them.",
@@ -1006,7 +1006,7 @@ var STORIES = {
         trait:"courage", grownAsk:"What is the best news you’ve ever had to tell someone?" },
 
       { type:"choice", act:3, bg:BG.beach, speaker:PIP, pov:"Now YOU are Peter!",
-        props:[ {img:IMG("boat"),x:20,y:60,s:150,name:"Your fishing boat"}, {img:IMG("peter"),x:42,y:56,s:130,name:"You, Peter"}, {img:IMG("fish"),x:60,y:72,s:90,name:"So many fish!"}, {img:IMG("fire"),x:78,y:70,s:80,name:"Breakfast on the fire"}, {img:IMG("sunrise"),x:86,y:40,s:110,name:"Jesus, on the beach"} ],
+        props:[ {img:IMG("boat"),x:20,y:60,s:150,name:"Your fishing boat"}, {img:IMG("peter"),x:42,y:56,s:130,name:"You, Peter"}, {img:IMG("fish"),x:60,y:72,s:90,name:"So many fish!"}, {img:IMG("fire"),x:78,y:70,s:80,name:"Breakfast on the fire"}, {img:IMG("glow"),x:86,y:40,s:110,name:"Jesus, on the beach"} ],
         line:"One morning, Peter was out fishing. Someone on the beach called to them. It was Jesus! Peter remembered the night he said, “I don’t know him.”",
         ask:"You feel ashamed. Jesus is on the beach. What do you do?",
         choices:[ {img:IMG("boat"),label:"Stay in the boat"}, {img:IMG("wave"),label:"Jump in and swim to him"} ],
@@ -1017,7 +1017,7 @@ var STORIES = {
         trait:"mercy", grownAsk:"How does it feel when someone gives you a second chance?" },
 
       { type:"lens", act:3, bg:BG.dawn, speaker:PIP,
-        props:[ {img:IMG("peter"),x:18,y:58,s:140,name:"Peter, forgiven"}, {img:IMG("magdalene"),x:38,y:58,s:140,name:"Mary Magdalene"}, {img:IMG("sunrise"),x:62,y:44,s:150,name:"Easter morning"}, {img:IMG("rock"),x:86,y:66,s:110,name:"The empty tomb"} ],
+        props:[ {img:IMG("peter"),x:18,y:58,s:140,name:"Peter, forgiven"}, {img:IMG("magdalene"),x:38,y:58,s:140,name:"Mary Magdalene"}, {img:IMG("sun"),x:62,y:44,s:150,name:"Easter morning"}, {img:IMG("rock"),x:86,y:66,s:110,name:"The empty tomb"} ],
         line:"The friends who ran away, the one who said “I don’t know him,” the one crying at the tomb: Jesus came back for every one of them.",
         ask:"How do you want to look at Easter morning?",
         lenses:[
@@ -1037,7 +1037,7 @@ var STORIES = {
     page:"jesus-calms-the-storm.html",
     title:"Jesus Calms the Storm", q:"What helps when you feel scared?",
     ref:"Mark 4:35–41", theme:"feelings", art:IMG("storm"),
-    cover:"linear-gradient(135deg,#D6EBFF 0%,#5E86C9 100%)", minutes:7,
+    cover:"linear-gradient(135deg,#D6EBFF 0%,#6F95D4 100%)", minutes:7,
     freescripture:"https://freescripture.org/stories/jesus-calms-the-storm/",
     verse:{ t:"“Who is this, that even the wind and the sea obey Him?”", r:"Mark 4:41" },
     acts:[ {name:"The Boat", img:IMG("boat")}, {name:"The Storm", img:IMG("storm")}, {name:"The Calm", img:IMG("sun")} ],
@@ -1080,7 +1080,7 @@ var STORIES = {
         props:[ {img:IMG("peter"),x:24,y:56,s:160,name:"Jesus’ friends, very scared"}, {img:IMG("boat"),x:58,y:60,s:160,name:"The boat"}, {img:IMG("zzz"),x:58,y:40,s:70,name:"Jesus, still asleep"}, {img:IMG("wave"),x:84,y:70,s:110,name:"Waves"} ],
         line:"Teacher, don’t you care that we’re sinking?",
         ask:"You’re scared, and Jesus is asleep. What do you do?",
-        choices:[ {img:IMG("zip"),label:"Keep quiet and keep trying"}, {img:IMG("talk"),label:"Wake Jesus up"} ],
+        choices:[ {img:IMG("zip"),label:"Keep quiet and keep trying"}, {img:IMG("speech"),label:"Wake Jesus up"} ],
         taken:1, who:"Jesus’ friends chose",
         same:"They woke him up too!",
         diff:"They woke Jesus up.",
@@ -1128,7 +1128,7 @@ var STORIES = {
   "noah": {
     page:"noahs-ark.html",
     title:"Noah’s Big Boat", q:"Can you trust when you can’t see the end?",
-    ref:"Genesis 6–9", theme:"trust", art:IMG("rainbow"),
+    ref:"Genesis 6–9", theme:"trust", art:IMG("ark"),
     cover:"linear-gradient(135deg,#ECE3FF 0%,#8FB3E8 100%)", minutes:8,
     freescripture:"https://freescripture.org/stories/noahs-ark/",
     verse:{ t:"“I have set My rainbow in the clouds, and it will be a sign of the covenant between Me and the earth.”", r:"Genesis 9:13" },
@@ -1302,7 +1302,7 @@ var STORIES = {
     cover:"linear-gradient(135deg,#FFE3C2 0%,#D9944A 100%)", minutes:9,
     freescripture:"https://freescripture.org/stories/daniel-in-the-lions-den/",
     verse:{ t:"“My God sent His angel and shut the mouths of the lions. They have not hurt me…”", r:"Daniel 6:22" },
-    acts:[ {name:"The Rule", img:IMG("scroll")}, {name:"The Window", img:IMG("window")}, {name:"The Den", img:IMG("lion")}, {name:"The Morning", img:IMG("sunrise")} ],
+    acts:[ {name:"The Rule", img:IMG("scroll")}, {name:"The Window", img:IMG("window")}, {name:"The Den", img:IMG("lion")}, {name:"The Morning", img:IMG("sun")} ],
     scenes:[
       { type:"lens", act:0, bg:BG.palace, speaker:PIP,
         props:[ {img:IMG("daniel"),x:24,y:58,s:170,name:"Daniel, honest and hard-working"}, {img:IMG("darius"),x:52,y:54,s:170,name:"King Darius"}, {img:IMG("officials"),x:80,y:60,s:150,name:"The other officials, jealous"} ],
@@ -1399,14 +1399,14 @@ var STORIES = {
   "joseph-1": {
     page:"joseph-part-1.html", next:"joseph-2",
     title:"Joseph, Part 1: The Dreamer", q:"What do you do when life isn’t fair?",
-    ref:"Genesis 37–41", theme:"feelings", art:IMG("robe"),
+    ref:"Genesis 37–41", theme:"feelings", art:IMG("coat"),
     cover:"linear-gradient(135deg,#FFE0E8 0%,#B98BE0 100%)", minutes:9,
     freescripture:"https://freescripture.org/stories/joseph-and-his-brothers/",
     verse:{ t:"“…the LORD was with him and extended kindness to him…”", r:"Genesis 39:21" },
-    acts:[ {name:"The Coat", img:IMG("robe")}, {name:"The Pit", img:IMG("hole")}, {name:"The Prison", img:IMG("lock")}, {name:"The Palace", img:IMG("pharaoh")} ],
+    acts:[ {name:"The Coat", img:IMG("coat")}, {name:"The Pit", img:IMG("hole")}, {name:"The Prison", img:IMG("lock")}, {name:"The Palace", img:IMG("pharaoh")} ],
     scenes:[
       { type:"lens", act:0, bg:BG.field, speaker:PIP,
-        props:[ {img:IMG("jacob"),x:20,y:56,s:150,name:"Jacob, the dad"}, {img:IMG("josephj"),x:44,y:58,s:150,name:"Joseph, the favorite"}, {img:IMG("robe"),x:62,y:44,s:100,name:"A robe of many colors"}, {img:IMG("brothers"),x:84,y:58,s:140,name:"Joseph’s big brothers"} ],
+        props:[ {img:IMG("jacob"),x:20,y:56,s:150,name:"Jacob, the dad"}, {img:IMG("josephj"),x:44,y:58,s:150,name:"Joseph, the favorite"}, {img:IMG("coat"),x:62,y:44,s:100,name:"A robe of many colors"}, {img:IMG("brothers"),x:84,y:58,s:140,name:"Joseph’s big brothers"} ],
         line:"Jacob had twelve sons, but Joseph was his favorite. He gave Joseph a beautiful robe of many colors. His brothers couldn’t say one kind word to him.",
         ask:"How do you want to look at the brothers’ feelings?",
         lenses:[
@@ -1419,7 +1419,7 @@ var STORIES = {
         props:[ {img:IMG("josephj"),x:22,y:58,s:160,name:"You, Joseph"}, {img:IMG("thought"),x:46,y:34,s:100,name:"A dream"}, {img:IMG("sun"),x:64,y:28,s:80,name:"The sun"}, {img:IMG("moon"),x:78,y:30,s:70,name:"The moon"}, {img:IMG("star"),x:90,y:40,s:60,name:"Eleven stars"}, {img:IMG("rice"),x:72,y:68,s:100,name:"Bundles of grain"} ],
         line:"Listen to this dream! Your bundles of grain all bowed down to mine. Then the sun, the moon and eleven stars bowed down to me!",
         ask:"Your brothers already feel jealous. What do you do with your dreams?",
-        choices:[ {img:IMG("zip"),label:"Keep them to myself"}, {img:IMG("talk"),label:"Tell everyone"} ],
+        choices:[ {img:IMG("zip"),label:"Keep them to myself"}, {img:IMG("megaphone"),label:"Tell everyone"} ],
         taken:1, who:"Joseph chose",
         same:"Joseph told them too.",
         diff:"Joseph told everyone.",
@@ -1438,7 +1438,7 @@ var STORIES = {
         trait:"courage", grownAsk:"What can you do when friends want to do something mean?" },
 
       { type:"lens", act:1, bg:BG.far, speaker:PIP,
-        props:[ {img:IMG("hole"),x:20,y:72,s:110,name:"The empty pit"}, {img:IMG("camel"),x:44,y:60,s:140,name:"Traders on their way to Egypt"}, {img:IMG("coin"),x:64,y:66,s:80,name:"Twenty silver coins"}, {img:IMG("robe"),x:84,y:52,s:100,name:"Joseph’s robe"} ],
+        props:[ {img:IMG("hole"),x:20,y:72,s:110,name:"The empty pit"}, {img:IMG("camel"),x:44,y:60,s:140,name:"Traders on their way to Egypt"}, {img:IMG("coin"),x:64,y:66,s:80,name:"Twenty silver coins"}, {img:IMG("coat"),x:84,y:52,s:100,name:"Joseph’s robe"} ],
         line:"But while Reuben was away, the other brothers sold Joseph to traders for twenty silver coins. Then they took his robe home to their father.",
         ask:"How do you want to look at what the brothers told their dad?",
         lenses:[
@@ -1489,17 +1489,17 @@ var STORIES = {
   "joseph-2": {
     page:"joseph-part-2.html", prev:"joseph-1",
     title:"Joseph, Part 2: The Brothers Come Back", q:"Can you forgive someone who hurt you?",
-    ref:"Genesis 42–50", theme:"home", art:IMG("hug"),
+    ref:"Genesis 42–50", theme:"home", art:IMG("brothers"),
     cover:"linear-gradient(135deg,#E0F5D6 0%,#B98BE0 100%)", minutes:9,
     freescripture:"https://freescripture.org/stories/joseph-and-his-brothers/",
     verse:{ t:"“As for you, what you intended against me for evil, God intended for good, in order to accomplish a day like this—to preserve the lives of many people.”", r:"Genesis 50:20" },
-    acts:[ {name:"The Hunger", img:IMG("rice")}, {name:"The Test", img:IMG("cup")}, {name:"The Secret", img:IMG("tears")}, {name:"The Family", img:IMG("hug")} ],
+    acts:[ {name:"The Hunger", img:IMG("rice")}, {name:"The Test", img:IMG("cup")}, {name:"The Secret", img:IMG("tears")}, {name:"The Family", img:IMG("hugface")} ],
     scenes:[
       { type:"choice", act:0, bg:BG.palace, speaker:PIP, pov:"Now YOU are Joseph!",
         props:[ {img:IMG("josephj"),x:24,y:56,s:170,name:"You, Joseph, ruler of Egypt"}, {img:IMG("bow"),x:52,y:66,s:110,name:"Ten men, bowing"}, {img:IMG("brothers"),x:76,y:58,s:140,name:"Your brothers! They don’t know it’s you."}, {img:IMG("rice"),x:90,y:70,s:80,name:"Grain to buy"} ],
         line:"The hungry years came. One day, ten men bowed down to Joseph to buy grain. It was his brothers! They didn’t recognize him.",
         ask:"The brothers who hurt you are bowing to you. What do you do?",
-        choices:[ {img:IMG("talk"),label:"Tell them who you are"}, {img:IMG("think"),label:"Wait to see if they’ve changed"} ],
+        choices:[ {img:IMG("speech"),label:"Tell them who you are"}, {img:IMG("think"),label:"Wait to see if they’ve changed"} ],
         taken:1, who:"Joseph chose",
         same:"Joseph waited too.",
         diff:"Joseph waited to see.",
@@ -1531,7 +1531,7 @@ var STORIES = {
         props:[ {img:IMG("josephtears"),x:30,y:56,s:170,name:"You, Joseph, crying at last"}, {img:IMG("brothers"),x:74,y:58,s:150,name:"Your brothers, very scared"} ],
         line:"Send everyone out! … I am Joseph, your brother, the one you sold into Egypt!",
         ask:"Your brothers are terrified. You have all the power. What do you do?",
-        choices:[ {img:IMG("steam"),label:"Get back at them"}, {img:IMG("hug"),label:"Hug them"} ],
+        choices:[ {img:IMG("steam"),label:"Get back at them"}, {img:IMG("hugface"),label:"Hug them"} ],
         taken:1, who:"Joseph chose",
         same:"Joseph hugged them too!",
         diff:"Joseph hugged them.",
@@ -1643,7 +1643,7 @@ var STORIES = {
         props:[ {img:IMG("door"),x:22,y:52,s:150,name:"Your front door"}, {img:IMG("zacchaeus"),x:50,y:58,s:120,name:"Zacchaeus, knocking"}, {img:IMG("coin"),x:68,y:66,s:70,name:"Your money back"}, {img:IMG("coin"),x:80,y:66,s:70,name:"Times two"}, {img:IMG("coin"),x:74,y:56,s:70,name:"Times four!"} ],
         line:"Knock, knock. It’s Zacchaeus, the tax collector who took too much from you. He’s holding out four times what he took.",
         ask:"What do you do?",
-        choices:[ {img:IMG("stop"),label:"Shut the door"}, {img:IMG("hug"),label:"Forgive him"} ],
+        choices:[ {img:IMG("stop"),label:"Shut the door"}, {img:IMG("hugface"),label:"Forgive him"} ],
         taken:null, who:"",
         same:"Luke doesn’t tell us!",
         diff:"Luke doesn’t tell us!",
@@ -1720,7 +1720,7 @@ var STORIES = {
         trait:"humility", grownAsk:"How do you think the man felt when Jesus called him “son”?" },
 
       { type:"lens", act:2, bg:BG.home, speaker:PIP,
-        props:[ {img:IMG("teacher"),x:22,y:58,s:150,name:"Teachers of the law, thinking"}, {img:IMG("thought"),x:38,y:30,s:90,name:"“Only God can forgive sins!”"}, {img:IMG("glow"),x:62,y:44,s:100,name:"Jesus"}, {img:IMG("mat"),x:82,y:66,s:130,name:"The man on the mat"} ],
+        props:[ {img:IMG("lawteacher"),x:22,y:58,s:150,name:"Teachers of the law, thinking"}, {img:IMG("thought"),x:38,y:30,s:90,name:"“Only God can forgive sins!”"}, {img:IMG("glow"),x:62,y:44,s:100,name:"Jesus"}, {img:IMG("mat"),x:82,y:66,s:130,name:"The man on the mat"} ],
         line:"Some teachers of the law were thinking, “Only God can forgive sins!” Jesus knew exactly what they were thinking.",
         ask:"How do you want to look at what Jesus said?",
         lenses:[
@@ -1813,7 +1813,7 @@ var STORIES = {
         props:[ {img:IMG("moses"),x:30,y:58,s:170,name:"You, Moses"}, {img:IMG("speech"),x:58,y:34,s:100,name:"Words that won’t come out right"}, {img:IMG("sparkles"),x:80,y:50,s:100,name:"God, listening"} ],
         line:"Please, Lord, I have never been good with words. I am slow of speech and slow of tongue.",
         ask:"Talking is hard for you. What do you ask God?",
-        choices:[ {img:IMG("talk"),label:"Please help me speak"}, {img:IMG("walk"),label:"Please send someone else"} ],
+        choices:[ {img:IMG("speech"),label:"Please help me speak"}, {img:IMG("walk"),label:"Please send someone else"} ],
         taken:1, who:"Moses chose",
         same:"Moses asked that too.",
         diff:"Moses asked God to send someone else.",
@@ -1858,10 +1858,10 @@ var STORIES = {
     acts:[ {name:"The Running", img:IMG("run")}, {name:"The Tree", img:IMG("tree")}, {name:"The Cave", img:IMG("mountain")}, {name:"The Whisper", img:IMG("ear")} ],
     scenes:[
       { type:"choice", act:0, bg:BG.far, speaker:PIP, pov:"Now YOU are Elijah!",
-        props:[ {img:IMG("elijah"),x:24,y:58,s:160,name:"You, Elijah"}, {img:IMG("run"),x:50,y:62,s:110,name:"Running"}, {img:IMG("desert"),x:80,y:56,s:140,name:"The desert"} ],
+        props:[ {img:IMG("elijah"),x:24,y:58,s:160,name:"You, Elijah"}, {img:IMG("run"),x:50,y:62,s:110,name:"Running"}, {img:IMG("cactus"),x:80,y:56,s:140,name:"The desert"} ],
         line:"Elijah was one of God’s prophets. A cruel queen named Jezebel said she would hurt him. Elijah was scared, and he ran.",
         ask:"You’re scared and far from home. What do you do?",
-        choices:[ {img:IMG("run"),label:"Keep running"}, {img:IMG("talk"),label:"Tell someone how you feel"} ],
+        choices:[ {img:IMG("run"),label:"Keep running"}, {img:IMG("speech"),label:"Tell someone how you feel"} ],
         taken:0, who:"Elijah chose",
         same:"Elijah kept running too.",
         diff:"Elijah kept running.",
@@ -1977,6 +1977,48 @@ function shelfOrder() {
   var s = seasonalNow();
   return s ? [s.id].concat(STORY_ORDER.filter(function (id) { return id !== s.id; })) : STORY_ORDER.slice();
 }
+/* "New" tag: only the newest stories wear it, so it still means something.
+   When you add a story, put its id first and drop the oldest (keep 3). */
+/* ============================================================
+   ONE COLOUR RULE (Oct 2026)
+   Text on a colour is always white. So any coloured card that holds
+   words uses the DEEP version of its colour: same hue, dark enough
+   that white text reaches at least 4.8:1. Pastels are only for
+   picture tiles with no words on them.
+   deepGrad("#E0F5D6") -> "linear-gradient(135deg, hsl(...), hsl(...))"
+   ============================================================ */
+function deepGrad(c) {
+  var hex = (String(c).match(/#[0-9a-f]{6}/gi) || ["#6B4FD8"]);
+  hex = hex[hex.length - 1];                       /* use the end (richer) colour of a gradient */
+  var r = parseInt(hex.substr(1, 2), 16) / 255, g = parseInt(hex.substr(3, 2), 16) / 255, b = parseInt(hex.substr(5, 2), 16) / 255;
+  var mx = Math.max(r, g, b), mn = Math.min(r, g, b), h = 0, d = mx - mn;
+  if (d) { h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h = Math.round(h * 60); if (h < 0) h += 360; }
+  var sat = d ? ((h >= 15 && h <= 60) ? 0.78 : 0.58) : 0.2;  /* warm hues need more colour or they turn brown */
+  function rgb(H, S, L) {
+    var C = (1 - Math.abs(2 * L - 1)) * S, X = C * (1 - Math.abs((H / 60) % 2 - 1)), m = L - C / 2, a;
+    a = H < 60 ? [C, X, 0] : H < 120 ? [X, C, 0] : H < 180 ? [0, C, X] : H < 240 ? [0, X, C] : H < 300 ? [X, 0, C] : [C, 0, X];
+    return a.map(function (v) { return v + m; });
+  }
+  function lum(a) { return a.map(function (v) { return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }).reduce(function (t, v, i) { return t + v * [.2126, .7152, .0722][i]; }, 0); }
+  var L = 0.46;
+  while (L > 0.18 && 1.05 / (lum(rgb(h, sat, L)) + .05) < 4.8) L -= 0.01;
+  var L2 = Math.max(0.14, L - 0.11);
+  return "linear-gradient(135deg,hsl(" + h + "," + Math.round(sat * 100) + "%," + Math.round(L * 100) + "%) 0%,hsl(" + ((h + 352) % 360) + "," + Math.round(sat * 100) + "%," + Math.round(L2 * 100) + "%) 100%)";
+}
+
+/* What to play next: the first story in STORY_ORDER (season first) that isn't
+   finished and isn't the one just played. Used by Home ("Up next") and story endings. */
+function suggestNext(exclude, progress) {
+  var order = (typeof shelfOrder === "function") ? shelfOrder() : STORY_ORDER;
+  for (var i = 0; i < order.length; i++) {
+    var id = order[i], p = progress(id);
+    if (id !== exclude && STORIES[id] && !(p && p.done)) return id;
+  }
+  return null;
+}
+
+var NEWEST = ["elijah","moses","four-friends"];
+
 var COMING_SOON = [
 ];
 
@@ -1988,13 +2030,13 @@ var COMING_SOON = [
    ============================================================ */
 var ERAS = [
   { id:"beginning", name:"In the beginning",         img:IMG("rainbow") },
-  { id:"families",  name:"The first families",       img:IMG("robe") },
+  { id:"families",  name:"The first families",       img:IMG("royalrobe") },
   { id:"exodus",    name:"Out of Egypt",             img:IMG("bush") },
   { id:"kings",     name:"Judges, kings and prophets", img:IMG("crown") },
   { id:"exile",     name:"Far from home",            img:IMG("lion") },
   { id:"jesus",     name:"Jesus is born",            img:IMG("star") },
   { id:"ministry",  name:"Jesus teaches and heals",  img:IMG("heart") },
-  { id:"easter",    name:"Easter",                   img:IMG("sunrise") }
+  { id:"easter",    name:"Easter",                   img:IMG("sun") }
 ];
 var STORY_META = {
   "noah":          { era:"beginning", order:1,  ages:[4,9],  feelings:["thankful"],
@@ -2069,19 +2111,19 @@ var FEELINGS = [
 
 /* Paths: short guided sets of stories. Finish them all to earn the path’s stamp. */
 var PATHS = [
-  { id:"start-here",   title:"Start here",            img:IMG("seedling"), ages:"Ages 4–6",
+  { id:"start-here",   title:"First steps",            img:IMG("seedling"), ages:"Ages 4–6",
     blurb:"Three short, gentle stories. A perfect first adventure.", color:"#E0F5D6",
     stories:["mustard-seed","lost-sheep","storm"] },
   { id:"christmas",    title:"Christmas",             img:IMG("star"),     ages:"Ages 4–11",
     blurb:"From Bethlehem’s first family to the first Christmas night.", color:"#ECE3FF",
     stories:["ruth","christmas"] },
-  { id:"easter",       title:"Holy Week and Easter",  img:IMG("sunrise"),  ages:"Ages 5–12",
+  { id:"easter",       title:"Holy Week and Easter",  img:IMG("sun"),  ages:"Ages 5–12",
     blurb:"Meet the people Jesus welcomed, then walk through the first Easter.", color:"#FFE3C2",
     stories:["zacchaeus","four-friends","easter"] },
   { id:"brave-hearts", title:"Brave hearts",          img:IMG("lion"),     ages:"Ages 5–11",
     blurb:"A shepherd boy, a queen, a man who prayed and a man who wasn’t good at talking.", color:"#FFE3C2",
     stories:["david","esther","daniel","moses"] },
-  { id:"second-chances", title:"Second chances",      img:IMG("hug"),      ages:"Ages 5–12",
+  { id:"second-chances", title:"Second chances",      img:IMG("hugface"),      ages:"Ages 5–12",
     blurb:"People who ran away, messed up or let others down, and found their way back.", color:"#FFE0E8",
     stories:["jonah","prodigal-son","zacchaeus","easter"] },
   { id:"family",       title:"Family stories",        img:IMG("home"),     ages:"Ages 6–12",

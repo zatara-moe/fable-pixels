@@ -110,11 +110,11 @@
     var h = "";
     shelfOrder().forEach(function (id) {
       var S = STORIES[id]; if (!fits(S)) return;
-      var p = FP.progress(id), tag = p ? (p.done ? '<span class="tag played">Played</span>' : '<span class="tag prog">In progress</span>') : '<span class="tag">New</span>';
+      var p = FP.progress(id), tag = p ? (p.done ? '<span class="tag played">Played</span>' : '<span class="tag prog">In progress</span>') : (typeof NEWEST !== "undefined" && NEWEST.indexOf(id) > -1 ? '<span class="tag">New</span>' : '');
       var choices = S.scenes.filter(function (x) { return x.type === "choice"; }).length;
       h += '<div class="card-k' + (sel === id ? ' sel' : '') + '"><button class="pick" data-story="' + id + '" aria-label="' + esc(S.title + '. ' + S.q) + '">' +
-        '<span class="art" style="background:' + bgFor(S.theme) + '"><img src="' + S.art + '" alt="">' + tag + '</span>' +
-        '<span class="t">' + esc(S.title) + '</span><span class="q">' + esc(S.q) + '</span><span class="meta">' + choices + ' choices · ' + S.minutes + ' min · Ages ' + S.ages[0] + '–' + S.ages[1] + '</span></button>' +
+        '<span class="art" style="background:' + (S.cover || bgFor(S.theme)) + '"><img src="' + S.art + '" alt="">' + tag + '</span>' +
+        '<span class="t">' + esc(S.title) + '</span><span class="q">' + esc(S.q) + '</span><span class="meta"><span class="ln">' + choices + ' choices · ' + S.minutes + ' min</span><span class="ln">Ages ' + S.ages[0] + '–' + S.ages[1] + '</span></span></button>' +
         (sel === id ? '<div class="act k-rise"><a class="btn-main" href="' + S.page + '">Play</a></div>' : '') + '</div>';
     });
     COMING_SOON.forEach(function (c) {

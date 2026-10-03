@@ -115,7 +115,7 @@
     var tag = p ? (p.done ? '<span class="tag played">Played</span>' : '<span class="tag prog">In progress</span>') : '';
     var th = (typeof THEMES !== "undefined") ? THEMES.filter(function (t) { return t.id === S.theme; })[0] : null;
     return '<a class="mini-card" href="' + FP.pathLink(id, opts.path) + '">' +
-      '<span class="art" style="background:' + (th && th.bg ? th.bg : '#EDE7FF') + '"><img src="' + S.art + '" alt="">' + tag + '</span>' +
+      '<span class="art" style="background:' + (S.cover || (th && th.bg) || '#EDE7FF') + '"><img src="' + S.art + '" alt="">' + tag + '</span>' +
       '<span class="t">' + esc(S.title) + '</span>' + (opts.noQ ? '' : '<span class="q">' + esc(S.q) + '</span>') +
       '<span class="meta">' + S.minutes + ' min' + (S.ages ? ' · Ages ' + S.ages[0] + '–' + S.ages[1] : '') + '</span></a>';
   };

@@ -58,6 +58,12 @@
   <div class="sec-head"><h2>Paths</h2><a class="more" href="paths.html">All paths</a></div>
   <div class="row-scroll" id="pathRow"></div>
 
+    <!-- for parents seeing FablePixels for the first time -->
+    <section class="trust no-print" aria-label="For grown-ups">
+      <img src="img/3d/shield.png" alt="">
+      <p><b>For grown-ups:</b> free forever, no ads, no sign-up. Nothing your child does leaves this device.</p>
+      <a href="about.html">About FablePixels</a>
+    </section>
   </main>
 <footer class="site-foot no-print">
   <div class="sf-in">
@@ -85,8 +91,9 @@
     var st = FP.path(P.id), steps = "";
     for (var i = 0; i < st.total; i++) steps += '<span class="s' + (i < st.done ? ' past' : '') + '"></span>';
     return '<a class="path-card" style="--pc:' + P.color + '" href="paths.html?p=' + P.id + '">' +
-      '<span class="top"><img src="' + P.img + '" alt=""><span><span class="n">' + esc(P.title) + '</span><br><span class="a">' + st.total + ' stories · ' + esc(P.ages) + '</span></span></span>' +
+      '<span class="top"><img src="' + P.img + '" alt=""><span class="n">' + esc(P.title) + '</span></span>' +
       '<span class="b">' + esc(P.blurb) + '</span>' +
+      '<span class="a">' + st.total + ' stories · ' + esc(P.ages) + '</span>' +
       (st.complete ? '<span class="stamp-badge">★ Path stamp earned</span>' : '<span class="steps">' + steps + '<span class="lbl">' + (st.done ? st.done + ' of ' + st.total : 'Start') + '</span></span>') + '</a>';
   }
 
@@ -98,6 +105,13 @@
     home:     "linear-gradient(135deg,#8CD39A 0%,#2F8A57 100%)",
     trust:    "linear-gradient(135deg,#B9A3F5 0%,#5B3FC4 100%)"
   };
+  /* true when a gradient's colours are mostly dark, so text on it should be white */
+  function isDarkBg(g) {
+    var hex = g.match(/#[0-9a-f]{6}/gi) || [];
+    if (!hex.length) return false;
+    var L = hex.map(function (h) { var c = [1, 3, 5].map(function (i) { var v = parseInt(h.substr(i, 2), 16) / 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; });
+    return Math.max.apply(null, L) < 0.32;
+  }
   function latestInProgress() {
     var best = null;
     STORY_ORDER.forEach(function (id) {
@@ -107,17 +121,21 @@
     return best;
   }
   function renderHero() {
-    var cur = latestInProgress(), id = cur ? cur.id : "jonah", S = STORIES[id];
+    var cur = latestInProgress();
+    /* first visit: Jonah. After a story is finished: "Up next" is the next unplayed story. */
+    var anyDone = STORY_ORDER.some(function (k) { var q = FP.progress(k); return q && q.done; });
+    var upNext = !cur && anyDone ? suggestNext(null, FP.progress) : null;
+    var id = cur ? cur.id : (upNext || "jonah"), S = STORIES[id];
     var bars = "", act = cur ? S.scenes[Math.min(cur.p.i, S.scenes.length - 1)].act : -1;
     S.acts.forEach(function (a, k) { bars += '<span class="bar' + (k < act ? ' past' : (k === act ? ' now' : '')) + '"></span>'; });
     var keep = document.getElementById("keep");
     keep.style.background = HERO_BG[S.theme] || HERO_BG.feelings;
     keep.innerHTML = '<img class="art bob" src="' + S.art + '" alt="">' +
-      '<div><div class="eyebrow">' + (cur ? 'Keep going' : 'Start here') + '</div><div class="title">' + esc(S.title) + '</div>' +
+      '<div><div class="eyebrow">' + (cur ? 'Keep going' : (upNext ? 'Up next' : 'Start here')) + '</div><div class="title">' + esc(S.title) + '</div>' +
       (cur ? '<div class="bars">' + bars + '<span class="t">Part ' + (act + 1) + ': ' + esc(S.acts[act].name) + '</span></div>' : '<div class="bars"><span class="t">' + esc(S.q) + '</span></div>') +
       '<div class="row"><a class="btn-main btn-sun" href="' + S.page + '">' + (cur ? 'Keep going' : 'Play') + '</a>' +
       '<button class="round" id="hearKeep" aria-label="Hear about this story">' + FP.ICON_SPEAK + '</button></div></div>';
-    document.getElementById("hearKeep").onclick = function () { FP.speak([{ text: (cur ? "Keep going with " : "Start here: ") + S.title + ". " + S.q }]); };
+    document.getElementById("hearKeep").onclick = function () { FP.speak([{ text: (cur ? "Keep going with " : (upNext ? "Up next: " : "Start here: ")) + S.title + ". " + S.q }]); };
 
     var season = seasonalNow(), week = Math.floor(Date.now() / (7 * 86400000)), wid = STORY_ORDER[week % STORY_ORDER.length];
     if (season && season.id !== id) wid = season.id;
@@ -143,10 +161,10 @@
     var h = "";
     shelfOrder().forEach(function (id) {
       var S = STORIES[id]; if (theme !== "all" && S.theme !== theme) return;
-      var p = FP.progress(id), tag = p ? (p.done ? '<span class="tag played">Played</span>' : '<span class="tag prog">In progress</span>') : '<span class="tag">New</span>';
+      var p = FP.progress(id), tag = p ? (p.done ? '<span class="tag played">Played</span>' : '<span class="tag prog">In progress</span>') : (typeof NEWEST !== "undefined" && NEWEST.indexOf(id) > -1 ? '<span class="tag">New</span>' : '');
       var choices = S.scenes.filter(function (x) { return x.type === "choice"; }).length;
       h += '<div class="card-k' + (sel === id ? ' sel' : '') + '"><button class="pick" data-story="' + id + '" aria-label="' + esc(S.title + '. ' + S.q) + '">' +
-        '<span class="art" style="background:' + bgFor(S.theme) + '"><img src="' + S.art + '" alt="">' + tag + '</span>' +
+        '<span class="art" style="background:' + (S.cover || bgFor(S.theme)) + '"><img src="' + S.art + '" alt="">' + tag + '</span>' +
         '<span class="t">' + esc(S.title) + '</span><span class="q">' + esc(S.q) + '</span><span class="meta">' + choices + ' choices · ' + S.minutes + ' min</span></button>' +
         (sel === id ? '<div class="act k-rise"><a class="btn-main btn-sun" href="' + S.page + '">Play</a></div>' : '') + '</div>';
     });

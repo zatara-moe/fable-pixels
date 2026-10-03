@@ -98,12 +98,18 @@
   function toolsHTML() {
     var s = FP.settings();
     return '<button class="pill' + (s.wide ? ' on' : '') + '" data-act="wide" aria-pressed="' + s.wide + '" aria-label="Wider letters"><span class="aa">Aa</span><span>' + (s.wide ? 'Wide letters' : 'Normal letters') + '</span></button>' +
-      '<button class="pill' + (s.read ? ' on' : '') + '" data-act="read" aria-pressed="' + s.read + '" aria-label="Read aloud"><img src="img/3d/speaker.png" alt=""><span>' + (s.read ? 'Read aloud on' : 'Read aloud off') + '</span></button>';
+      '<button class="pill' + (s.read ? ' on' : '') + '" data-act="read" aria-pressed="' + s.read + '" aria-label="Read aloud"><img src="img/3d/speaker.png" alt=""><span>' + (s.read ? 'Read aloud on' : 'Read aloud off') + '</span></button>' +
+      '<button class="pill' + (s.calm ? ' on' : '') + '" data-act="calm" aria-pressed="' + !!s.calm + '"><img src="img/3d/seedling.png" alt=""><span>' + (s.calm ? 'Calm mode on' : 'Calm mode off') + '</span></button>';
   }
 
   function bfRow(k, v, act, btn) {
     return '<div class="bf-row"><span class="bf-k">' + esc(k) + '</span><span class="bf-v">' + esc(v) + '</span><button class="btn-soft bf-b" data-act="' + act + '">' + esc(btn) + '</button></div>';
   }
+  /* Start-screen banner style (design review, Oct 2026):
+     "tile" = near-square tile with the story picture (default)
+     "thin" = slim band in the story's colour, no picture */
+  var COVER_STYLE = "tile";
+  document.documentElement.classList.add("cover-" + COVER_STYLE);
   /* ---------- COVER ---------- */
   function renderCover() {
     var s = FP.settings(), resume = saved && !saved.done && (saved.i > 0 || saved.phase !== "ask");
@@ -218,7 +224,7 @@
     root.innerHTML =
       '<div class="rd-top"><div class="rd-in">' +
         '<a class="round" href="stories.html" aria-label="Back to all stories (your place is saved)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3A2E8C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>' +
-        '<div class="rd-ttl">' + esc(S.title) + '<small class="left-pill">Page ' + (st.i + 1) + ' of ' + N + ' · ' + minsLeft() + '</small></div>' +
+        '<div class="rd-ttl">' + esc(S.title) + '<small class="left-pill">Page ' + (st.i + 1) + ' of ' + N + '<span class="ml-left"> · ' + minsLeft() + '</span></small></div>' +
         '<span class="rd-stars' + (st.bump ? ' bump' : '') + '" id="stars" aria-label="' + badgeCount() + ' character traits spotted"><img src="img/3d/star.png" alt="">' + badgeCount() + '</span>' +
         '<button class="round' + (s.calm ? ' on' : '') + '" data-act="calm" aria-pressed="' + s.calm + '" aria-label="Calm mode ' + (s.calm ? 'on' : 'off') + '"><img src="img/3d/seedling.png" alt=""' + (s.calm ? '' : ' style="opacity:.5"') + '></button>' +
         '<button class="round' + (s.read ? ' on' : '') + '" data-act="read" aria-pressed="' + s.read + '" aria-label="Read aloud ' + (s.read ? 'on' : 'off') + '"><img src="img/3d/speaker.png" alt=""' + (s.read ? '' : ' style="opacity:.45"') + '></button>' +
@@ -262,7 +268,7 @@
     var sum = "You chose " + (same ? same + (same === 1 ? " time" : " times") + " like the story" : "") +
       (same && own ? " and " : "") + (own ? own + (own === 1 ? " time" : " times") + " your own way" : "") +
       ((same || own) && open ? ", plus " : "") + (open ? open + " where it was up to you" : "") + ".";
-    return '<div class="panel ys"><h2>Your story</h2><p class="ys-sum" id="say-ys">' + W(sum + " Both are okay. That’s what makes it your story.") + '</p><ul class="ys-list">' + rows + '</ul></div>';
+    return '<div class="panel ys"><h2>Your story</h2><p class="ys-sum" id="say-ys">' + W(sum + (same && own ? " Both are okay. That’s what makes it your story." : own ? " That’s okay! That’s what makes it your story." : same ? " Just like the people in the story did." : " That’s what makes it your story.")) + '</p><ul class="ys-list">' + rows + '</ul></div>';
   }
 
   /* ---------- END ---------- */
@@ -300,6 +306,11 @@
           '<div class="cover-btns" style="margin:0"><a class="btn-main" href="me.html">See my stamps</a><a class="btn-soft" href="paths.html">Pick another path</a></div></div>';
     } else if (S.next && STORIES[S.next] && !limit) {
       nextHTML = '<div class="cover-btns"><a class="btn-main" href="' + STORIES[S.next].page + '">Play ' + esc(STORIES[S.next].title.split(":")[0].replace(/^.*, /, "")) + '</a><button class="btn-soft" data-act="start">Play again</button><a class="btn-soft" href="stories.html">Pick another story</a></div>';
+    } else if (!limit && suggestNext(ID, FP.progress)) {
+      var sn = STORIES[suggestNext(ID, FP.progress)];
+      nextHTML = '<a class="up-next" href="' + sn.page + '" style="--c:' + sn.cover + '"><span class="un-art"><img src="' + sn.art + '" alt=""></span>' +
+        '<span class="un-txt"><span class="eyebrow">Up next</span><b>' + esc(sn.title) + '</b><span>' + esc(sn.q) + '</span></span></a>' +
+        '<div class="cover-btns"><a class="btn-main" href="' + sn.page + '">Play next story</a><button class="btn-soft" data-act="start">Play again</button><a class="btn-soft" href="stories.html">All stories</a></div>';
     } else {
       nextHTML = '<div class="cover-btns"><button class="btn-main" data-act="start">Play again</button><a class="btn-soft" href="' + (limit ? 'index.html' : 'stories.html') + '">' + (limit ? 'Go Home' : 'Pick another story') + '</a></div>';
     }

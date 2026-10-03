@@ -78,7 +78,7 @@
     document.getElementById("lensGrid").innerHTML = LENS_ORDER.map(function (k) {
       var L = LENSES[k];
       return '<button class="way-card' + (k === cur ? ' lens-now' : '') + '" data-lens="' + k + '" aria-pressed="' + (k === cur) + '" style="--ls:' + L.soft + ';--lc:' + L.color + ';text-align:left;cursor:pointer;font:inherit">' +
-        '<span class="top"><img src="' + L.img + '" alt=""><span><span class="n">' + esc(L.kid) + '</span><br><span class="tk">' + esc(L.tok) + (k === wk ? ' · This week’s way' : '') + '</span></span></span>' +
+        '<span class="top"><img src="' + L.img + '" alt=""><span><span class="tk eyebrow">' + esc(L.tok) + (k === wk ? ' · This week’s way' : '') + '</span><span class="n">' + esc(L.kid) + '</span></span></span>' +
         '<span class="c">' + moments[k].length + ' moments in our stories</span></button>';
     }).join("");
     var L = LENSES[cur];
