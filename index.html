@@ -40,13 +40,6 @@
 </header>
 
 <main class="k-wrap">
-  <div class="lib-tools">
-    <div class="who" id="who"></div>
-    <button class="pill" id="wideBtn"><span class="aa">Aa</span><span id="wideLbl">Normal letters</span></button>
-    <button class="pill" id="readBtn" aria-label="Read aloud"><img src="img/3d/speaker.png" alt=""><span id="readLbl">Read aloud on</span></button>
-    <button class="pill dark" data-gate><img src="img/3d/lock.png" alt=""><span>Grown-ups</span></button>
-  </div>
-
   <h1 class="lib-h1">Pick a story and step inside</h1>
   <p class="lib-sub">Bible stories where you make the choices. Every word is read aloud.</p>
 
@@ -55,17 +48,15 @@
     <div class="week" id="week"></div>
   </div>
 
-  <div class="sec-head"><h2>How are you feeling?</h2><button class="round" id="hearFeel" aria-label="Hear the feelings"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2E8C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z M16 9a4 4 0 0 1 0 6 M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></button></div>
+  <div class="sec-head"><h2>What do you want to explore?</h2><button class="round" id="hearThemes" aria-label="Hear the choices"><svg viewBox="0 0 24 24" fill="none" stroke="#3A2E8C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z M16 9a4 4 0 0 1 0 6 M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></button></div>
+  <div class="chips" id="themes"></div>
+  <div class="shelf" id="shelf" style="margin-top:14px"></div>
+
+  <div class="sec-head"><h2>How are you feeling?</h2><a class="more" href="feelings.html">Stories for every feeling</a></div>
   <div class="feel-row" id="feelRow"></div>
 
   <div class="sec-head"><h2>Paths</h2><a class="more" href="paths.html">All paths</a></div>
   <div class="row-scroll" id="pathRow"></div>
-
-  <div class="sec-head"><h2>Way of knowing of the week</h2><a class="more" href="ways.html">All 8 ways</a></div>
-  <div id="lensWeek"></div>
-
-  <div class="sec-head"><h2>Newest stories</h2><a class="more" href="stories.html">All stories</a></div>
-  <div class="row-scroll" id="newRow"></div>
 
   </main>
 <footer class="site-foot no-print">
@@ -90,26 +81,6 @@
   var esc = FP.esc;
   if (window.buildPixelBrand) buildPixelBrand(document.getElementById("pxBrand"));
 
-  function renderWho(onChange) {
-    var r = FP.riders(), h = '<span class="who-label">Who’s playing?</span>';
-    r.list.forEach(function (p, i) {
-      var a = FP.AVATARS[p.av] || FP.AVATARS[0];
-      h += '<button class="rider-chip' + (i === r.active ? ' on' : '') + '" data-rider="' + i + '" aria-pressed="' + (i === r.active) + '" style="--rc:' + a.c + '"><span class="av">' + a.e + '</span><span>' + esc(p.name) + '</span></button>';
-    });
-    if (r.list.length < 6) h += '<button class="rider-chip" data-rider="add" aria-label="Add a player"><span class="av">+</span><span>Add</span></button>';
-    var el = document.getElementById("who"); el.innerHTML = h;
-    el.onclick = function (e) {
-      var b = e.target.closest("[data-rider]"); if (!b) return;
-      var rr = FP.riders(), v = b.getAttribute("data-rider");
-      if (v === "add") {
-        var used = rr.list.map(function (p) { return p.av; }), av = 0;
-        while (used.indexOf(av) >= 0 && av < 5) av++;
-        rr.list.push({ name: "Player " + (rr.list.length + 1), av: av }); rr.active = rr.list.length - 1;
-      } else rr.active = +v;
-      FP.saveRiders(rr); onChange();
-    };
-  }
-
   function pathCard(P) {
     var st = FP.path(P.id), steps = "";
     for (var i = 0; i < st.total; i++) steps += '<span class="s' + (i < st.done ? ' past' : '') + '"></span>';
@@ -119,19 +90,14 @@
       (st.complete ? '<span class="stamp-badge">★ Path stamp earned</span>' : '<span class="steps">' + steps + '<span class="lbl">' + (st.done ? st.done + ' of ' + st.total : 'Start') + '</span></span>') + '</a>';
   }
 
-  /* tools */
-  function renderTools() {
-    var s = FP.settings();
-    var wb = document.getElementById("wideBtn"), rb = document.getElementById("readBtn");
-    wb.classList.toggle("on", s.wide); wb.setAttribute("aria-pressed", s.wide);
-    document.getElementById("wideLbl").textContent = s.wide ? "Wide letters" : "Normal letters";
-    rb.classList.toggle("on", s.read); rb.setAttribute("aria-pressed", s.read);
-    document.getElementById("readLbl").textContent = s.read ? "Read aloud on" : "Read aloud off";
-  }
-  document.getElementById("wideBtn").onclick = function () { FP.setSetting("wide", !FP.settings().wide); renderTools(); };
-  document.getElementById("readBtn").onclick = function () { var on = !FP.settings().read; FP.setSetting("read", on); if (!on) FP.hush(); renderTools(); };
-
-  /* keep going + story of the week (or the seasonal story) */
+  /* the main card is always bright and bold: a deep gradient with white text, like the original Home */
+  var HERO_BG = {
+    feelings: "linear-gradient(135deg,#7FC4F5 0%,#2B6CB0 100%)",
+    brave:    "linear-gradient(135deg,#FFB27A 0%,#D9622B 100%)",
+    kind:     "linear-gradient(135deg,#F7A1BF 0%,#C9466F 100%)",
+    home:     "linear-gradient(135deg,#8CD39A 0%,#2F8A57 100%)",
+    trust:    "linear-gradient(135deg,#B9A3F5 0%,#5B3FC4 100%)"
+  };
   function latestInProgress() {
     var best = null;
     STORY_ORDER.forEach(function (id) {
@@ -141,19 +107,15 @@
     return best;
   }
   function renderHero() {
-    var cur = latestInProgress(), id = cur ? cur.id : PATHS[0].stories[0], S = STORIES[id];
+    var cur = latestInProgress(), id = cur ? cur.id : "jonah", S = STORIES[id];
     var bars = "", act = cur ? S.scenes[Math.min(cur.p.i, S.scenes.length - 1)].act : -1;
     S.acts.forEach(function (a, k) { bars += '<span class="bar' + (k < act ? ' past' : (k === act ? ' now' : '')) + '"></span>'; });
     var keep = document.getElementById("keep");
-    keep.style.background = S.cover;
-    /* light covers get dark text: average the gradient's colors and check brightness */
-    var hexes = (S.cover.match(/#[0-9a-f]{6}/gi) || []), lum = 0;
-    hexes.forEach(function (h) { var r = parseInt(h.substr(1, 2), 16), g = parseInt(h.substr(3, 2), 16), b = parseInt(h.substr(5, 2), 16); lum += (0.299 * r + 0.587 * g + 0.114 * b) / 255; });
-    keep.classList.toggle("light", hexes.length && lum / hexes.length > 0.68);
+    keep.style.background = HERO_BG[S.theme] || HERO_BG.feelings;
     keep.innerHTML = '<img class="art bob" src="' + S.art + '" alt="">' +
       '<div><div class="eyebrow">' + (cur ? 'Keep going' : 'Start here') + '</div><div class="title">' + esc(S.title) + '</div>' +
       (cur ? '<div class="bars">' + bars + '<span class="t">Part ' + (act + 1) + ': ' + esc(S.acts[act].name) + '</span></div>' : '<div class="bars"><span class="t">' + esc(S.q) + '</span></div>') +
-      '<div class="row"><a class="btn-main btn-sun" href="' + (cur ? S.page : FP.pathLink(id, "start-here")) + '">' + (cur ? 'Keep going' : 'Play') + '</a>' +
+      '<div class="row"><a class="btn-main btn-sun" href="' + S.page + '">' + (cur ? 'Keep going' : 'Play') + '</a>' +
       '<button class="round" id="hearKeep" aria-label="Hear about this story">' + FP.ICON_SPEAK + '</button></div></div>';
     document.getElementById("hearKeep").onclick = function () { FP.speak([{ text: (cur ? "Keep going with " : "Start here: ") + S.title + ". " + S.q }]); };
 
@@ -164,46 +126,53 @@
     var Wk = STORIES[wid], th = THEMES.filter(function (t) { return t.id === Wk.theme; })[0];
     var w = document.getElementById("week");
     w.style.background = th ? th.bg : "#FFE0E8";
-    w.innerHTML = '<img class="art" src="' + Wk.art + '" alt=""><div><div class="eyebrow">' + esc(label) + '</div><div class="title">' + esc(Wk.title) + '</div></div>' +
+    /* picture and title sit side by side in their own columns, so text never runs under the picture */
+    w.innerHTML = '<div class="wk-top"><div><div class="eyebrow">' + esc(label) + '</div><div class="title">' + esc(Wk.title) + '</div></div><img class="art" src="' + Wk.art + '" alt=""></div>' +
       '<div class="note">' + esc(Wk.q) + '</div><a class="btn-main btn-sun" style="align-self:flex-start" href="' + Wk.page + '">Play</a>';
   }
 
-  /* feelings */
+  /* what do you want to explore: theme chips + every story, right on Home */
+  var theme = "all", sel = null;
+  function bgFor(t) { var x = THEMES.filter(function (y) { return y.id === t; })[0]; return x && x.bg ? x.bg : "#EDE7FF"; }
+  function renderThemes() {
+    document.getElementById("themes").innerHTML = THEMES.map(function (t) {
+      return '<button class="chip-k" data-theme="' + t.id + '" aria-pressed="' + (theme === t.id) + '"><img src="' + t.img + '" alt=""><span>' + esc(t.name) + '</span></button>';
+    }).join("");
+  }
+  function renderShelf() {
+    var h = "";
+    shelfOrder().forEach(function (id) {
+      var S = STORIES[id]; if (theme !== "all" && S.theme !== theme) return;
+      var p = FP.progress(id), tag = p ? (p.done ? '<span class="tag played">Played</span>' : '<span class="tag prog">In progress</span>') : '<span class="tag">New</span>';
+      var choices = S.scenes.filter(function (x) { return x.type === "choice"; }).length;
+      h += '<div class="card-k' + (sel === id ? ' sel' : '') + '"><button class="pick" data-story="' + id + '" aria-label="' + esc(S.title + '. ' + S.q) + '">' +
+        '<span class="art" style="background:' + bgFor(S.theme) + '"><img src="' + S.art + '" alt="">' + tag + '</span>' +
+        '<span class="t">' + esc(S.title) + '</span><span class="q">' + esc(S.q) + '</span><span class="meta">' + choices + ' choices · ' + S.minutes + ' min</span></button>' +
+        (sel === id ? '<div class="act k-rise"><a class="btn-main btn-sun" href="' + S.page + '">Play</a></div>' : '') + '</div>';
+    });
+    document.getElementById("shelf").innerHTML = h || '<p style="font-size:18px">No stories here yet. Try another one!</p>';
+  }
+  document.getElementById("themes").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-theme]"); if (!b) return;
+    theme = b.getAttribute("data-theme"); sel = null; FP.say(b.textContent); renderThemes(); renderShelf();
+  });
+  document.getElementById("shelf").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-story]"); if (!b) return;
+    var id = b.getAttribute("data-story");
+    if (sel === id) { location.href = STORIES[id].page; return; }
+    sel = id; renderShelf(); FP.say(STORIES[id].title + ". " + STORIES[id].q);
+  });
+  document.getElementById("hearThemes").onclick = function () {
+    FP.speak([{ text: "What do you want to explore? " + THEMES.map(function (t) { return t.name; }).join(". ") + "." }]);
+  };
+
+  /* feelings and paths: lighter rows further down */
   document.getElementById("feelRow").innerHTML = FEELINGS.map(function (f) {
     return '<a class="feel" style="--fc:' + f.color + '" href="feelings.html#' + f.id + '"><img src="' + f.img + '" alt=""><span>' + esc(f.name) + '</span></a>';
   }).join("");
-  document.getElementById("hearFeel").onclick = function () {
-    FP.speak([{ text: "How are you feeling? " + FEELINGS.map(function (f) { return f.name.replace(/[“”]/g, ""); }).join(". ") + "." }]);
-  };
-
-  /* paths */
   function renderPaths() { document.getElementById("pathRow").innerHTML = pathOrder().map(pathCard).join(""); }
 
-  /* way of knowing of the week, with one moment to try */
-  function renderLens() {
-    var week = Math.floor(Date.now() / (7 * 86400000)), k = LENS_ORDER[week % LENS_ORDER.length], L = LENSES[k], m = null;
-    STORY_ORDER.some(function (id, n) {
-      var i = STORIES[id].scenes.findIndex(function (sc) { return sc.lenses && sc.lenses.some(function (l) { return l.k === k; }); });
-      if (i >= 0 && (n + week) % 3 === 0) { m = { id: id, i: i }; return true; } return false;
-    });
-    if (!m) STORY_ORDER.some(function (id) { var i = STORIES[id].scenes.findIndex(function (sc) { return sc.lenses && sc.lenses.some(function (l) { return l.k === k; }); }); if (i >= 0) { m = { id: id, i: i }; return true; } return false; });
-    var shows = STORIES[m.id].scenes[m.i].lenses.filter(function (l) { return l.k === k; })[0].shows;
-    document.getElementById("lensWeek").innerHTML =
-      '<div class="way-card lens-now" style="--ls:' + L.soft + ';--lc:' + L.color + ';max-width:760px">' +
-        '<span class="top"><img src="' + L.img + '" alt=""><span><span class="n">' + esc(L.kid) + '</span><br><span class="tk">' + esc(L.tok) + '</span></span></span>' +
-        '<span class="c">Every way of knowing shows you something, and every one can miss something. This week, try looking with <b>' + esc(L.kid) + '</b>.</span>' +
-        '<ul class="moments"><li><a href="' + STORIES[m.id].page + '#scene-' + (m.i + 1) + '"><img src="' + STORIES[m.id].art + '" alt=""><span><span>' + esc(shows) + '</span><span class="s">Try it in ' + esc(STORIES[m.id].title) + '</span></span></a></li></ul>' +
-      '</div>';
-  }
-
-  /* newest stories (the end of the list is newest) */
-  function renderNew() {
-    var ids = STORY_ORDER.filter(function (id) { return !SEASONAL.some(function (s) { return s.id === id; }); }).slice(-6).reverse();
-    document.getElementById("newRow").innerHTML = ids.map(function (id) { return FP.storyCard(id); }).join("");
-  }
-
-  function renderAll() { renderWho(renderAll); renderTools(); renderHero(); renderPaths(); renderLens(); renderNew(); }
-  renderAll();
+  renderHero(); renderThemes(); renderShelf(); renderPaths();
 
 })();
 </script>

@@ -116,17 +116,17 @@
           pathNoteHTML() +
           '<h1>' + esc(S.title) + '</h1>' +
           '<p class="q">' + esc(S.q) + '</p>' +
+          '<div class="cover-btns">' +
+            (resume ? '<button class="btn-main btn-sun" data-act="resume">Keep going</button><button class="btn-soft" data-act="start">Start over</button>'
+                    : '<button class="btn-main btn-sun" data-act="start">' + (saved && saved.done ? 'Read it again' : 'Start the story') + '</button>') +
+            '<a class="btn-soft" href="stories.html">All stories</a>' +
+          '</div>' +
           (S.prev && STORIES[S.prev] && !(FP.progress(S.prev) || {}).done ? '<p style="font-size:17px;margin:0">This is the second half of the story. <a href="' + STORIES[S.prev].page + '" style="font-weight:600">Play ' + esc(STORIES[S.prev].title.split(":")[0].replace(/^.*, /, "")) + ' first</a></p>' : '') +
           whereHTML() +
           '<div class="meta-chips"><span>' + choices + ' choices</span><span>' + lenses + ' ways of looking</span><span>About ' + S.minutes + ' minutes</span><span>Every word read aloud</span></div>' +
           previewHTML() +
           '<div class="pip"><img src="' + PIP.img + '" alt="Pip the dove"><div><div class="who">Pip</div><div class="say" id="say-pip">' +
             W(resume ? "Welcome back! Want to keep going where you left off?" : "Hi! I’m Pip. You choose what to do. Then we’ll see what really happened!") + '</div></div></div>' +
-          '<div class="cover-btns">' +
-            (resume ? '<button class="btn-main btn-sun" data-act="resume">Keep going</button><button class="btn-soft" data-act="start">Start over</button>'
-                    : '<button class="btn-main btn-sun" data-act="start">' + (saved && saved.done ? 'Read it again' : 'Start the story') + '</button>') +
-            '<a class="btn-soft" href="stories.html">All stories</a>' +
-          '</div>' +
           '<div class="set-row">' + toolsHTML() + '</div>' +
           /* the settings a parent cares about, gathered in one place before the story starts */
           '<details class="before"' + (st.bfOpen ? ' open' : '') + '><summary><img src="img/3d/lock.png" alt="">For grown-ups: before you start</summary><div class="bf-body">' +

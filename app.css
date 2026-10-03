@@ -617,3 +617,43 @@ body.game .tilt-inner{border-radius:24px}
 body.game .games{display:none}
 body.game .tilt-inner{border:2px solid transparent;border-top:6px solid var(--t-acc,#ccc);border-radius:24px;box-shadow:0 4px 12px rgba(42,33,64,.06)}
 body.game .resume{border-left:0;border-radius:22px}
+
+/* ============================================================
+   PHONE + TABLET POLISH (journey review)
+   ============================================================ */
+/* Story of the week: picture in its own column, never under the words */
+.week .wk-top{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start}
+.week .wk-top img.art{position:static;width:96px;height:96px}
+.week .title{padding-right:0}
+/* Home hero on phones: picture on top, words full width, Play and the speaker on one line */
+@media (max-width:600px){
+  .keep{flex-direction:column;align-items:flex-start;gap:6px;padding:20px 20px 22px;min-height:0}
+  .keep img.art{width:92px;height:92px}
+  .keep .title{font-size:28px}
+  .keep .row{flex-wrap:nowrap;align-items:center}
+  .week{min-height:0;padding:20px}
+  .week .wk-top img.art{width:76px;height:76px}
+  .week .title{font-size:24px}
+  .lib-h1{font-size:30px;margin-top:10px}
+  .lib-sub{font-size:17px}
+}
+/* story cards: two per row on phones so kids can browse, not scroll forever */
+@media (max-width:600px){
+  .shelf{grid-template-columns:1fr 1fr;gap:12px}
+  .card-k{border-radius:20px;border-width:3px}
+  .card-k .art{height:104px}
+  .card-k .art img{width:72px;height:72px}
+  .card-k .t{font-size:16px;padding:10px 12px 2px}
+  .card-k .q{font-size:14px;padding:0 12px 8px}
+  .card-k .meta{font-size:13px;padding:0 12px 10px}
+  .card-k .tag{font-size:12px;left:8px;top:8px;padding:2px 8px}
+}
+/* story start page: picture card stays at the top of its column on tablets; smaller on phones */
+.cover{align-items:start}
+@media (min-width:821px){#player .cover-art{position:sticky;top:90px}}
+@media (max-width:820px){#player .cover-art{min-height:170px}#player .cover-art img{width:116px}}
+@media (max-width:600px){.meta-chips span{font-size:14px;padding:5px 12px}#player .cover h1{font-size:32px}}
+/* no heavy dark buttons: the grown-ups button is soft like the rest */
+.lib-tools .pill.dark,.pill.dark[data-gate]{background:var(--k-soft);border-color:var(--k-line);color:#3A2E8C}
+#player .cover .cover-btns{margin:14px 0 18px}
+.stat-grid,.me-stats{grid-auto-flow:row dense}

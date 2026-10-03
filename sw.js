@@ -3,7 +3,7 @@
    Pictures: saved copy first (they never change), internet if missing.
    CORE is saved on the first visit (small). ALL is saved when a grown-up taps
    "Save every story for offline", or automatically once added to the home screen. */
-var VERSION = "fp-36e25b4956";
+var VERSION = "fp-749f992fcf";
 var CORE = [
 "about.html",
 "app.css",
@@ -172,6 +172,7 @@ var ALL = [
 "img/3d/elephant.png",
 "img/3d/eliab.png",
 "img/3d/elijah.png",
+"img/3d/elijahlisten.png",
 "img/3d/elijahsleep.png",
 "img/3d/ewe.png",
 "img/3d/eye.png",
@@ -193,7 +194,6 @@ var ALL = [
 "img/3d/herod.png",
 "img/3d/hole.png",
 "img/3d/home.png",
-"img/3d/horeb.png",
 "img/3d/hotel.png",
 "img/3d/hourglass.png",
 "img/3d/houses.png",

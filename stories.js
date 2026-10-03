@@ -1851,7 +1851,7 @@ var STORIES = {
   "elijah": {
     page:"elijah-and-the-quiet-voice.html",
     title:"Elijah and the Quiet Voice", q:"Where do you hear God when it’s noisy?",
-    ref:"1 Kings 19:1–18", theme:"feelings", art:IMG("horeb"),
+    ref:"1 Kings 19:1–18", theme:"feelings", art:IMG("elijahlisten"),
     cover:"linear-gradient(135deg,#D6EBFF 0%,#9C8FD8 100%)", minutes:7,
     freescripture:"https://freescripture.org/bsb/1-kings/19/",
     verse:{ t:"“…And after the fire came a still, small voice.”", r:"1 Kings 19:12" },
