@@ -10,11 +10,13 @@ It's a static web app (a PWA, so it installs to the home screen and works offlin
 ├─ img/3d/           all story and interface pictures
 ├─ img/app/          home-screen app icons
 ├─ fonts/            Lexend font files (self-hosted)
-├─ docs/             internal notes: voice guide, story list, app framework (not linked from the site)
+├─ docs/             internal notes: voice guide, story list, app framework, SEO.md (search + sharing rules)
+├─ tools/            make_share_cards.py: rebuilds img/og/ share images (see docs/SEO.md)
 ├─ CNAME             custom domain for GitHub Pages (fablepixels.com)
 ├─ .nojekyll         tells GitHub Pages to serve files as-is
 ├─ manifest.webmanifest, sw.js   install + offline support
-└─ sitemap.xml, robots.txt, og-image.png
+├─ img/og/           1200×630 share image for each page (og:image / twitter:image)
+└─ sitemap.xml, robots.txt, llms.txt, og-image.png (Home share image)
 ```
 
 All links are relative, so the pages **must stay at the top level** and `img/` and `fonts/` must keep their names.
