@@ -1,7 +1,7 @@
 {
   "name": "FablePixels: Interactive Bible Stories",
   "short_name": "FablePixels",
-  "description": "Interactive Bible stories for kids. Every word read aloud. Free, no ads, no sign-ups.",
+  "description": "Interactive Bible stories for kids. Your child makes the choices, then finds out what really happened.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

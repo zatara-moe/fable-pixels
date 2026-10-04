@@ -69,7 +69,6 @@
     var r = rolesOf();
     return '<div class="preview" id="preview"><div class="pv-head"><span class="pv-t">What to expect</span>' +
         '<button class="round" data-act="hear-preview" aria-label="Hear what to expect" style="width:44px;height:44px">' + ICON.speak + '</button></div>' +
-      '<div class="pv-row"><span class="pv-k">How long</span><span>' + N + ' screens · about ' + S.minutes + ' minutes</span></div>' +
       (r.length ? '<div class="pv-row"><span class="pv-k">You’ll be</span><span class="pv-roles">' + r.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join("") + '</span></div>' : '') +
       (S.heads ? '<div class="pv-row"><span class="pv-k">Heads up</span><span>' + esc(S.heads) + '</span></div>' : '') +
       (calmHelps() ? '<div class="pv-row"><span class="pv-k">Calm mode</span><span>Makes the scary parts gentler. You can turn it on below.</span></div>' : '') +
@@ -129,7 +128,7 @@
           '</div>' +
           (S.prev && STORIES[S.prev] && !(FP.progress(S.prev) || {}).done ? '<p style="font-size:17px;margin:0">This is the second half of the story. <a href="' + STORIES[S.prev].page + '" style="font-weight:600">Play ' + esc(STORIES[S.prev].title.split(":")[0].replace(/^.*, /, "")) + ' first</a></p>' : '') +
           whereHTML() +
-          '<div class="meta-chips"><span>' + choices + ' choices</span><span>' + lenses + ' ways of looking</span><span>About ' + S.minutes + ' minutes</span><span>Every word read aloud</span></div>' +
+          '<div class="meta-chips"><span>' + choices + ' choices</span><span>' + lenses + ' ways of looking</span><span>About ' + S.minutes + ' minutes</span></div>' +
           previewHTML() +
           '<div class="pip"><img src="' + PIP.img + '" alt="Pip the dove"><div><div class="who">Pip</div><div class="say" id="say-pip">' +
             W(resume ? "Welcome back! Want to keep going where you left off?" : "Hi! I’m Pip. You choose what to do. Then we’ll see what really happened!") + '</div></div></div>' +
@@ -138,7 +137,8 @@
           '<details class="before"' + (st.bfOpen ? ' open' : '') + '><summary><img src="img/3d/lock.png" alt="">For grown-ups: before you start</summary><div class="bf-body">' +
             (typeof OLDER !== "undefined" && OLDER[ID] ? bfRow("Version", s.older ? "Older kids (10–12): fuller wording" : "Younger kids (4–9): short and simple", "older", s.older ? "Switch to younger" : "Switch to older") : '') +
             bfRow("Calm mode", s.calm ? "On: gentler words, no scary pictures, no motion" : "Off" + (calmHelps() ? ". This story has a scary part." : ""), "calm", s.calm ? "Turn off" : "Turn on") +
-            bfRow("Reading together", s.together ? "On: the voice stays quiet and your question shows on every page" : "Off: the story reads itself aloud", "together", s.together ? "Turn off" : "Turn on") +
+            bfRow("Read every page aloud", s.read ? "On: a computer voice reads each page as it opens" : "Off: tap “Read to me” on any page to hear it", "read", s.read ? "Turn off" : "Turn on") +
+            bfRow("Reading together", s.together ? "On: your question for your child shows on every page" : "Off", "together", s.together ? "Turn off" : "Turn on") +
             bfRow("Break after", s.stop ? s.stop + (s.stop === 1 ? " story" : " stories") + ", then Pip suggests a rest" : "No limit", "stop-n", "Change") +
             bfRow("Sounds", s.sound ? "On" : "Off", "sound", s.sound ? "Turn off" : "Turn on") +
           '</div></details>' +
@@ -331,7 +331,7 @@
         nextHTML +
         (FP_HANDOFF.showFor(ID) ? '<div class="lw-next" id="lwNext"><span class="eyebrow">Ready for more?</span><p>' + esc(LW_NEXT[ID].line) + '</p>' +
           '<div class="cover-btns" style="margin:0"><a class="btn-main" href="' + FP_HANDOFF.url(ID) + '" rel="noopener" target="_blank" data-act="lw-go">Go to Luther’s World</a><button class="btn-soft" data-act="lw-later">Not now</button></div>' +
-          '<span class="lw-next-note">Luther’s World is our sister site for ages 10 and up. Free, no ads, no sign-up.</span></div>' : '') +
+          '<span class="lw-next-note">Luther’s World is our sister site for ages 10 and up.</span></div>' : '') +
         '<a class="end1-order" href="order.html?s=' + ID + '"><img src="img/3d/puzzle.png" alt=""><span><b>Put it in order</b><br>Can you remember what happened first?</span></a>' +
         /* everything for grown-ups, one tap away */
         '<details class="end1-grown"><summary>For grown-ups: verse, questions and an “Ask me” card</summary><div class="end1-gbody">' +

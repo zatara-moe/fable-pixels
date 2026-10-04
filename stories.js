@@ -217,7 +217,7 @@ var STORIES = {
   "good-samaritan": {
     page:"good-samaritan.html",
     title:"The Good Samaritan", q:"Who stops to help a stranger?",
-    ref:"Luke 10:25–37", theme:"kind", art:IMG("traveler"),
+    ref:"Luke 10:25–37", theme:"kind", art:IMG("samaritan"),
     cover:"linear-gradient(135deg,#FFD3C2 0%,#E8836B 100%)", minutes:9,
     freescripture:"https://freescripture.org/parables/good-samaritan/",
     verse:{ t:"“The one who showed him mercy,” replied the expert in the law. Then Jesus told him, “Go and do likewise.”", r:"Luke 10:37" },
@@ -1399,14 +1399,14 @@ var STORIES = {
   "joseph-1": {
     page:"joseph-part-1.html", next:"joseph-2",
     title:"Joseph, Part 1: The Dreamer", q:"What do you do when life isn’t fair?",
-    ref:"Genesis 37–41", theme:"feelings", art:IMG("coat"),
+    ref:"Genesis 37–41", theme:"feelings", art:IMG("josephj"),
     cover:"linear-gradient(135deg,#FFE0E8 0%,#B98BE0 100%)", minutes:9,
     freescripture:"https://freescripture.org/stories/joseph-and-his-brothers/",
     verse:{ t:"“…the LORD was with him and extended kindness to him…”", r:"Genesis 39:21" },
-    acts:[ {name:"The Coat", img:IMG("coat")}, {name:"The Pit", img:IMG("hole")}, {name:"The Prison", img:IMG("lock")}, {name:"The Palace", img:IMG("pharaoh")} ],
+    acts:[ {name:"The Coat", img:IMG("josephj")}, {name:"The Pit", img:IMG("hole")}, {name:"The Prison", img:IMG("lock")}, {name:"The Palace", img:IMG("pharaoh")} ],
     scenes:[
       { type:"lens", act:0, bg:BG.field, speaker:PIP,
-        props:[ {img:IMG("jacob"),x:20,y:56,s:150,name:"Jacob, the dad"}, {img:IMG("josephj"),x:44,y:58,s:150,name:"Joseph, the favorite"}, {img:IMG("coat"),x:62,y:44,s:100,name:"A robe of many colors"}, {img:IMG("brothers"),x:84,y:58,s:140,name:"Joseph’s big brothers"} ],
+        props:[ {img:IMG("jacob"),x:20,y:56,s:150,name:"Jacob, the dad"}, {img:IMG("josephj"),x:44,y:58,s:150,name:"Joseph, the favorite"}, {img:IMG("brothers"),x:84,y:58,s:140,name:"Joseph’s big brothers"} ],
         line:"Jacob had twelve sons, but Joseph was his favorite. He gave Joseph a beautiful robe of many colors. His brothers couldn’t say one kind word to him.",
         ask:"How do you want to look at the brothers’ feelings?",
         lenses:[
@@ -1438,7 +1438,7 @@ var STORIES = {
         trait:"courage", grownAsk:"What can you do when friends want to do something mean?" },
 
       { type:"lens", act:1, bg:BG.far, speaker:PIP,
-        props:[ {img:IMG("hole"),x:20,y:72,s:110,name:"The empty pit"}, {img:IMG("camel"),x:44,y:60,s:140,name:"Traders on their way to Egypt"}, {img:IMG("coin"),x:64,y:66,s:80,name:"Twenty silver coins"}, {img:IMG("coat"),x:84,y:52,s:100,name:"Joseph’s robe"} ],
+        props:[ {img:IMG("hole"),x:20,y:72,s:110,name:"The empty pit"}, {img:IMG("camel"),x:44,y:60,s:140,name:"Traders on their way to Egypt"}, {img:IMG("coin"),x:64,y:66,s:80,name:"Twenty silver coins"} ],
         line:"But while Reuben was away, the other brothers sold Joseph to traders for twenty silver coins. Then they took his robe home to their father.",
         ask:"How do you want to look at what the brothers told their dad?",
         lenses:[
