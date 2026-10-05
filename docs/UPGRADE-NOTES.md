@@ -11,6 +11,31 @@
 
 No build step and no new services. Everything still runs as plain static files.
 
+## Newest: Who said it? and Play shelves (October 4, 2026, evening)
+
+- **Who said it?** (`who-said-it.html`): a line a character says in a story appears in a big speech bubble and is read aloud with word highlighting. Three faces; tap who said it. A wrong tap fades that face with a nudge; "Give me a hint" removes a wrong face. Eight lines per game, mixed from every story (two of the three faces come from the same story when it has them). `who-said-it.html?s=<story>` plays one story's lines. Stamp `who:<story>` when a voice is known first time with no hint; the Me tab counts "voices you know".
+- **Play tab now has three shelves:** Make (Pixel painter, Build a scene), Find and match (I Spy, Who said it?), Puzzles (Put it in order, Word search, Crossword). `shelf-head` style in `app.css`.
+- `sw.js` VERSION `fp-activities3-2026-10-04`; sitemap, `llms.txt`, share card `img/og/who-said-it.png`.
+
+## Newest: Pixel painter (October 4, 2026, later the same day)
+
+- **Pixel painter** (`pixels.html`): colour by number. Tap a colour, then tap or slide across the matching numbers; when a colour is finished Pip moves you to the next one; when the picture is finished the grid lines melt away and the real story picture pops up beside it. "Show me where" highlights the cells for the current colour. One "Pixel of the day" on the picker. Progress saved per player in `fp_pixels`; stamp `pixel:<picture>`.
+- **The pictures are the story art.** `pixels.js` holds 14 pictures (ark, rainbow, lost sheep, star, manger, heart, storm boat, Jonah's fish, crown, mustard seed, burning bush, camel, sun, gift), each shrunk to a 20×20, five-colour grid from the Fluent Emoji icon in `img/3d/` by `tools/make_pixels.py`. To add one, add a line to `PICTURES` in that tool and run it. Icons with faces or thin shapes go mushy at this size, so check the result.
+- Play tab card, Me counter ("pixel pictures"), `sw.js` (`pixels.html` + `pixels.js`, VERSION `fp-activities2-2026-10-04`), `sitemap.xml`, `llms.txt`, share card `img/og/pixels.png`.
+- Build a scene's Play card now uses the party icon so it doesn't twin with Pixel painter's sparkles.
+
+## Newest: two new Play activities (October 4, 2026)
+
+Two activities that aren't stories, built from the stories. Both read `STORIES[id].scenes` in `stories.js`, so every story is in them already and new stories join automatically. No timers, no scores, no fail states; calm mode and reduced motion respected; nothing leaves the device.
+
+- **I Spy** (`find-it.html`): Pip asks "Can you find the shepherd?" over a real scene from the story. A right tap gets a ✓ and a sparkle burst; a wrong tap gets a gentle wiggle and "That's the bread. Keep looking!". "Give me a hint" rings the answer. Six pictures per story, then a stamp (`find:<story>`).
+- **Build a scene** (`build.html`): a sticker stage. Pick a story, tap its people and props to add them, drag them anywhere, make them bigger or smaller, flip them, change the sky. "Done! Show my picture" gives a clean view with Pip's praise, a stamp (`build:<story>`) and a Print button. One picture per story per player, saved in `fp_scenes`.
+- **Play tab:** both have cards at the top (`games.html`); the grid now wraps to fit five.
+- **Me tab:** two new counters, "I Spy stories" and "scenes built".
+- **Offline:** both pages are in `sw.js` (CORE and ALL). `VERSION` is now `fp-activities1-2026-10-04`.
+- **Search and sharing:** new entries in `sitemap.xml` and `llms.txt`; share cards `img/og/find-it.png` and `img/og/build.png` (added to `tools/make_share_cards.py`).
+- The bottom tab bar now highlights Play on `order.html`, `find-it.html` and `build.html`.
+
 ## Newest: Luther's World hand-off, and fewer links (October 3, 2026)
 
 **The rule:** inside the app, no links to other sites except where a grown-up decides, or where a child has earned the next step. Sister sites live on the About page.

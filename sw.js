@@ -3,12 +3,17 @@
    Pictures: saved copy first (they never change), internet if missing.
    CORE is saved on the first visit (small). ALL is saved when a grown-up taps
    "Save every story for offline", or automatically once added to the home screen. */
-var VERSION = "fp-seo-voice-2026-10-03";
+var VERSION = "fp-activities3-2026-10-04";
 var CORE = [
 "about.html",
 "app.css",
 "app.js",
 "crossword.html",
+"build.html",
+"find-it.html",
+"pixels.html",
+"pixels.js",
+"who-said-it.html",
 "daniel-and-the-lions.html",
 "david-and-goliath.html",
 "elijah-and-the-quiet-voice.html",
@@ -77,6 +82,11 @@ var ALL = [
 "app.css",
 "app.js",
 "crossword.html",
+"build.html",
+"find-it.html",
+"pixels.html",
+"pixels.js",
+"who-said-it.html",
 "daniel-and-the-lions.html",
 "david-and-goliath.html",
 "elijah-and-the-quiet-voice.html",

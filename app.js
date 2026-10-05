@@ -16,7 +16,7 @@
     { id:"home",    name:"Home",    href:"index.html",    img:"img/3d/home.png",       match:["index.html", ""] },
     { id:"paths",   name:"Paths",   href:"paths.html",    img:"img/3d/footprints.png", match:["paths.html"] },
     { id:"stories", name:"Stories", href:"stories.html",  img:"img/3d/book.png",       match:["stories.html", "timeline.html", "feelings.html", "ways.html"] },
-    { id:"play",    name:"Play",    href:"games.html",    img:"img/3d/puzzle.png",     match:["games.html", "word-search.html", "crossword.html"] },
+    { id:"play",    name:"Play",    href:"games.html",    img:"img/3d/puzzle.png",     match:["games.html", "word-search.html", "crossword.html", "order.html", "find-it.html", "build.html", "pixels.html", "who-said-it.html"] },
     { id:"me",      name:"Me",      href:"me.html",       img:"img/3d/star.png",       match:["me.html", "passport.html"] }
   ];
   var file = (location.pathname.split("/").pop() || "index.html").toLowerCase();

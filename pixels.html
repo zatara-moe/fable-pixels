@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Pixel painter: colour-by-number Bible pictures | FablePixels</title>
+<meta name="description" content="Free colour-by-number pixel pictures for kids: Noah's ark, the rainbow, the lost sheep and more. A new picture every day. No timer, no sign-up, nothing leaves your device.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://fablepixels.com/pixels.html">
+<meta property="og:site_name" content="FablePixels">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fablepixels.com/pixels.html">
+<meta property="og:title" content="Pixel painter | FablePixels">
+<meta property="og:description" content="Colour-by-number pixel pictures from the Bible stories. A new picture every day. No timer, no sign-up.">
+<meta property="og:image" content="https://fablepixels.com/img/og/pixels.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#6B4FD8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FablePixels">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="stories.css">
+<link rel="stylesheet" href="app.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://fablepixels.com/"}, {"@type": "ListItem", "position": 2, "name": "Play", "item": "https://fablepixels.com/games.html"}, {"@type": "ListItem", "position": 3, "name": "Pixel painter", "item": "https://fablepixels.com/pixels.html"}]}</script>
+<style>
+/* ---- Pixel painter ---- */
+.px-top{display:flex;align-items:center;gap:10px;margin:16px 0 0;flex-wrap:wrap}
+.px-top .back{font-weight:600;color:var(--k-acc-deep,#43299E);text-decoration:none;font-size:16px}
+.px-ask{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid var(--k-line,#DCD3F5);border-radius:22px;padding:12px 16px;margin:14px 0 14px;max-width:900px}
+.px-ask img{width:56px;height:56px;flex-shrink:0}
+.px-ask .px-text{flex:1;font-size:clamp(18px,2.4vw,24px);font-weight:700;line-height:1.3}
+.px-ask .px-sub{display:block;font-size:15px;font-weight:500;color:var(--k-ink2,#4A4468);margin-top:2px}
+@media(max-width:640px){.px-ask .px-sub{display:none}.px-ask .px-text{font-size:18px}}
+/* daily card on the picker */
+.px-daily{display:flex;align-items:center;gap:18px;background:#fff;border:2px solid var(--k-line,#DCD3F5);border-radius:24px;padding:16px 18px;text-decoration:none;color:var(--k-ink,#2A2140);margin:14px 0 22px;box-shadow:0 4px 0 var(--k-line,#DCD3F5)}
+.px-daily .pd-art{width:96px;height:96px;border-radius:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.px-daily .pd-art img{width:72px;height:72px;image-rendering:pixelated}
+.px-daily .pd-tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--k-sun,#FFD66B);color:var(--k-ink,#2A2140);padding:3px 10px;border-radius:999px;margin-bottom:6px}
+.px-daily b{display:block;font-size:22px;line-height:1.2}
+.px-daily span.pd-sub{display:block;font-size:15px;color:var(--k-ink2,#4A4468);margin-top:4px}
+.mini-card .art canvas,.px-daily canvas{image-rendering:pixelated;border-radius:12px}
+/* the board */
+.px-wrap{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}
+.px-board{flex:0 1 auto;width:min(100%,540px)}
+.pb-grid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:1px;background:rgba(255,255,255,.55);border:3px solid #fff;border-radius:16px;padding:6px;box-shadow:0 10px 30px rgba(60,45,120,.14);touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;width:100%;aspect-ratio:1;transition:gap .5s,background .6s,border-color .6s}
+.px-cell{position:relative;aspect-ratio:1;border-radius:2px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:clamp(8px,1.6vw,12px);font-weight:700;color:#8A84A8;line-height:1;transition:background .12s}
+.px-cell.bg{background:transparent;color:transparent}
+.px-cell.on{color:transparent}
+.px-cell.off{color:rgba(42,33,64,.55)}
+.px-cell.want{animation:pxWant 1s ease-in-out infinite;box-shadow:inset 0 0 0 2px var(--k-acc,#6B4FD8)}
+@keyframes pxWant{0%,100%{background:#fff}50%{background:#EDE7FF}}
+html.fp-calm .px-cell.want{animation:none}
+@media (prefers-reduced-motion:reduce){.px-cell.want{animation:none}}
+.pb-grid.done{gap:0;background:transparent;border-color:transparent;box-shadow:none}
+.pb-grid.done .px-cell{border-radius:0;color:transparent}
+.pb-grid.done .px-cell.bg{background:transparent}
+/* palette */
+.px-side{flex:1 1 220px;min-width:200px}
+.px-palette{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.px-sw{position:relative;width:64px;height:64px;border-radius:20px;border:3px solid #fff;box-shadow:0 0 0 2px var(--k-line,#DCD3F5);cursor:pointer;padding:0;font-family:inherit;font-weight:700;font-size:22px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.45);transition:transform .14s}
+.px-sw.on{box-shadow:0 0 0 4px var(--k-acc,#6B4FD8);transform:scale(1.08)}
+.px-sw.ok{opacity:.55}
+.px-sw.ok::after{content:"✓";position:absolute;right:-6px;top:-6px;width:26px;height:26px;border-radius:50%;background:var(--k-ok,#3F9F5F);color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;text-shadow:none;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.px-sw .left{position:absolute;left:50%;bottom:-10px;transform:translateX(-50%);font-size:12px;background:#fff;color:var(--k-ink2,#4A4468);text-shadow:none;padding:1px 7px;border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.px-side .cover-btns{margin-top:4px}
+.px-prog{font-size:15px;color:var(--k-ink3,#6F6A8A);margin:0 0 10px}
+@media(max-width:760px){.px-wrap{flex-direction:column}.px-side{width:100%;order:-1}.px-palette{justify-content:center;gap:8px;margin-bottom:8px}.px-sw{width:50px;height:50px;border-radius:15px;font-size:18px}.px-sw .left{font-size:11px;bottom:-8px}.px-side .cover-btns{justify-content:center;margin:0 0 6px}.px-prog{text-align:center;margin:0 0 6px}}
+/* end */
+.px-end{text-align:center;padding:10px 10px 6px}
+.px-end h2{font-size:clamp(26px,4.5vw,36px);margin:8px 0 6px}
+.px-end p{font-size:18px;color:var(--k-ink2,#4A4468);margin:0 0 14px}
+.px-end .cover-btns{justify-content:center}
+.px-end .stamp{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;background:#FFF1C9;border:3px solid var(--k-sun-deep,#D4A500);border-radius:999px;padding:8px 18px;font-weight:700;transform:rotate(-3deg);margin-bottom:10px}
+.px-reveal{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;margin:6px 0 10px}
+.px-reveal .real{position:relative}
+.px-reveal .real img{width:170px;height:170px;filter:drop-shadow(0 12px 12px rgba(0,0,0,.2))}
+.px-reveal .arrow{font-size:34px;color:var(--k-ink3,#6F6A8A)}
+@media print{.topbar,.site-foot,.tabbar,.px-ask,.px-side,.px-top,.px-end .cover-btns{display:none!important}.pb-grid{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body class="fpk" data-tab="play">
+<header class="topbar">
+  <div class="topbar-in" style="max-width:1180px">
+    <a class="tb-brand" href="index.html"><span class="px-grid" id="pxBrand"></span><span>FablePixels</span></a>
+    <nav class="tb-nav">
+      <a class="tb-link" href="index.html">Home</a>
+      <a class="tb-link" href="paths.html">Paths</a>
+      <a class="tb-link" href="stories.html">Stories</a>
+      <a class="tb-link" href="games.html">Play</a>
+      <a class="tb-link" href="me.html">Me</a>
+    </nav>
+  </div>
+</header>
+<main class="k-wrap">
+  <div id="pxView"><h1>Pixel painter</h1><p>Colour by number. Tap a colour, then tap or slide over the matching numbers.</p></div>
+</main>
+<footer class="site-foot no-print">
+  <div class="sf-in sf-slim">
+    <div class="sf-brand">
+      <a class="sf-logo" href="index.html"><span class="px-grid sf-px"><span style="background:#F4845F"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span><span style="background:#C99BE0"></span><span style="background:#F4A6C8"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span></span>FablePixels</a>
+      <p>Interactive Bible stories for kids. Free forever. No sign-ups. No ads.</p>
+      <p class="sf-small">A <a href="about.html">Hope for Americans</a> project, made with care in Flagstaff, Arizona.</p>
+    </div>
+    <nav class="sf-row" aria-label="For grown-ups"><a href="grown-ups.html" data-gate>Grown-ups corner</a><a href="about.html">About</a><a href="privacy.html">Privacy</a></nav>
+  </div>
+</footer>
+<script src="engine.js"></script>
+<script src="stories.js"></script>
+<script src="pixels.js"></script>
+<script src="story-kit.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  var esc = FP.esc;
+  if (window.buildPixelBrand) buildPixelBrand(document.getElementById("pxBrand"));
+  var m = /[?&]p=([a-z0-9-]+)/.exec(location.search), pid = m && PIXELS.some(function (p) { return p.id === m[1]; }) ? m[1] : null;
+  var view = document.getElementById("pxView");
+  var PIP = "img/3d/dove.png";
+  var KEY = "fp_pixels";
+  var PRAISE = ["You did it!", "What a picture!", "Beautiful colouring!", "Every pixel in its place.", "That’s the one!"];
+
+  function calm() { try { return !!FP.settings().calm; } catch (e) { return false; } }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function byId(id) { for (var i = 0; i < PIXELS.length; i++) if (PIXELS[i].id === id) return PIXELS[i]; return null; }
+  function stamped(id) { try { var p = JSON.parse(localStorage.getItem("fp_passport") || "{}"); return !!((p["r" + FP.riders().active] || {})["pixel:" + id]); } catch (e) { return false; } }
+  function loadAll() { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } }
+  function savedFor(id) { var all = loadAll(); return (all[FP.riderKey()] || {})[id] || null; }
+  function saveFor(id, s) { var all = loadAll(), rk = FP.riderKey(); all[rk] = all[rk] || {}; all[rk][id] = s; try { localStorage.setItem(KEY, JSON.stringify(all)); } catch (e) {} }
+  /* pixel of the day: walks through the list, one per day */
+  function daily() { var d = Math.floor(Date.now() / 864e5); return PIXELS[d % PIXELS.length]; }
+  /* a tiny preview of the finished picture, drawn with canvas */
+  function preview(P, size) {
+    var c = document.createElement("canvas"), n = P.rows.length; c.width = n; c.height = n; c.style.width = c.style.height = size + "px";
+    var g = c.getContext("2d");
+    P.rows.forEach(function (r, y) { for (var x = 0; x < n; x++) { var ch = r.charAt(x); if (ch !== ".") { g.fillStyle = P.colors[ch]; g.fillRect(x, y, 1, 1); } } });
+    return c;
+  }
+
+  /* ---------- picker ---------- */
+  function renderPicker() {
+    var D = daily();
+    function card(P) {
+      var s = savedFor(P.id), done = stamped(P.id), started = s && s.cells && /[0-9]/.test(s.cells) && !done;
+      return '<a class="mini-card" href="pixels.html?p=' + P.id + '" data-pid="' + P.id + '"><span class="art" style="background:' + P.canvas + '">' + (done ? '<span class="tag played">★ Done</span>' : started ? '<span class="tag prog">Keep going</span>' : '') + '</span>' +
+        '<span class="t">' + esc(P.title) + '</span><span class="meta">' + Object.keys(P.colors).length + ' colours</span></a>';
+    }
+    view.innerHTML = '<div class="hub-head"><img src="img/3d/sparkles.png" alt=""><div><h1>Pixel painter</h1><p>Colour by number. Tap a colour, then tap or slide over its numbers until the picture appears. No timer, no score, and your picture is saved on this device.</p></div></div>' +
+      '<a class="px-daily" href="pixels.html?p=' + D.id + '" id="pxDaily"><span class="pd-art" style="background:' + D.canvas + '"></span><span><span class="pd-tag">Pixel of the day</span><b>' + esc(D.title) + '</b><span class="pd-sub">' + esc(D.hint) + '</span></span></a>' +
+      '<div class="sec-head"><h2>All pictures</h2></div><div class="mini-grid">' + PIXELS.map(card).join("") + '</div>';
+    document.querySelector("#pxDaily .pd-art").appendChild(stamped(D.id) ? (function () { var i = document.createElement("img"); i.src = D.art; i.alt = ""; return i; })() : preview(D, 72));
+    view.querySelectorAll(".mini-card").forEach(function (a) {
+      var P = byId(a.getAttribute("data-pid")), art = a.querySelector(".art");
+      if (stamped(P.id)) { var i = document.createElement("img"); i.src = P.art; i.alt = ""; art.appendChild(i); }
+      else art.appendChild(preview(P, 84));
+    });
+  }
+
+  /* ---------- the painter ---------- */
+  function renderPainter() {
+    var P = byId(pid), n = P.rows.length, keys = Object.keys(P.colors);
+    var target = P.rows.join("");                       /* "." or digit per cell */
+    var saved = savedFor(pid), cells = (saved && saved.cells && saved.cells.length === target.length) ? saved.cells.split("") : target.replace(/[0-9]/g, "-").split("");
+    var cur = keys[0], painting = false, lastIdx = -1, finished = false;
+    document.title = "Pixel painter: " + P.title + " | FablePixels";
+    /* start on the first colour that isn't finished yet */
+    function remaining(k) { var c = 0; for (var i = 0; i < target.length; i++) if (target[i] === k && cells[i] !== k) c++; return c; }
+    function total(k) { var c = 0; for (var i = 0; i < target.length; i++) if (target[i] === k) c++; return c; }
+    for (var i = 0; i < keys.length; i++) if (remaining(keys[i])) { cur = keys[i]; break; }
+
+    function cellHTML(i) {
+      var t = target[i]; if (t === ".") return '<span class="px-cell bg" aria-hidden="true"></span>';
+      var c = cells[i], cls = c === t ? " on" : (c !== "-" ? " off" : ""), bg = c !== "-" ? ' style="background:' + P.colors[c] + '"' : "";
+      return '<span class="px-cell' + cls + '" data-i="' + i + '"' + bg + '>' + t + '</span>';
+    }
+    function draw() {
+      view.innerHTML =
+        '<div class="px-top"><a class="back" href="pixels.html">← Pick another picture</a></div>' +
+        '<div class="px-ask k-rise"><img src="' + PIP + '" alt="Pip"><div class="px-text" id="pxText">Paint ' + esc(P.title.charAt(0).toLowerCase() + P.title.slice(1)) + '!<span class="px-sub">Tap a colour, then tap or slide over the matching numbers.</span></div>' +
+          '<button class="round" id="hearBtn" aria-label="Hear it again">' + FP.ICON_SPEAK + '</button></div>' +
+        '<div class="px-wrap"><div class="px-board"><div class="pb-grid" id="pxGrid" style="--n:' + n + ';background:' + P.canvas + '">' + target.split("").map(function (_, i) { return cellHTML(i); }).join("") + '</div></div>' +
+        '<div class="px-side"><p class="px-prog" id="pxProg"></p><div class="px-palette" id="pxPal"></div>' +
+          '<div class="cover-btns"><button class="btn-soft" id="whereBtn">Show me where</button><button class="btn-soft" id="clearBtn">Start over</button></div></div></div>';
+      drawPalette(); drawProg();
+      var intro = "Paint " + P.title + ". Tap a colour, then tap or slide over the matching numbers.";
+      if (!saved) FP.say(intro);
+      document.getElementById("hearBtn").onclick = function () { FP.say(intro); };
+      var grid = document.getElementById("pxGrid");
+      function paintAt(x, y) {
+        var el = document.elementFromPoint(x, y); if (!el || !el.classList || !el.classList.contains("px-cell") || el.classList.contains("bg")) return;
+        var i = +el.getAttribute("data-i"); if (i === lastIdx) return; lastIdx = i;
+        if (cells[i] === cur) return;
+        cells[i] = cur; el.style.background = P.colors[cur];
+        el.classList.toggle("on", target[i] === cur); el.classList.toggle("off", target[i] !== cur); el.classList.remove("want");
+        if (!remaining(cur)) colourDone();
+      }
+      grid.addEventListener("pointerdown", function (e) { painting = true; lastIdx = -1; try { grid.setPointerCapture(e.pointerId); } catch (x) {} paintAt(e.clientX, e.clientY); e.preventDefault(); });
+      grid.addEventListener("pointermove", function (e) { if (painting) paintAt(e.clientX, e.clientY); });
+      function stop() { if (!painting) return; painting = false; lastIdx = -1; persist(); drawPalette(); drawProg(); checkDone(); }
+      grid.addEventListener("pointerup", stop); grid.addEventListener("pointercancel", stop);
+      document.getElementById("pxPal").addEventListener("click", function (e) { var b = e.target.closest(".px-sw"); if (!b) return; cur = b.getAttribute("data-k"); drawPalette(); });
+      document.getElementById("whereBtn").onclick = function () {
+        grid.querySelectorAll(".px-cell.want").forEach(function (c) { c.classList.remove("want"); });
+        var shown = 0;
+        grid.querySelectorAll(".px-cell[data-i]").forEach(function (c) { var i = +c.getAttribute("data-i"); if (target[i] === cur && cells[i] !== cur) { c.classList.add("want"); shown++; } });
+        if (!shown) FP.say("That colour is all done. Pick another one!");
+        setTimeout(function () { grid.querySelectorAll(".px-cell.want").forEach(function (c) { c.classList.remove("want"); }); }, 3000);
+      };
+      document.getElementById("clearBtn").onclick = function () { cells = target.replace(/[0-9]/g, "-").split(""); cur = keys[0]; persist(); draw(); };
+    }
+    function drawPalette() {
+      document.getElementById("pxPal").innerHTML = keys.map(function (k) {
+        var left = remaining(k);
+        return '<button class="px-sw' + (k === cur ? ' on' : '') + (left ? '' : ' ok') + '" data-k="' + k + '" style="background:' + P.colors[k] + '" aria-label="Colour ' + k + (left ? ', ' + left + ' left' : ', done') + '">' + k + (left ? '<span class="left">' + left + '</span>' : '') + '</button>';
+      }).join("");
+    }
+    function drawProg() {
+      var done = 0, all = 0; for (var i = 0; i < target.length; i++) if (target[i] !== ".") { all++; if (cells[i] === target[i]) done++; }
+      var el = document.getElementById("pxProg"); if (el) el.textContent = done + " of " + all + " pixels";
+    }
+    function say(t) { var tx = document.getElementById("pxText"); if (tx) { var sub = tx.querySelector(".px-sub"); tx.innerHTML = esc(t) + (sub ? sub.outerHTML : ""); } FP.say(t); }
+    function colourDone() {
+      /* move on to the next unfinished colour, and say so */
+      var next = null; for (var i = 0; i < keys.length; i++) if (remaining(keys[i])) { next = keys[i]; break; }
+      if (next) { var old = cur; cur = next; painting = false; say("Colour " + old + " is done! Now colour " + next + "."); drawPalette(); drawProg(); persist(); }
+    }
+    function persist() { saveFor(pid, { cells: cells.join(""), when: Date.now() }); }
+    function checkDone() {
+      if (finished) return;
+      for (var i = 0; i < target.length; i++) if (target[i] !== "." && cells[i] !== target[i]) return;
+      finished = true;
+      if (typeof fpStamp === "function") fpStamp("pixel:" + pid, "pixel");
+      var grid = document.getElementById("pxGrid"); grid.classList.add("done");
+      var S = STORIES[P.story], praise = pick(PRAISE);
+      setTimeout(function () {
+        var gridHTML = grid.outerHTML;
+        view.innerHTML =
+          '<div class="px-end k-rise"><div><span class="stamp">★ ' + esc(P.title) + '</span></div><h2>' + esc(praise) + '</h2><p>' + esc(P.hint) + '</p></div>' +
+          '<div class="px-reveal"><div class="px-board" style="width:min(100%,360px)">' + gridHTML + '</div><span class="arrow">→</span><div class="real end-art"><img src="' + P.art + '" alt="' + esc(P.title) + '"></div></div>' +
+          '<div class="px-end"><div class="cover-btns"><a class="btn-main" href="pixels.html">Another picture</a>' + (S ? '<a class="btn-soft" href="' + S.page + '">Play the story</a>' : '') + '<button class="btn-soft" id="printBtn">Print it</button></div></div>';
+        document.getElementById("printBtn").onclick = function () { window.print(); };
+        if (!calm() && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          var art = view.querySelector(".end-art"), b = document.createElement("div"); b.className = "burst"; var h = "";
+          for (var k = 0; k < 10; k++) h += '<img src="img/3d/sparkles.png" alt="" style="--a:' + (k * 36) + 'deg;--d:' + (70 + Math.random() * 50) + 'px">';
+          b.innerHTML = h; art.appendChild(b); setTimeout(function () { b.remove(); }, 1000);
+        }
+        FP.say(praise + " It’s " + P.title + "!");
+      }, 700);
+    }
+    draw();
+  }
+
+  if (pid) renderPainter(); else renderPicker();
+})();
+</script>
+</body>
+</html>

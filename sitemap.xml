@@ -225,6 +225,34 @@
     <image:image><image:loc>https://fablepixels.com/img/og/ways.png</image:loc></image:image>
   </url>
   <url>
+    <loc>https://fablepixels.com/who-said-it.html</loc>
+    <lastmod>2026-10-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://fablepixels.com/img/og/who-said-it.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://fablepixels.com/pixels.html</loc>
+    <lastmod>2026-10-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://fablepixels.com/img/og/pixels.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://fablepixels.com/find-it.html</loc>
+    <lastmod>2026-10-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://fablepixels.com/img/og/find-it.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://fablepixels.com/build.html</loc>
+    <lastmod>2026-10-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://fablepixels.com/img/og/build.png</image:loc></image:image>
+  </url>
+  <url>
     <loc>https://fablepixels.com/order.html</loc>
     <lastmod>2026-10-03</lastmod>
     <changefreq>monthly</changefreq>

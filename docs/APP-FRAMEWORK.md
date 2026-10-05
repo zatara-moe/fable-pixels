@@ -9,7 +9,7 @@ FablePixels is organized like an app, the same way freescripture.org and luthers
 | Home | `index.html` | Keep going, Story of the week (or the Christmas/Easter story in season), "How are you feeling?", Paths, Way of knowing of the week, Newest stories |
 | Paths | `paths.html` | Guided sets of stories. `paths.html?p=<id>` shows one path as a trail. Finish them all to earn the path's stamp |
 | Stories | `stories.html` | Every story by shelf, age or length. Links to the Bible timeline, feelings and 8 ways to know |
-| Play | `games.html`, `order.html` | Word searches, crosswords, and **Put it in order** (sequence each story's parts, with hints and no timer) |
+| Play | `games.html`, `pixels.html`, `find-it.html`, `who-said-it.html`, `build.html`, `order.html` | Three shelves: Make, Find and match, Puzzles. **Who said it?** (a character’s line, read aloud; tap who said it; stamp `who:<story>` when known first time), **Pixel painter** (colour-by-number; pictures in `pixels.js`, generated from `img/3d/` by `tools/make_pixels.py`; stamp `pixel:<picture>`), **I Spy** (find a named character in a real story scene), **Build a scene** (sticker stage built from a story's cast, saved per player in `fp_scenes`), word searches, crosswords, and **Put it in order** (sequence each story's parts, with hints and no timer). All three story games read `STORIES[id].scenes`/`acts` from `stories.js`, so a new story appears in them automatically, and each stamps the passport (`find:<id>`, `build:<id>`, `order:<id>`) |
 | Me | `me.html` | Who's playing, badges, path stamps, story stamps, ways of knowing used, puzzle passport |
 
 Phones and small tablets get a bottom tab bar. Desktops use the top navigation. Story pages hide the bottom bar so nothing distracts during a story.

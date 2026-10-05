@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>I Spy: find it in the Bible story | FablePixels</title>
+<meta name="description" content="A free I-spy game for kids. Pip asks you to find someone or something in a Bible story picture. Tap it! No timer, no score, no sign-up.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://fablepixels.com/find-it.html">
+<meta property="og:site_name" content="FablePixels">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fablepixels.com/find-it.html">
+<meta property="og:title" content="I Spy in the Bible story | FablePixels">
+<meta property="og:description" content="Pip asks you to find someone or something in a Bible story picture. Tap it! No timer, no score, no sign-up.">
+<meta property="og:image" content="https://fablepixels.com/img/og/find-it.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#6B4FD8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FablePixels">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="stories.css">
+<link rel="stylesheet" href="app.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://fablepixels.com/"}, {"@type": "ListItem", "position": 2, "name": "Play", "item": "https://fablepixels.com/games.html"}, {"@type": "ListItem", "position": 3, "name": "I Spy", "item": "https://fablepixels.com/find-it.html"}]}</script>
+<style>
+/* ---- I Spy (find it) — uses the story stage look from stories.css ---- */
+.fi-stage{height:clamp(300px,52vh,480px);box-shadow:0 10px 30px rgba(60,45,120,.14);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(max-width:640px){.fi-stage{height:auto;aspect-ratio:4/3}}
+.fi-stage .prop{-webkit-tap-highlight-color:transparent}
+.fi-stage .prop.found .bob{animation:none}
+.fi-stage .prop.found img{filter:drop-shadow(0 12px 12px rgba(0,0,0,.22)) saturate(.6);opacity:.78}
+.fi-stage .prop .fi-check{position:absolute;right:-6px;top:-6px;width:34px;height:34px;border-radius:50%;background:var(--k-ok,#3F9F5F);color:#fff;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.25);z-index:2}
+.fi-stage .prop.wrong img{animation:fiWiggle .5s ease}
+@keyframes fiWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}75%{transform:rotate(-4deg)}}
+.fi-stage .prop.hint::before{content:"";position:absolute;inset:-14%;border-radius:50%;border:4px solid var(--k-sun-deep,#D4A500);box-shadow:0 0 0 8px rgba(255,214,107,.45);animation:fiRing 1.1s ease-in-out infinite}
+@keyframes fiRing{0%,100%{transform:scale(.96);opacity:.9}50%{transform:scale(1.06);opacity:1}}
+html.fp-calm .fi-stage .prop.hint::before,html.fp-calm .fi-stage .prop.wrong img{animation:none}
+@media (prefers-reduced-motion:reduce){.fi-stage .prop.hint::before,.fi-stage .prop.wrong img{animation:none}}
+/* Pip's ask, above the picture */
+.fi-ask{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid var(--k-line,#DCD3F5);border-radius:22px;padding:12px 16px;margin:14px 0 14px;max-width:900px}
+.fi-ask img{width:56px;height:56px;flex-shrink:0}
+.fi-ask .fi-text{flex:1;font-size:clamp(19px,2.6vw,26px);font-weight:700;line-height:1.3}
+.fi-ask .fi-text em{font-style:normal;color:var(--k-acc-deep,#43299E);border-bottom:3px dotted var(--k-acc,#6B4FD8)}
+.fi-ask .fi-sub{display:block;font-size:15px;font-weight:500;color:var(--k-ink2,#4A4468);margin-top:2px}
+/* round dots: how many pictures are left (no score, just "where am I") */
+.fi-dots{display:flex;gap:8px;align-items:center;margin:0 0 4px;flex-wrap:nowrap}
+.fi-dots .fi-count{white-space:nowrap}
+.fi-stage .prop{width:min(calc(var(--s) * .34cqh), calc(var(--s) * .18cqw))}
+@media(max-width:640px){.fi-dots{gap:6px}.fi-dots span:not(.fi-count){width:11px;height:11px}}
+.fi-dots span:not(.fi-count){width:14px;height:14px;border-radius:50%;background:var(--k-line,#DCD3F5)}
+.fi-dots span.done{background:var(--k-ok,#3F9F5F)}
+.fi-dots span.now{background:var(--k-sun,#FFD66B);box-shadow:0 0 0 3px var(--k-sun-deep,#D4A500) inset}
+.fi-dots .fi-count{margin-left:6px;font-size:15px;color:var(--k-ink3,#6F6A8A);font-weight:600}
+/* end screen */
+.fi-end{text-align:center;padding:26px 16px 10px}
+.fi-end h2{font-size:clamp(28px,5vw,40px);margin:12px 0 6px}
+.fi-end p{font-size:18px;color:var(--k-ink2,#4A4468);max-width:46ch;margin:0 auto 18px}
+.fi-end .fi-found{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px auto 22px;max-width:620px}
+.fi-end .fi-found span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;font-weight:600;color:var(--k-ink2,#4A4468);width:92px}
+.fi-end .fi-found img{width:64px;height:64px;filter:drop-shadow(0 8px 8px rgba(0,0,0,.18))}
+.fi-end .stamp{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;background:#FFF1C9;border:3px solid var(--k-sun-deep,#D4A500);border-radius:999px;padding:8px 18px;font-weight:700;transform:rotate(-3deg);margin-bottom:8px}
+.fi-top{display:flex;align-items:center;gap:10px;margin:16px 0 0;flex-wrap:wrap}
+.fi-top .back{font-weight:600;color:var(--k-acc-deep,#43299E);text-decoration:none;font-size:16px}
+.fi-top .spacer{flex:1}
+</style>
+</head>
+<body class="fpk" data-tab="play">
+<header class="topbar">
+  <div class="topbar-in" style="max-width:1180px">
+    <a class="tb-brand" href="index.html"><span class="px-grid" id="pxBrand"></span><span>FablePixels</span></a>
+    <nav class="tb-nav">
+      <a class="tb-link" href="index.html">Home</a>
+      <a class="tb-link" href="paths.html">Paths</a>
+      <a class="tb-link" href="stories.html">Stories</a>
+      <a class="tb-link" href="games.html">Play</a>
+      <a class="tb-link" href="me.html">Me</a>
+    </nav>
+  </div>
+</header>
+<main class="k-wrap">
+  <div id="findView"><h1>I Spy</h1><p>Pip asks you to find someone in the story picture. Tap it!</p></div>
+</main>
+<footer class="site-foot no-print">
+  <div class="sf-in sf-slim">
+    <div class="sf-brand">
+      <a class="sf-logo" href="index.html"><span class="px-grid sf-px"><span style="background:#F4845F"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span><span style="background:#C99BE0"></span><span style="background:#F4A6C8"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span></span>FablePixels</a>
+      <p>Interactive Bible stories for kids. Free forever. No sign-ups. No ads.</p>
+      <p class="sf-small">A <a href="about.html">Hope for Americans</a> project, made with care in Flagstaff, Arizona.</p>
+    </div>
+    <nav class="sf-row" aria-label="For grown-ups"><a href="grown-ups.html" data-gate>Grown-ups corner</a><a href="about.html">About</a><a href="privacy.html">Privacy</a></nav>
+  </div>
+</footer>
+<script src="engine.js"></script>
+<script src="stories.js"></script>
+<script src="story-kit.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  var esc = FP.esc;
+  if (window.buildPixelBrand) buildPixelBrand(document.getElementById("pxBrand"));
+  var m = /[?&]s=([a-z0-9-]+)/.exec(location.search), sid = m && STORIES[m[1]] ? m[1] : null;
+  var view = document.getElementById("findView");
+  var MAX_ROUNDS = 6;
+  var PIP = "img/3d/dove.png";
+  var CHEERS = ["You found it!", "There it is!", "Sharp eyes!", "Yes! That’s the one.", "Found it!", "Great looking!"];
+  var NUDGES = ["Not that one. Keep looking!", "Close! Try another.", "That’s not it. Look again.", "Hmm, somewhere else. You’ve got this!"];
+
+  function calm() { try { return !!FP.settings().calm; } catch (e) { return false; } }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function shortName(n) { return n.replace(/^You, (the )?/, "").split(/[,(]/)[0].replace(/^(A|An|The) /, "").trim(); }
+  /* words that show up capitalised in the middle of story lines are names (Jesus, Jonah, Nineveh) */
+  var PROPER = (function () { var set = {}; Object.keys(STORIES).forEach(function (id) { (STORIES[id].scenes || []).forEach(function (sc) { var t = (sc.line || "") + " " + (sc.why || ""); (t.match(/[^.!?”"]\s+([A-Z][a-z]+)/g) || []).forEach(function (x) { set[x.replace(/^.*\s/, "")] = 1; }); }); }); set.God = 1; return set; })();
+  function lowerFirst(n) { var w = n.split(" ")[0]; return PROPER[w] ? n : n.charAt(0).toLowerCase() + n.slice(1); }
+  function upperFirst(n) { return n.charAt(0).toUpperCase() + n.slice(1); }
+  function stamped(id) { try { var p = JSON.parse(localStorage.getItem("fp_passport") || "{}"); return !!((p["r" + FP.riders().active] || {})["find:" + id]); } catch (e) { return false; } }
+
+  /* the pictures Pip can ask about: scenes with at least 3 different things in them */
+  function propsShown(sc) { var c = calm(); return (sc.props || []).filter(function (p) { return !(c && p.calmHide); }); }
+  function distinct(ps) { var seen = {}; return ps.filter(function (p) { if (seen[p.img]) return false; seen[p.img] = 1; return true; }); }
+  function roundsFor(S) {
+    var out = [];
+    S.scenes.forEach(function (sc, i) { if (distinct(propsShown(sc)).length >= 3) out.push({ sc: sc, i: i }); });
+    if (out.length <= MAX_ROUNDS) return out;
+    /* keep the story order but spread the picks across it */
+    var step = out.length / MAX_ROUNDS, res = [];
+    for (var k = 0; k < MAX_ROUNDS; k++) res.push(out[Math.floor(k * step)]);
+    return res;
+  }
+
+  /* ---------- picker ---------- */
+  function renderPicker() {
+    var played = STORY_ORDER.filter(function (id) { var p = FP.progress(id); return p && p.done; });
+    var rest = STORY_ORDER.filter(function (id) { return played.indexOf(id) < 0; });
+    function card(id) {
+      var S = STORIES[id], n = roundsFor(S).length;
+      return '<a class="mini-card" href="find-it.html?s=' + id + '"><span class="art" style="background:' + S.cover + '"><img src="' + S.art + '" alt="">' + (stamped(id) ? '<span class="tag played">★ Done</span>' : '') + '</span>' +
+        '<span class="t">' + esc(S.title) + '</span><span class="meta">' + n + ' pictures to search</span></a>';
+    }
+    view.innerHTML = '<div class="hub-head"><img src="img/3d/eye.png" alt=""><div><h1>I Spy</h1><p>Pick a story. Pip will ask you to find someone or something in each picture. Tap it! No timer, no score, as many tries as you like.</p></div></div>' +
+      (played.length ? '<div class="sec-head"><h2>Stories you’ve played</h2></div><div class="mini-grid">' + played.map(card).join("") + '</div>' : '') +
+      '<div class="sec-head"><h2>' + (played.length ? 'More stories' : 'All stories') + '</h2></div><div class="mini-grid">' + rest.map(card).join("") + '</div>';
+  }
+
+  /* ---------- the game ---------- */
+  function renderGame() {
+    var S = STORIES[sid], rounds = roundsFor(S), r = 0, busy = false, lastImg = null, foundList = [];
+    document.title = "I Spy: " + S.title + " | FablePixels";
+    if (!rounds.length) { view.innerHTML = '<p style="margin:20px 0"><a href="find-it.html">← Pick another story</a></p><p>This story has no pictures to search yet.</p>'; return; }
+
+    function chooseTarget(ps) {
+      var cands = distinct(ps).filter(function (p) { return p.img !== lastImg; });
+      if (!cands.length) cands = distinct(ps);
+      /* prefer things that aren't "you" so the ask reads naturally */
+      var notMe = cands.filter(function (p) { return !/^You[,.]/.test(p.name); });
+      return pick(notMe.length ? notMe : cands);
+    }
+    function askText(p) {
+      var n = shortName(p.name), lower = lowerFirst(n), the = PROPER[n.split(" ")[0]] ? "" : "the ";
+      return { html: 'Can you find ' + the + '<em>' + esc(lower) + '</em>?', say: "Can you find " + the + lower + "?" };
+    }
+
+    function draw() {
+      var R = rounds[r], sc = R.sc, ps = propsShown(sc), target = chooseTarget(ps), ask = askText(target);
+      lastImg = target.img;
+      var dots = rounds.map(function (_, k) { return '<span class="' + (k < r ? 'done' : k === r ? 'now' : '') + '"></span>'; }).join("");
+      var propsH = sc.props.map(function (p, k) {
+        if (calm() && p.calmHide) return "";
+        return '<button class="prop" data-k="' + k + '" data-img="' + p.img + '" style="left:' + p.x + '%;top:' + p.y + '%;--s:' + p.s + '" aria-label="' + esc(shortName(p.name)) + '"><span class="bob"><img src="' + p.img + '" alt=""></span></button>';
+      }).join("");
+      view.innerHTML =
+        '<div class="fi-top"><a class="back" href="find-it.html">← Pick another story</a><span class="spacer"></span>' +
+          '<div class="fi-dots" aria-label="Picture ' + (r + 1) + ' of ' + rounds.length + '">' + dots + '<span class="fi-count">' + (r + 1) + ' of ' + rounds.length + '</span></div></div>' +
+        '<div class="fi-ask k-rise"><img src="' + PIP + '" alt="Pip"><div class="fi-text" id="fiText">' + ask.html + '<span class="fi-sub">' + esc(S.title) + '</span></div>' +
+          '<button class="round" id="hearBtn" aria-label="Hear it again">' + FP.ICON_SPEAK + '</button></div>' +
+        '<div class="stage fi-stage" id="fiStage" style="background:' + sc.bg + '">' + propsH + '</div>' +
+        '<div class="cover-btns" style="margin-top:14px"><button class="btn-soft" id="hintBtn">Give me a hint</button></div>';
+      var stage = document.getElementById("fiStage");
+      FP.say(ask.say);
+      document.getElementById("hearBtn").onclick = function () { FP.say(ask.say); };
+      document.getElementById("hintBtn").onclick = function () {
+        var el = stage.querySelector('.prop[data-img="' + target.img + '"]');
+        if (el) { el.classList.add("hint"); setTimeout(function () { el.classList.remove("hint"); }, 2600); }
+      };
+      stage.addEventListener("click", function (e) {
+        var el = e.target.closest(".prop"); if (!el || busy) return;
+        var p = sc.props[+el.getAttribute("data-k")];
+        if (el.getAttribute("data-img") === target.img) {
+          busy = true;
+          el.classList.remove("hint"); el.classList.add("found", "bounce");
+          el.insertAdjacentHTML("beforeend", '<span class="fi-check">✓</span>');
+          label(el, upperFirst(shortName(p.name)));
+          cheer(stage, el);
+          foundList.push({ img: p.img, name: upperFirst(shortName(p.name)) });
+          say(pick(CHEERS));
+          setTimeout(function () { busy = false; r++; if (r < rounds.length) draw(); else finish(); }, calm() ? 1100 : 1500);
+        } else {
+          el.classList.remove("wrong"); void el.offsetWidth; el.classList.add("wrong");
+          label(el, "That’s " + (/^You[,.]/.test(p.name) ? "you" : lowerFirst(shortName(p.name))));
+          say(pick(NUDGES));
+        }
+      });
+    }
+    function label(el, text) {
+      var old = el.querySelector(".plabel"); if (old) old.remove();
+      el.insertAdjacentHTML("beforeend", '<span class="plabel">' + esc(text) + '</span>');
+      setTimeout(function () { var l = el.querySelector(".plabel"); if (l) l.remove(); }, 1600);
+    }
+    function say(t) { var tx = document.getElementById("fiText"); if (!tx) return; var sub = tx.querySelector(".fi-sub"); tx.innerHTML = esc(t) + (sub ? sub.outerHTML : ""); FP.say(t); }
+    function cheer(stage, el) {
+      if (calm() || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var rect = el.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+      var b = document.createElement("div"); b.className = "burst";
+      b.style.left = (rect.left + rect.width / 2 - sr.left) + "px"; b.style.top = (rect.top + rect.height / 2 - sr.top) + "px";
+      var h = ""; for (var i = 0; i < 8; i++) h += '<img src="img/3d/sparkles.png" alt="" style="--a:' + (i * 45) + 'deg;--d:' + (70 + Math.random() * 50) + 'px">';
+      b.innerHTML = h; stage.appendChild(b); setTimeout(function () { b.remove(); }, 1000);
+    }
+    function finish() {
+      if (typeof fpStamp === "function") fpStamp("find:" + sid, "find-it");
+      var seen = {}, uniq = foundList.filter(function (f) { if (seen[f.img]) return false; seen[f.img] = 1; return true; });
+      view.innerHTML =
+        '<div class="fi-end k-rise"><div class="end-art"><img src="' + S.art + '" alt="" style="width:120px;height:120px"></div>' +
+        '<div><span class="stamp">★ ' + esc(S.title) + '</span></div>' +
+        '<h2>You found them all!</h2><p>Pip is proud of your sharp eyes. Here’s everyone you spotted in ' + esc(S.title) + ':</p>' +
+        '<div class="fi-found">' + uniq.map(function (f) { return '<span><img src="' + f.img + '" alt="">' + esc(f.name) + '</span>'; }).join("") + '</div>' +
+        '<div class="cover-btns"><a class="btn-main" href="find-it.html">Pick another story</a><a class="btn-soft" href="find-it.html?s=' + sid + '">Play again</a><a class="btn-soft" href="' + S.page + '">Play the story</a></div></div>';
+      FP.say("You found them all!");
+    }
+    draw();
+  }
+
+  if (sid) renderGame(); else renderPicker();
+})();
+</script>
+</body>
+</html>

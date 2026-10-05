@@ -32,17 +32,7 @@
   FP.riderKey = function (idx) { return "r" + (typeof idx === "number" ? idx : FP.riders().active); };
 
   /* ---------- settings (set by grown-ups, used everywhere) ---------- */
-  var DEFAULTS = { read: false, wide: false, calm: false, refs: true, stop: 0, older: false, sound: true, together: false };
-  /* Oct 2026: the computer voice no longer starts on its own. Turn read-aloud off once for
-     everyone who had the old default; after that, whatever a grown-up picks is kept. */
-  (function () {
-    try {
-      if (localStorage.getItem("fp_voice_optin") === "1") return;
-      var s0 = read("fp_settings", null);
-      if (s0 && s0.read) { s0.read = false; write("fp_settings", s0); }
-      localStorage.setItem("fp_voice_optin", "1");
-    } catch (e) {}
-  })();
+  var DEFAULTS = { read: true, wide: false, calm: false, refs: true, stop: 0, older: false, sound: true, together: false };
   FP.settings = function () {
     var s = read("fp_settings", {}), out = {};
     for (var k in DEFAULTS) out[k] = (s && k in s) ? s[k] : DEFAULTS[k];

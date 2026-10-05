@@ -28,7 +28,7 @@ All links are relative, so the pages **must stay at the top level** and `img/` a
 | Home | index.html | |
 | Paths | paths.html | |
 | Stories | stories.html | timeline, feelings, ways |
-| Play | games.html | word-search, crossword, order |
+| Play | games.html | word-search, crossword, order, find-it (I Spy), build (Build a scene), pixels (Pixel painter; pictures in pixels.js, made by tools/make_pixels.py), who-said-it |
 | Me | me.html | passport |
 
 Grown-ups area: grown-ups.html, behind a press-and-hold gate.

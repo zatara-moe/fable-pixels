@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Who said it? A Bible voices game for kids | FablePixels</title>
+<meta name="description" content="A free listening game for kids: hear a line from a Bible story and tap who said it. Gentle hints, no timer, no score, no sign-up.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://fablepixels.com/who-said-it.html">
+<meta property="og:site_name" content="FablePixels">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fablepixels.com/who-said-it.html">
+<meta property="og:title" content="Who said it? | FablePixels">
+<meta property="og:description" content="Hear a line from a Bible story and tap who said it. No timer, no score, no sign-up.">
+<meta property="og:image" content="https://fablepixels.com/img/og/who-said-it.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#6B4FD8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FablePixels">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="stories.css">
+<link rel="stylesheet" href="app.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://fablepixels.com/"}, {"@type": "ListItem", "position": 2, "name": "Play", "item": "https://fablepixels.com/games.html"}, {"@type": "ListItem", "position": 3, "name": "Who said it?", "item": "https://fablepixels.com/who-said-it.html"}]}</script>
+<style>
+/* ---- Who said it? ---- */
+.ws-top{display:flex;align-items:center;gap:10px;margin:16px 0 0;flex-wrap:wrap}
+.ws-top .back{font-weight:600;color:var(--k-acc-deep,#43299E);text-decoration:none;font-size:16px}
+.ws-top .spacer{flex:1}
+.ws-dots{display:flex;gap:8px;align-items:center;flex-wrap:nowrap}
+.ws-dots span:not(.ws-count){width:14px;height:14px;border-radius:50%;background:var(--k-line,#DCD3F5)}
+.ws-dots span.done{background:var(--k-ok,#3F9F5F)}
+.ws-dots span.now{background:var(--k-sun,#FFD66B);box-shadow:0 0 0 3px var(--k-sun-deep,#D4A500) inset}
+.ws-dots .ws-count{margin-left:6px;font-size:15px;color:var(--k-ink3,#6F6A8A);font-weight:600;white-space:nowrap}
+@media(max-width:640px){.ws-dots{gap:6px}.ws-dots span:not(.ws-count){width:11px;height:11px}}
+/* the line, in a big speech bubble with a hidden speaker */
+.ws-bubble{position:relative;background:#fff;border:3px solid var(--k-line,#DCD3F5);border-radius:28px;padding:22px 24px 20px;margin:16px 0 8px;max-width:900px;box-shadow:0 10px 30px rgba(60,45,120,.10)}
+.ws-bubble::after{content:"";position:absolute;left:46px;bottom:-18px;width:30px;height:30px;background:#fff;border-right:3px solid var(--k-line,#DCD3F5);border-bottom:3px solid var(--k-line,#DCD3F5);transform:rotate(45deg);border-radius:0 0 6px 0}
+.ws-bubble .ws-line{padding-right:56px;font-family:var(--story,inherit);font-size:clamp(20px,2.8vw,28px);line-height:1.35;font-weight:600;color:var(--k-ink,#2A2140)}
+.ws-bubble .ws-line .w.hi{background:var(--k-sun,#FFD66B);border-radius:6px}
+.ws-bubble .ws-from{display:block;margin-top:10px;font-size:15px;font-weight:600;color:var(--k-ink3,#6F6A8A)}
+.ws-bubble .round{position:absolute;right:14px;top:14px}
+.ws-who{display:flex;align-items:center;gap:12px;margin:26px 0 10px}
+.ws-who .mystery{width:56px;height:56px;border-radius:50%;background:var(--k-soft,#EDE7FF);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:700;color:var(--k-acc-deep,#43299E);flex-shrink:0;transition:.3s}
+.ws-who .mystery img{width:44px;height:44px;display:none}
+.ws-who.shown .mystery{background:#E3F0DF}
+.ws-who.shown .mystery img{display:block}.ws-who.shown .mystery i{display:none}
+.ws-who .ws-q{font-size:clamp(19px,2.4vw,24px);font-weight:700}
+/* the faces */
+.ws-faces{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:760px;margin:8px 0 0}
+@media(max-width:480px){.ws-faces{gap:10px}}
+.ws-face{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px 14px;border-radius:24px;background:#fff;border:3px solid var(--k-line,#DCD3F5);box-shadow:0 5px 0 var(--k-line,#DCD3F5);cursor:pointer;font-family:inherit;font-weight:700;font-size:clamp(14px,2vw,17px);color:var(--k-ink,#2A2140);line-height:1.25;text-align:center;-webkit-tap-highlight-color:transparent;transition:transform .14s}
+.ws-face img{width:clamp(72px,14vw,120px);height:clamp(72px,14vw,120px);filter:drop-shadow(0 10px 10px rgba(0,0,0,.18))}
+.ws-face:active{transform:translateY(3px);box-shadow:0 2px 0 var(--k-line,#DCD3F5)}
+.ws-face.yes{border-color:var(--k-ok,#3F9F5F);box-shadow:0 5px 0 var(--k-ok,#3F9F5F);background:#E3F0DF}
+.ws-face.yes img{animation:k-bounce .6s ease-out}
+.ws-face.no{opacity:.55}
+.ws-face.no img{animation:wsWiggle .5s ease}
+.ws-face.hint{border-color:var(--k-sun-deep,#D4A500);box-shadow:0 0 0 6px var(--k-sun,#FFD66B),0 5px 0 var(--k-sun-deep,#D4A500)}
+@keyframes wsWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}75%{transform:rotate(-4deg)}}
+html.fp-calm .ws-face.no img,html.fp-calm .ws-face.yes img{animation:none}
+@media (prefers-reduced-motion:reduce){.ws-face.no img,.ws-face.yes img{animation:none}}
+/* Pip's reply + next */
+.ws-msg{display:flex;gap:12px;align-items:center;border-radius:20px;padding:12px 16px;margin:16px 0 0;font-size:18px;line-height:1.45;max-width:760px;background:var(--k-soft,#EDE7FF)}
+.ws-msg img{width:52px;height:52px;flex-shrink:0}
+.ws-msg.win{background:#E3F0DF}
+.ws-msg.nudge{background:#FFF1C9}
+/* end */
+.ws-end{text-align:center;padding:26px 16px 10px}
+.ws-end h2{font-size:clamp(28px,5vw,40px);margin:12px 0 6px}
+.ws-end p{font-size:18px;color:var(--k-ink2,#4A4468);max-width:46ch;margin:0 auto 18px}
+.ws-end .ws-cast{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:14px auto 22px;max-width:700px}
+.ws-end .ws-cast span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;font-weight:600;color:var(--k-ink2,#4A4468);width:100px}
+.ws-end .ws-cast img{width:64px;height:64px;filter:drop-shadow(0 8px 8px rgba(0,0,0,.18))}
+.ws-end .stamp{white-space:nowrap;display:inline-flex;align-items:center;gap:8px;background:#FFF1C9;border:3px solid var(--k-sun-deep,#D4A500);border-radius:999px;padding:8px 18px;font-weight:700;transform:rotate(-3deg);margin-bottom:8px}
+.ws-end .cover-btns{justify-content:center}
+</style>
+</head>
+<body class="fpk" data-tab="play">
+<header class="topbar">
+  <div class="topbar-in" style="max-width:1180px">
+    <a class="tb-brand" href="index.html"><span class="px-grid" id="pxBrand"></span><span>FablePixels</span></a>
+    <nav class="tb-nav">
+      <a class="tb-link" href="index.html">Home</a>
+      <a class="tb-link" href="paths.html">Paths</a>
+      <a class="tb-link" href="stories.html">Stories</a>
+      <a class="tb-link" href="games.html">Play</a>
+      <a class="tb-link" href="me.html">Me</a>
+    </nav>
+  </div>
+</header>
+<main class="k-wrap">
+  <div id="wsView"><h1>Who said it?</h1><p>Hear a line from a Bible story, then tap who said it.</p></div>
+</main>
+<footer class="site-foot no-print">
+  <div class="sf-in sf-slim">
+    <div class="sf-brand">
+      <a class="sf-logo" href="index.html"><span class="px-grid sf-px"><span style="background:#F4845F"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span><span style="background:#C99BE0"></span><span style="background:#F4A6C8"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span></span>FablePixels</a>
+      <p>Interactive Bible stories for kids. Free forever. No sign-ups. No ads.</p>
+      <p class="sf-small">A <a href="about.html">Hope for Americans</a> project, made with care in Flagstaff, Arizona.</p>
+    </div>
+    <nav class="sf-row" aria-label="For grown-ups"><a href="grown-ups.html" data-gate>Grown-ups corner</a><a href="about.html">About</a><a href="privacy.html">Privacy</a></nav>
+  </div>
+</footer>
+<script src="engine.js"></script>
+<script src="stories.js"></script>
+<script src="story-kit.js"></script>
+<script src="app.js"></script>
+<script>
+(function () {
+  var esc = FP.esc;
+  if (window.buildPixelBrand) buildPixelBrand(document.getElementById("pxBrand"));
+  var view = document.getElementById("wsView");
+  var PIP = "img/3d/dove.png", ROUNDS = 8;
+  var CHEERS = ["Yes! That’s right.", "You know that voice!", "Exactly.", "Good listening!", "That’s the one!"];
+  var NUDGES = ["Not quite. Listen again…", "Hmm, try another.", "Close! Who else was there?"];
+  var m = /[?&]s=([a-z0-9-]+)/.exec(location.search), only = m && STORIES[m[1]] ? m[1] : null;
+
+  function calm() { try { return !!FP.settings().calm; } catch (e) { return false; } }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function shortName(n) { return n.split(/[,(]/)[0].replace(/^(A|An|The|Some) /, "").trim(); }
+  function cap(n) { return n.charAt(0).toUpperCase() + n.slice(1); }
+  /* lines a character says out loud (not Pip, not the narrator), with who said it */
+  var LINES = [], CAST = {}, castList = [];
+  STORY_ORDER.forEach(function (id) {
+    var S = STORIES[id];
+    S.scenes.forEach(function (sc) {
+      if (!sc.speaker || sc.speaker.name === "Pip" || !sc.line || sc.line.length < 12) return;
+      var key = sc.speaker.img, name = cap(shortName(sc.speaker.name));
+      if (!CAST[key]) { CAST[key] = { img: key, name: name, stories: {} }; castList.push(CAST[key]); }
+      CAST[key].stories[id] = 1;
+      LINES.push({ story: id, title: S.title, line: sc.line, who: key, name: name });
+    });
+  });
+  function knows() { try { var p = JSON.parse(localStorage.getItem("fp_passport") || "{}"); return Object.keys(p["r" + FP.riders().active] || {}).filter(function (k) { return k.indexOf("who:") === 0; }).length; } catch (e) { return 0; } }
+
+  function roundsFor() {
+    var pool = only ? LINES.filter(function (l) { return l.story === only; }) : LINES.slice();
+    shuffle(pool);
+    /* no two rounds with the same speaker in a row, and spread stories around */
+    var out = [], usedWho = {};
+    pool.forEach(function (l) { if (out.length < ROUNDS && !usedWho[l.who]) { out.push(l); usedWho[l.who] = 1; } });
+    pool.forEach(function (l) { if (out.length < ROUNDS && out.indexOf(l) < 0) out.push(l); });
+    return out;
+  }
+  function facesFor(L) {
+    /* the real speaker plus two others: from the same story first (that's the fun part), then anyone */
+    var same = castList.filter(function (c) { return c.img !== L.who && c.stories[L.story]; });
+    var others = castList.filter(function (c) { return c.img !== L.who && !c.stories[L.story]; });
+    var picks = shuffle(same).slice(0, 2); if (picks.length < 2) picks = picks.concat(shuffle(others).slice(0, 2 - picks.length));
+    return shuffle(picks.concat([CAST[L.who]]));
+  }
+
+  function render() {
+    var rounds = roundsFor(), r = 0, busy = false, missed = false, met = [];
+    if (!rounds.length) { view.innerHTML = '<p style="margin:20px 0">No lines to play yet.</p>'; return; }
+    function draw() {
+      var L = rounds[r], faces = facesFor(L); missed = false;
+      var dots = rounds.map(function (_, k) { return '<span class="' + (k < r ? 'done' : k === r ? 'now' : '') + '"></span>'; }).join("");
+      view.innerHTML =
+        '<div class="ws-top">' + (only ? '<a class="back" href="who-said-it.html">← All stories</a>' : '<a class="back" href="games.html">← Play</a>') + '<span class="spacer"></span>' +
+          '<div class="ws-dots" aria-label="Line ' + (r + 1) + ' of ' + rounds.length + '">' + dots + '<span class="ws-count">' + (r + 1) + ' of ' + rounds.length + '</span></div></div>' +
+        '<div class="ws-bubble k-rise"><div class="ws-line" id="wsLine">' + L.line.split(" ").map(function (w) { return '<span class="w">' + esc(w) + '</span>'; }).join(" ") + '</div>' +
+          '<span class="ws-from">From ' + esc(L.title) + '</span><button class="round" id="hearBtn" aria-label="Hear it">' + FP.ICON_SPEAK + '</button></div>' +
+        '<div class="ws-who" id="wsWho"><span class="mystery"><i>?</i><img src="' + L.who + '" alt=""></span><span class="ws-q">Who said it?</span></div>' +
+        '<div class="ws-faces" id="wsFaces">' + faces.map(function (c) { return '<button class="ws-face" data-who="' + c.img + '"><img src="' + c.img + '" alt="">' + esc(c.name) + '</button>'; }).join("") + '</div>' +
+        '<div id="wsMsg"></div>' +
+        '<div class="cover-btns" style="margin-top:14px"><button class="btn-soft" id="hintBtn">Give me a hint</button></div>';
+      var say = function () { FP.speak([{ text: L.line, el: document.getElementById("wsLine") }]); };
+      if (FP.settings().read) say();
+      document.getElementById("hearBtn").onclick = say;
+      document.getElementById("hintBtn").onclick = function () {
+        var wrong = Array.prototype.filter.call(document.querySelectorAll(".ws-face"), function (b) { return b.getAttribute("data-who") !== L.who && !b.classList.contains("no"); });
+        if (wrong.length) { missed = true; var b = pick(wrong); b.classList.add("no"); b.disabled = true; msg("It wasn’t " + b.textContent.trim() + ". Who’s left?", "nudge"); }
+      };
+      document.getElementById("wsFaces").addEventListener("click", function (e) {
+        var b = e.target.closest(".ws-face"); if (!b || busy || b.disabled) return;
+        if (b.getAttribute("data-who") === L.who) {
+          busy = true; b.classList.add("yes");
+          document.querySelectorAll(".ws-face").forEach(function (x) { x.disabled = true; if (x !== b) x.classList.add("no"); });
+          document.getElementById("wsWho").classList.add("shown");
+          /* a stamp for the story when the voice was known first time, with no hint */
+          if (!missed && typeof fpStamp === "function") fpStamp("who:" + L.story, "who-said-it");
+          if (!met.some(function (c) { return c.img === L.who; })) met.push(CAST[L.who]);
+          msg(pick(CHEERS) + " It was " + L.name + ".", "win");
+          FP.say(pick(CHEERS) + " It was " + L.name + ".");
+          setTimeout(function () { busy = false; r++; if (r < rounds.length) draw(); else finish(); }, calm() ? 1400 : 1900);
+        } else {
+          missed = true;
+          b.classList.remove("no"); void b.offsetWidth; b.classList.add("no"); b.disabled = true;
+          var n = pick(NUDGES); msg(n, "nudge"); FP.say(n);
+        }
+      });
+    }
+    function msg(t, kind) { document.getElementById("wsMsg").innerHTML = '<div class="ws-msg ' + (kind || "") + ' k-rise"><img src="' + PIP + '" alt="Pip"><span>' + esc(t) + '</span></div>'; }
+    function finish() {
+      var k = knows();
+      view.innerHTML =
+        '<div class="ws-end k-rise"><div class="end-art"><img src="img/3d/ear.png" alt="" style="width:120px;height:120px"></div>' +
+        '<div><span class="stamp">★ ' + (only ? esc(STORIES[only].title) : 'Good listening') + '</span></div>' +
+        '<h2>You know those voices!</h2><p>' + (k ? 'You’ve spotted a voice first time in ' + k + ' of ' + STORY_ORDER.length + ' stories.' : 'Play again and see how many you get first time.') + ' Here’s who you heard:</p>' +
+        '<div class="ws-cast">' + met.map(function (c) { return '<span><img src="' + c.img + '" alt="">' + esc(c.name) + '</span>'; }).join("") + '</div>' +
+        '<div class="cover-btns"><a class="btn-main" href="who-said-it.html' + (only ? '?s=' + only : '') + '">Play again</a><a class="btn-soft" href="games.html">All games</a>' + (only ? '<a class="btn-soft" href="' + STORIES[only].page + '">Play the story</a>' : '') + '</div></div>';
+      if (!calm() && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        var art = view.querySelector(".end-art"), b = document.createElement("div"); b.className = "burst"; var h = "";
+        for (var i = 0; i < 10; i++) h += '<img src="img/3d/sparkles.png" alt="" style="--a:' + (i * 36) + 'deg;--d:' + (70 + Math.random() * 50) + 'px">';
+        b.innerHTML = h; art.appendChild(b); setTimeout(function () { b.remove(); }, 1000);
+      }
+      FP.say("You know those voices!");
+    }
+    draw();
+  }
+  render();
+})();
+</script>
+</body>
+</html>
