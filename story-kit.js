@@ -32,7 +32,7 @@
   FP.riderKey = function (idx) { return "r" + (typeof idx === "number" ? idx : FP.riders().active); };
 
   /* ---------- settings (set by grown-ups, used everywhere) ---------- */
-  var DEFAULTS = { read: true, wide: false, calm: false, refs: true, stop: 0, older: false, sound: true, together: false, night: "auto" };
+  var DEFAULTS = { read: true, wide: false, calm: false, refs: true, stop: 0, older: false, sound: true, together: false, night: "off" };
   FP.settings = function () {
     var s = read("fp_settings", {}), out = {};
     for (var k in DEFAULTS) out[k] = (s && k in s) ? s[k] : DEFAULTS[k];

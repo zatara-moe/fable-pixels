@@ -339,7 +339,7 @@
     var h = rows.map(function (r) {
       return '<div class="set-line"><div class="lbl"><b>' + r[1] + '</b><span>' + r[2] + '</span></div><button class="switch" data-set="' + r[0] + '" aria-pressed="' + !!s[r[0]] + '" aria-label="' + r[1] + '">' + (s[r[0]] ? 'On' : 'Off') + '</button></div>';
     }).join("");
-    h += '<div class="set-line"><div class="lbl"><b>Night mode</b><span>A warm, dimmed screen for bedtime. “Like this device” follows your phone’s dark setting.</span></div><div class="seg-k">' +
+    h += '<div class="set-line"><div class="lbl"><b>Night mode</b><span>A warm, dimmed screen for bedtime. Off unless you turn it on. “7pm–7am” is the easy bedtime choice; “Like this device” dims whenever your phone is in dark mode.</span></div><div class="seg-k">' +
       [["off", "Off"], ["auto", "Like this device"], ["evening", "7pm–7am"], ["on", "Always"]].map(function (o) { return '<button data-night="' + o[0] + '" aria-pressed="' + (s.night === o[0]) + '">' + o[1] + '</button>'; }).join("") + '</div></div>';
     h += '<div class="set-line"><div class="lbl"><b>Gentle stopping point</b><span>After this many stories in one visit, Pip suggests a break.</span></div><div class="seg-k">' +
       [[1, "1"], [2, "2"], [3, "3"], [0, "No limit"]].map(function (o) { return '<button data-stop="' + o[0] + '" aria-pressed="' + (s.stop === o[0]) + '">' + o[1] + '</button>'; }).join("") + '</div></div>';

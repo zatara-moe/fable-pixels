@@ -26,7 +26,7 @@ The grown-ups corner (`grown-ups.html`) stays behind the press-and-hold gate. An
 
 ## Grown-up tools (v1.2)
 
-- **Night mode:** `night` setting (`off`/`auto`/`evening`/`on`) → `html.fp-night`, a warm tint layer in `app.css`
+- **Night mode:** `night` setting (`off` default, `auto`, `evening`, `on`) → `html.fp-night`, a warm tint layer in `app.css`
 - **This week’s story:** `fp_week` {id, at}; set in the grown-ups corner or by `index.html?week=<id>`; lasts 8 days
 - **Share:** `FP.share()` in `app.js` (share sheet, or copy link)
 - **Move progress:** `FP.exportProgress()` / `FP.importProgress()` / `FP.progressCode()` in `story-kit.js`; every `fp*` key except offline/session flags

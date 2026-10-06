@@ -15,7 +15,7 @@ No build step and no new services. Everything still runs as plain static files.
 
 All in the grown-ups corner unless noted. Nothing new is sent anywhere; it all stays on the device.
 - **New here? Three steps.** At the top of the grown-ups corner until you hide it: put it on the home screen, set it up, play First steps together. Home’s grown-ups card links to it (“New here? Three steps to start,” behind the press-and-hold).
-- **Night mode** (Settings): a warm, dimmed screen for bedtime. Off · Like this device (follows the phone’s dark setting; the default) · 7pm–7am · Always. Works on every page.
+- **Night mode** (Settings): a warm, dimmed screen for bedtime. **Off by default.** Off · Like this device (dims whenever the phone or computer is in dark mode) · 7pm–7am · Always. Works on every page.
 - **This week’s story:** pick one story for everyone on the device; Home shows it as “This week’s story” for eight days. “Share a link to this story” makes a link like `fablepixels.com/index.html?week=hannah` that does the same on any phone, so a leader can put a whole class on one story.
 - **Share:** “Share this story” at the end of every story (inside the “For grown-ups” fold), and “Share Fable Pixels” in the grown-ups corner. Uses the phone’s share sheet, or copies the link.
 - **Move to a new phone or tablet:** save all progress as a file or a code you text yourself, then load it on the other device. No accounts.
