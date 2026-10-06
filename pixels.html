@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<title>Pixel painter: colour-by-number Bible pictures | Fable Pixels</title>
-<meta name="description" content="Free colour-by-number pixel pictures for kids: Noah's ark, the rainbow, the lost sheep and more. A new picture every day. No timer, no sign-up, nothing leaves your device.">
+<title>Pixel painter: color-by-number Bible pictures | Fable Pixels</title>
+<meta name="description" content="Free color-by-number pixel pictures for kids: Noah's ark, the rainbow, the lost sheep and more. A new picture every day. No timer, no sign-up, nothing leaves your device.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://fablepixels.com/pixels.html">
 <meta property="og:site_name" content="Fable Pixels">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fablepixels.com/pixels.html">
 <meta property="og:title" content="Pixel painter | Fable Pixels">
-<meta property="og:description" content="Colour-by-number pixel pictures from the Bible stories. A new picture every day. No timer, no sign-up.">
+<meta property="og:description" content="Color-by-number pixel pictures from the Bible stories. A new picture every day. No timer, no sign-up.">
 <meta property="og:image" content="https://fablepixels.com/img/og/pixels.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
@@ -87,13 +87,13 @@ html.fp-calm .px-cell.want{animation:none}
       <a class="tb-link" href="index.html">Home</a>
       <a class="tb-link" href="paths.html">Paths</a>
       <a class="tb-link" href="stories.html">Stories</a>
-      <a class="tb-link" href="games.html">Play</a>
+      <a class="tb-link" href="games.html">Puzzles</a>
       <a class="tb-link" href="me.html">Me</a>
     </nav>
   </div>
 </header>
 <main class="k-wrap">
-  <div id="pxView"><h1>Pixel painter</h1><p>Colour by number. Tap a colour, then tap or slide over the matching numbers.</p></div>
+  <div id="pxView"><h1>Pixel painter</h1><p>Color by number. Tap a color, then tap or slide over the matching numbers.</p></div>
 </main>
 <footer class="site-foot no-print">
   <div class="sf-line">
@@ -115,7 +115,7 @@ html.fp-calm .px-cell.want{animation:none}
   var view = document.getElementById("pxView");
   var PIP = "img/3d/dove.png";
   var KEY = "fp_pixels";
-  var PRAISE = ["You did it!", "What a picture!", "Beautiful colouring!", "Every pixel in its place.", "That’s the one!"];
+  var PRAISE = ["You did it!", "What a picture!", "Beautiful coloring!", "Every pixel in its place.", "That’s the one!"];
 
   function calm() { try { return !!FP.settings().calm; } catch (e) { return false; } }
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
@@ -140,9 +140,9 @@ html.fp-calm .px-cell.want{animation:none}
     function card(P) {
       var s = savedFor(P.id), done = stamped(P.id), started = s && s.cells && /[0-9]/.test(s.cells) && !done;
       return '<a class="mini-card" href="pixels.html?p=' + P.id + '" data-pid="' + P.id + '"><span class="art" style="background:' + P.canvas + '">' + (done ? '<span class="tag played">★ Done</span>' : started ? '<span class="tag prog">Keep going</span>' : '') + '</span>' +
-        '<span class="t">' + esc(P.title) + '</span><span class="meta">' + Object.keys(P.colors).length + ' colours</span></a>';
+        '<span class="t">' + esc(P.title) + '</span><span class="meta">' + Object.keys(P.colors).length + ' colors</span></a>';
     }
-    view.innerHTML = '<div class="hub-head"><img src="img/3d/sparkles.png" alt=""><div><h1>Pixel painter</h1><p>Colour by number. Tap a colour, then tap or slide over its numbers until the picture appears. No timer, no score, and your picture is saved on this device.</p></div></div>' +
+    view.innerHTML = '<div class="hub-head"><img src="img/3d/sparkles.png" alt=""><div><h1>Pixel painter</h1><p>Color by number. Tap a color, then tap or slide over its numbers until the picture appears. No timer, no score, and your picture is saved on this device.</p></div></div>' +
       '<a class="px-daily" href="pixels.html?p=' + D.id + '" id="pxDaily"><span class="pd-art" style="background:' + D.canvas + '"></span><span><span class="pd-tag">Pixel of the day</span><b>' + esc(D.title) + '</b><span class="pd-sub">' + esc(D.hint) + '</span></span></a>' +
       '<div class="sec-head"><h2>All pictures</h2></div><div class="mini-grid">' + PIXELS.map(card).join("") + '</div>';
     document.querySelector("#pxDaily .pd-art").appendChild(stamped(D.id) ? (function () { var i = document.createElement("img"); i.src = D.art; i.alt = ""; return i; })() : preview(D, 72));
@@ -173,13 +173,13 @@ html.fp-calm .px-cell.want{animation:none}
     function draw() {
       view.innerHTML =
         '<div class="px-top"><a class="back" href="pixels.html">← Pick another picture</a></div>' +
-        '<div class="px-ask k-rise"><img src="' + PIP + '" alt="Pip"><div class="px-text" id="pxText">Paint ' + esc(P.title.charAt(0).toLowerCase() + P.title.slice(1)) + '!<span class="px-sub">Tap a colour, then tap or slide over the matching numbers.</span></div>' +
+        '<div class="px-ask k-rise"><img src="' + PIP + '" alt="Pip"><div class="px-text" id="pxText">Paint ' + esc(/^(The|A|An) /.test(P.title) ? P.title.charAt(0).toLowerCase() + P.title.slice(1) : P.title) + '!<span class="px-sub">Tap a color, then tap or slide over the matching numbers.</span></div>' +
           '<button class="round" id="hearBtn" aria-label="Hear it again">' + FP.ICON_SPEAK + '</button></div>' +
         '<div class="px-wrap"><div class="px-board"><div class="pb-grid" id="pxGrid" style="--n:' + n + ';background:' + P.canvas + '">' + target.split("").map(function (_, i) { return cellHTML(i); }).join("") + '</div></div>' +
         '<div class="px-side"><p class="px-prog" id="pxProg"></p><div class="px-palette" id="pxPal"></div>' +
           '<div class="cover-btns"><button class="btn-soft" id="whereBtn">Show me where</button><button class="btn-soft" id="clearBtn">Start over</button></div></div></div>';
       drawPalette(); drawProg();
-      var intro = "Paint " + P.title + ". Tap a colour, then tap or slide over the matching numbers.";
+      var intro = "Paint " + P.title + ". Tap a color, then tap or slide over the matching numbers.";
       if (!saved) FP.say(intro);
       document.getElementById("hearBtn").onclick = function () { FP.say(intro); };
       var grid = document.getElementById("pxGrid");
@@ -200,7 +200,7 @@ html.fp-calm .px-cell.want{animation:none}
         grid.querySelectorAll(".px-cell.want").forEach(function (c) { c.classList.remove("want"); });
         var shown = 0;
         grid.querySelectorAll(".px-cell[data-i]").forEach(function (c) { var i = +c.getAttribute("data-i"); if (target[i] === cur && cells[i] !== cur) { c.classList.add("want"); shown++; } });
-        if (!shown) FP.say("That colour is all done. Pick another one!");
+        if (!shown) FP.say("That color is all done. Pick another one!");
         setTimeout(function () { grid.querySelectorAll(".px-cell.want").forEach(function (c) { c.classList.remove("want"); }); }, 3000);
       };
       document.getElementById("clearBtn").onclick = function () { cells = target.replace(/[0-9]/g, "-").split(""); cur = keys[0]; persist(); draw(); };
@@ -208,7 +208,7 @@ html.fp-calm .px-cell.want{animation:none}
     function drawPalette() {
       document.getElementById("pxPal").innerHTML = keys.map(function (k) {
         var left = remaining(k);
-        return '<button class="px-sw' + (k === cur ? ' on' : '') + (left ? '' : ' ok') + '" data-k="' + k + '" style="background:' + P.colors[k] + '" aria-label="Colour ' + k + (left ? ', ' + left + ' left' : ', done') + '">' + k + (left ? '<span class="left">' + left + '</span>' : '') + '</button>';
+        return '<button class="px-sw' + (k === cur ? ' on' : '') + (left ? '' : ' ok') + '" data-k="' + k + '" style="background:' + P.colors[k] + '" aria-label="Color ' + k + (left ? ', ' + left + ' left' : ', done') + '">' + k + (left ? '<span class="left">' + left + '</span>' : '') + '</button>';
       }).join("");
     }
     function drawProg() {
@@ -219,7 +219,7 @@ html.fp-calm .px-cell.want{animation:none}
     function colourDone() {
       /* move on to the next unfinished colour, and say so */
       var next = null; for (var i = 0; i < keys.length; i++) if (remaining(keys[i])) { next = keys[i]; break; }
-      if (next) { var old = cur; cur = next; painting = false; say("Colour " + old + " is done! Now colour " + next + "."); drawPalette(); drawProg(); persist(); }
+      if (next) { var old = cur; cur = next; painting = false; say("Color " + old + " is done! Now color " + next + "."); drawPalette(); drawProg(); persist(); }
     }
     function persist() { saveFor(pid, { cells: cells.join(""), when: Date.now() }); }
     function checkDone() {

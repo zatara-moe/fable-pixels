@@ -957,3 +957,118 @@ main > .es-review{margin:0 0 16px}
 .tb-lock:hover,.tb-lock:focus-visible{border-color:var(--k-acc,#6B4FD8)}
 @media print{.tb-lock{display:none}}
 @media (max-width:760px){.gu-hero .gu-art{display:none}}
+
+/* ---------- Puzzles: Bible puzzles vs Storybook puzzles (Oct 6) ----------
+   Two kinds, never mixed: gold + dove = from the Bible stories; teal + book = classic storybooks. */
+.kind-head{display:flex;flex-direction:column;gap:6px;margin:26px 0 2px;padding:14px 16px;border-radius:20px}
+.kind-head p{margin:0;font-size:16px;line-height:1.45;color:var(--k-ink2)}
+.kind-badge{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-weight:700;font-size:18px;padding:6px 14px 6px 8px;border-radius:999px;background:#fff}
+.kind-badge img{width:30px;height:30px}
+.kind-bible{background:#F6ECD2}.kind-bible .kind-badge{color:#6E531A}
+.kind-book{background:#DDF0F2}.kind-book .kind-badge{color:#245E68}
+.book-sec{margin-top:30px;padding:0 0 18px;border-radius:24px;background:#F1F9FA}
+.book-sec .kind-head{margin:0 0 6px}
+.book-sec .cast-grid{padding:0 12px}
+.age-chip,.kind-chip{display:inline-block;margin-top:6px;margin-right:6px;padding:2px 10px;border-radius:999px;font-size:13px!important;font-weight:600;line-height:1.6}
+.age-chip{background:#EFEAFB;color:#4B3A8C!important}
+.kind-chip{background:#DDF0F2;color:#245E68}
+.play-pick .age-chip{display:inline-block}
+.cc-chips{display:flex;flex-wrap:wrap;margin:2px 0 4px}
+.cc-src{font-size:13px;color:var(--k-ink3,#6b6280);margin:6px 0 2px;line-height:1.4}
+.cc-ways{display:flex;gap:6px;flex-wrap:wrap}
+.cc-ways .pill-link{font-size:14px;padding:6px 12px}
+.cc-foot{flex-wrap:wrap;gap:8px}
+.for-story{margin:16px 0 4px;padding:16px;border-radius:24px;background:#fff;box-shadow:0 4px 12px rgba(42,33,64,.06);border:2px solid var(--k-line,#E4DCF5)}
+.fs-top{display:flex;gap:14px;align-items:center}
+.fs-art{width:72px;height:72px;border-radius:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.fs-art img{width:54px;height:54px}
+.fs-top b{display:block;font-size:20px;margin:2px 0}
+.fs-sub{display:block;font-size:15px;color:var(--k-ink2);line-height:1.4}
+.fs-ways{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.fs-way{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 8px;border-radius:999px;background:#F6F2FF;border:2px solid var(--k-line,#E4DCF5);text-decoration:none;color:var(--k-ink);font-weight:600;font-size:16px}
+.fs-way img{width:30px;height:30px}
+.fs-way:hover,.fs-way:focus-visible{border-color:var(--k-acc,#6B4FD8)}
+/* inside a word search or crossword: which kind of puzzle this is */
+.world-kind{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;border-radius:999px;font-size:13px;font-weight:700;margin:0 0 6px}
+.world-kind img{width:22px;height:22px}
+.world-kind.bible{background:#F6ECD2;color:#6E531A}
+.world-kind.book{background:#DDF0F2;color:#245E68}
+.world-src{display:block;font-size:13px;color:var(--k-ink3,#6b6280);margin-top:2px}
+.ws-group{grid-column:1/-1;margin:14px 0 4px;padding:10px 12px;border-radius:14px;background:#DDF0F2;color:#245E68;font-size:15px;line-height:1.45}
+.ws-group .kind-chip{background:#fff;margin:0 6px 0 0}
+.play-pick .age-chip{display:block;width:max-content}
+.world-src{margin-bottom:10px}
+
+/* ---------- Puzzles: two rooms with a sticky switch (Oct 6) ---------- */
+.room-switch{position:sticky;top:var(--tbh,62px);z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px -4px 6px;padding:8px 4px;background:rgba(253,246,236,.95);backdrop-filter:blur(6px)}
+.room-switch button{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:20px;border:2px solid var(--k-line,#E4DCF5);background:#fff;cursor:pointer;text-align:left;font:inherit;color:var(--k-ink);min-height:64px}
+.room-switch img{width:36px;height:36px;flex-shrink:0}
+.room-switch b{display:block;font-size:17px;line-height:1.2}
+.room-switch small{display:block;font-size:13px;color:var(--k-ink3,#6b6280);line-height:1.3}
+.room-switch #tabBible[aria-selected="true"]{background:#F6ECD2;border-color:#C79A3A;box-shadow:0 3px 0 #C79A3A}
+.room-switch #tabBook[aria-selected="true"]{background:#DDF0F2;border-color:#3B8E9B;box-shadow:0 3px 0 #3B8E9B}
+.room-switch button:focus-visible{outline:3px solid var(--k-acc,#6B4FD8);outline-offset:2px}
+@media (max-width:420px){.room-switch small{display:none}.room-switch b{font-size:16px}.room-switch img{width:30px;height:30px}}
+.room[hidden]{display:none}
+body.in-storybook{background:#F1F9FA}
+body.in-storybook .room-switch{background:rgba(241,249,250,.95)}
+.book-hero{margin:8px 0 14px;padding:22px 20px;border-radius:28px;background:linear-gradient(160deg,#DDF0F2,#B9E0E5);display:flex;flex-direction:column;gap:8px}
+.book-hero h2{margin:4px 0 0;font-size:clamp(26px,4vw,34px);color:#1F4F57}
+.book-hero p{margin:0;font-size:17px;line-height:1.5;color:#244A50}
+.book-hero .bh-note{font-size:15px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.7)}
+.room-book .kind-badge{color:#245E68}
+.room-book .cast-grid{padding:0}
+.book-credit{font-size:13px;color:var(--k-ink3,#6b6280);margin:18px 4px 6px}
+.book-off{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:18px;border-radius:24px;background:#fff;border:2px dashed #9CCBD2;margin-top:6px}
+.book-off[hidden]{display:none}
+.book-off img{width:48px;height:48px}
+.book-off div{flex:1;min-width:200px}.book-off b{display:block;font-size:17px}.book-off span{font-size:15px;color:var(--k-ink2)}
+.room-door{display:flex;align-items:center;gap:14px;margin:26px 0 8px;padding:16px;border-radius:24px;background:linear-gradient(160deg,#DDF0F2,#C3E5E9);text-decoration:none;color:#1F4F57;border:2px solid #9CCBD2}
+.room-door b{display:block;font-size:19px}.room-door span span{font-size:15px;line-height:1.4;color:#244A50}
+.rd-books{display:flex;flex-shrink:0}.rd-books img{width:34px;height:34px;margin-left:-10px;background:#fff;border-radius:50%;padding:3px;box-shadow:0 0 0 2px #DDF0F2}
+.rd-books img:first-child{margin-left:0}
+.rd-go{font-size:30px;margin-left:auto}
+@media (max-width:480px){.room-door{flex-wrap:wrap}.rd-books img{width:30px;height:30px}}
+/* back to the right room from a word puzzle */
+.world-back{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;color:var(--k-acc,#6B4FD8);text-decoration:none;margin:0 0 8px}
+body.in-storybook .topbar{background:rgba(241,249,250,.92)}
+@media (max-width:480px){.room-door{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}.room-door .rd-books{grid-column:1/-1}.room-door .rd-go{grid-column:2;grid-row:2}}
+.rd-books img{margin-left:-6px}
+/* Me: first visit + the two puzzle doors (Oct 6) */
+.me-start{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:18px;border-radius:24px;background:#fff;border:2px solid var(--k-line,#E4DCF5);margin:6px 0 10px}
+.me-start img{width:64px;height:64px}
+.me-start div{flex:1;min-width:200px}.me-start b{display:block;font-size:19px;margin-bottom:2px}.me-start span{font-size:16px;color:var(--k-ink2);line-height:1.45}
+.me-start[hidden]{display:none}
+.me-doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px}
+.me-door{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:24px;text-decoration:none;color:var(--k-ink);border:2px solid transparent}
+.me-door.bible{background:#F6ECD2;border-color:#E8D3A0}.me-door.bible .kind-badge{color:#6E531A}
+.me-door.book{background:#DDF0F2;border-color:#9CCBD2}.me-door.book .kind-badge{color:#245E68}
+.me-door .md-n{font-size:15px;color:var(--k-ink2);line-height:1.45}
+.me-door .md-go{font-weight:700;font-size:16px}
+.me-door:hover,.me-door:focus-visible{border-color:var(--k-acc,#6B4FD8)}
+/* Home: the two puzzle doors */
+.home-puzzles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px;margin-top:8px}
+.hp-door{display:flex;align-items:center;gap:14px;padding:16px;border-radius:24px;text-decoration:none;color:var(--k-ink);border:2px solid transparent}
+.hp-door b{display:block;font-size:19px}.hp-door span span{display:block;font-size:15px;line-height:1.45;color:var(--k-ink2)}
+.hp-door.bible{background:#F6ECD2;border-color:#E8D3A0}
+.hp-door.book{background:#DDF0F2;border-color:#9CCBD2}
+.hp-door .hp-art{width:64px;height:64px;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hp-door .hp-art img{width:46px;height:46px}
+.hp-door:hover,.hp-door:focus-visible{border-color:var(--k-acc,#6B4FD8)}
+.hp-door .rd-books{margin-top:6px}
+/* story end: play with this story */
+.end-play{padding:14px 16px;border-radius:24px;background:#F6ECD2}
+.end-play .eyebrow{color:#6E531A}
+.end-play .fs-ways{margin-top:8px}
+.end-play .more{display:inline-block;margin-top:10px;font-weight:700;font-size:15px;color:#6E531A;text-decoration:none}
+.room-switch [data-room="bible"][aria-selected="true"]{background:#F6ECD2;border-color:#C79A3A;box-shadow:0 3px 0 #C79A3A}
+.room-switch [data-room="storybook"][aria-selected="true"]{background:#DDF0F2;border-color:#3B8E9B;box-shadow:0 3px 0 #3B8E9B}
+/* story cover: story language for kids (Oct 6) */
+.klang{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 2px}
+.klang-k{font-size:15px;font-weight:600;color:var(--k-ink2)}
+.klang button{min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid var(--k-line,#E4DCF5);background:#fff;font:inherit;font-weight:700;font-size:16px;color:var(--k-ink);cursor:pointer}
+.klang button[aria-pressed="true"]{background:#2A2140;color:#fff;border-color:#2A2140}
+.klang button:focus-visible{outline:3px solid var(--k-acc,#6B4FD8);outline-offset:2px}
+.home-klang{margin:6px 0 4px}
+/* Spanish runs longer: let the empty-stage hint wrap */
+.bs-stage .bs-empty{white-space:normal!important;max-width:86%;text-align:center;border-radius:22px}

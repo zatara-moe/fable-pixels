@@ -44,7 +44,7 @@
       <a class="tb-link" href="index.html">Home</a>
       <a class="tb-link" href="paths.html">Paths</a>
       <a class="tb-link" href="stories.html">Stories</a>
-      <a class="tb-link" href="games.html">Play</a>
+      <a class="tb-link" href="games.html">Puzzles</a>
       <a class="tb-link" href="me.html">Me</a>
     </nav>
   </div>
@@ -53,6 +53,7 @@
 <main class="k-wrap">
   <h1 class="lib-h1">Pick a story and step inside</h1>
   <p class="lib-sub">Bible stories where you make the choices. Every word is read aloud.</p>
+  <div class="klang home-klang" role="group" aria-label="Story language / Idioma de las historias" data-en><span class="klang-k" id="klangK">Stories in</span><button data-kl="en" lang="en">English</button><button data-kl="es" lang="es">Español</button></div>
 
   <div class="hero-row">
     <div class="keep" id="keep"></div>
@@ -68,6 +69,13 @@
 
   <div class="sec-head"><h2>Paths</h2><a class="more" href="paths.html">All paths</a></div>
   <div class="row-scroll" id="pathRow"></div>
+
+  <!-- puzzles: the same two rooms as the Puzzles tab -->
+  <div class="sec-head"><h2>Puzzles</h2><a class="more" href="games.html">All puzzles</a></div>
+  <div class="home-puzzles">
+    <a class="hp-door bible" href="games.html"><span class="hp-art"><img src="img/3d/dove.png" alt=""></span><span><b>Bible puzzles</b><span>Put a story in order, play I Spy, build a scene. Made from the stories you play.</span></span></a>
+    <a class="hp-door book" href="games.html#storybook"><span class="hp-art"><img src="img/3d/book.png" alt=""></span><span><b>Storybook worlds</b><span>Word puzzles with Pooh, Alice, Dorothy, Sherlock and Aesop’s animals. Not Bible stories, just for fun.</span></span></a>
+  </div>
 
     <!-- for parents seeing Fable Pixels for the first time -->
     <section class="trust no-print" aria-label="For grown-ups">
@@ -133,6 +141,14 @@
       try { history.replaceState(null, "", location.pathname); } catch (e) {}
     }
   })();
+  /* stories in English or Spanish (the kids' language, not the grown-ups') */
+  (function () {
+    var box = document.querySelector(".home-klang"); if (!box || !FP.kidLang) return;
+    var es = FP.kidLang() === "es";
+    document.getElementById("klangK").textContent = es ? "Historias en" : "Stories in";
+    box.querySelectorAll("[data-kl]").forEach(function (b) { b.setAttribute("aria-pressed", String((b.getAttribute("data-kl") === "es") === es)); });
+    box.addEventListener("click", function (e) { var b = e.target.closest("[data-kl]"); if (b && (b.getAttribute("data-kl") === "es") !== es) FP.setKidLang(b.getAttribute("data-kl")); });
+  })();
   function renderHero() {
     var cur = latestInProgress();
     /* first visit: Jonah. After a story is finished: "Up next" is the next unplayed story. */
@@ -159,6 +175,7 @@
     else if (season && season.id !== id) wid = season.id;
     else if (wid === id) wid = STORY_ORDER[(week + 1) % STORY_ORDER.length];
     var label = (picked && !sentNew) ? "This week’s story" : (season && wid === season.id) ? season.label : "Story of the week";
+    TOP = [id, wid]; /* the shelf below skips these two, so nothing shows twice */
     var Wk = STORIES[wid], th = THEMES.filter(function (t) { return t.id === Wk.theme; })[0];
     var w = document.getElementById("week");
     w.style.background = th ? th.bg : "#FFE0E8";
@@ -168,7 +185,7 @@
   }
 
   /* what do you want to explore: theme chips + every story, right on Home */
-  var theme = "all", sel = null;
+  var theme = "all", sel = null, TOP = [];
   function bgFor(t) { var x = THEMES.filter(function (y) { return y.id === t; })[0]; return x && x.bg ? x.bg : "#EDE7FF"; }
   function renderThemes() {
     document.getElementById("themes").innerHTML = THEMES.map(function (t) {
@@ -179,7 +196,7 @@
     var h = "", shown = 0, LIMIT = 6, total = 0;
     shelfOrder().forEach(function (id) {
       var S = STORIES[id]; if (theme !== "all" && S.theme !== theme) return;
-      total++; if (theme === "all" && shown >= LIMIT) return; shown++;
+      total++; if (theme === "all" && (shown >= LIMIT || TOP.indexOf(id) >= 0)) return; shown++;
       var p = FP.progress(id), tag = p ? (p.done ? '<span class="tag played">Played</span>' : '<span class="tag prog">In progress</span>') : (typeof NEWEST !== "undefined" && NEWEST.indexOf(id) > -1 ? '<span class="tag">New</span>' : '');
       var choices = S.scenes.filter(function (x) { return x.type === "choice"; }).length;
       h += '<div class="card-k' + (sel === id ? ' sel' : '') + '"><button class="pick" data-story="' + id + '" aria-label="' + esc(S.title + '. ' + S.q) + '">' +

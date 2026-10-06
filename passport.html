@@ -88,7 +88,7 @@
       <a class="tb-link" href="index.html">Home</a>
       <a class="tb-link" href="paths.html">Paths</a>
       <a class="tb-link" href="stories.html">Stories</a>
-      <a class="tb-link" href="games.html">Play</a>
+      <a class="tb-link" href="games.html">Puzzles</a>
       <a class="tb-link" href="me.html">Me</a>
     </nav>
   </div>
@@ -98,30 +98,50 @@
   <section class="pp-hero">
     <div class="motif">&#128218;</div>
     <h1>My Passport</h1>
-    <p class="sub">Finish a story and collect its stamp. Six worlds, six characters to gather.</p>
-    <div class="pp-count" id="ppCount">0 of 6 stamps collected</div>
+    <p class="sub">A stamp for every Bible story you finish, and one for every puzzle world you solve.</p>
   </section>
 
-  <div class="pp-win" id="ppWin">
-    <p class="we">Passport complete</p>
-    <p class="wl">Every story collected. You&rsquo;re a true Fable-keeper.</p>
-  </div>
+  <!-- two rooms, like the Puzzles tab: Bible stamps first, Storybook stamps in their own room -->
+  <nav class="room-switch" id="ppSwitch" role="tablist" aria-label="Kind of stamp">
+    <button role="tab" id="tabPpBible" data-room="bible" aria-controls="ppBible" aria-selected="true"><img src="img/3d/dove.png" alt=""><span><b>Bible stamps</b><small>Stories and Bible puzzles</small></span></button>
+    <button role="tab" id="tabPpBook" data-room="storybook" aria-controls="ppBook" aria-selected="false"><img src="img/3d/book.png" alt=""><span><b>Storybook stamps</b><small>Classic book worlds</small></span></button>
+  </nav>
 
-  <section class="pp-book">
+  <section class="room" id="ppBible" role="tabpanel" aria-labelledby="tabPpBible">
+    <section class="pp-explore">
+      <div class="ws-title">Story stamps</div>
+      <div class="ws-sub">Finish a Bible story to collect its stamp.</div>
+      <div class="badge-row" id="storyStamps" style="margin-top:12px"></div>
+    </section>
+    <section class="pp-book">
+      <div class="ws-title">Bible word puzzles</div>
+      <div class="ws-sub">Finish the Bible word search or crossword to collect this one.</div>
+      <div class="pp-grid" id="ppGridBible"></div>
+    </section>
+  </section>
+
+  <section class="room" id="ppBook" role="tabpanel" aria-labelledby="tabPpBook" hidden>
+    <div class="book-hero">
+      <span class="kind-badge"><img src="img/3d/book.png" alt="">Storybook stamps</span>
+      <p class="bh-note"><b>These aren’t Bible stories.</b> One stamp for each classic book world. Finish its word search or crossword to collect it.</p>
+    </div>
+    <div class="pp-win" id="ppWin">
+      <p class="we">Storybook passport complete</p>
+      <p class="wl">Every storybook world collected. You&rsquo;re a true Fable-keeper.</p>
+    </div>
+    <div class="pp-count" id="ppCount"></div>
     <div class="pp-grid" id="ppGrid"></div>
     <p class="pp-note" id="ppNote"></p>
-  </section>
-
-  <section class="pp-explore">
-    <div class="ws-title">Story stamps</div>
-    <div class="ws-sub">Finish a Bible story to collect its stamp.</div>
-    <div class="badge-row" id="storyStamps" style="margin-top:12px"></div>
-  </section>
-
-  <section class="pp-explore">
-    <div class="ws-title">Keep collecting</div>
-    <div class="ws-sub">Pick a story you haven&rsquo;t finished yet. Every puzzle is free.</div>
-    <div class="worlds" id="exploreGrid"></div>
+    <div class="book-off" id="bookOff" hidden>
+      <img src="img/3d/lock.png" alt="">
+      <div><b>A grown-up turned the storybook worlds off on this device.</b><span>They can turn them back on in the grown-ups corner, under Settings.</span></div>
+      <a class="pill-link" href="grown-ups.html#settingsSec" data-gate>For grown-ups</a>
+    </div>
+    <section class="pp-explore">
+      <div class="ws-title">Keep collecting</div>
+      <div class="ws-sub">Pick a world you haven&rsquo;t finished yet. Every puzzle is free.</div>
+      <div class="worlds" id="exploreGrid"></div>
+    </section>
   </section>
 
   </main>
@@ -139,7 +159,7 @@
 buildPixelBrand(document.getElementById("pxBrand"));
 (function(){
   if(typeof WORLDS==="undefined"){console.error("worlds.js did not load");return;}
-  var keys=Object.keys(WORLDS);
+  var keys=WKEYS;
 
   /* riders — shared with the homepage (fp_riders); falls back to a solo player */
   var AVATARS=["\uD83E\uDD8A","\uD83D\uDC22","\uD83E\uDD89","\uD83D\uDC1D","\uD83D\uDC30","\uD83E\uDD94"];
@@ -159,13 +179,13 @@ buildPixelBrand(document.getElementById("pxBrand"));
   document.querySelector(".pp-hero .motif").textContent=AVATARS[active.av]||"\uD83D\uDCD6";
   document.querySelector(".pp-hero h1").textContent=active.name+"'s Passport";
 
-  var grid=document.getElementById("ppGrid");
-  var earned=0;
+  var grid=document.getElementById("ppGrid"),gridB=document.getElementById("ppGridBible");
+  var earned=0,books=keys.filter(function(k){return k!=="bible";});
 
   keys.forEach(function(key){
     var w=WORLDS[key];
     var got=earnedBy(riders.active,key);
-    if(got)earned++;
+    if(got&&key!=="bible")earned++;
     var a=document.createElement("a");
     a.className="pp-stamp "+(got?"got":"locked");
     a.href="word-search.html?world="+key;
@@ -175,17 +195,20 @@ buildPixelBrand(document.getElementById("pxBrand"));
       '<div class="pp-disc">'+(got?w.motif:"&#10022;")+'</div>'+
       '<div class="pp-arch">'+(got?w.archetype:"Not yet earned")+'</div>'+
       '<div class="pp-char">'+(got?w.char:w.name)+'</div>'+
+      (w.kind==="book"?'<div><span class="kind-chip" style="margin:4px 0 0">Storybook</span></div>':'')+
       '<div class="pp-cta">'+(got?"Play again":"Start &rsaquo;")+'</div>';
-    grid.appendChild(a);
+    (key==="bible"?gridB:grid).appendChild(a);
   });
+  document.getElementById("bookOff").hidden=books.length>0;
 
-  document.getElementById("ppCount").textContent=earned+" of "+keys.length+" stamps collected";
+  document.getElementById("ppCount").textContent=books.length?earned+" of "+books.length+" storybook stamps collected":"";
 
   var note=document.getElementById("ppNote");
-  if(earned===0){
-    note.innerHTML="This passport is empty for now. Finish any word search or crossword and its character stamp appears here &mdash; like stamps in a travel passport, one for every story you visit.";
-  }else if(earned<keys.length){
-    note.innerHTML="A stamp is earned the moment you complete a story&rsquo;s word search or crossword. "+(keys.length-earned)+" "+((keys.length-earned)===1?"story":"stories")+" still to collect.";
+  if(!books.length){note.style.display="none";}
+  else if(earned===0){
+    note.innerHTML="No storybook stamps yet. Finish a world&rsquo;s word search or crossword and its stamp appears here.";
+  }else if(earned<books.length){
+    note.innerHTML="A stamp is earned the moment you complete a story&rsquo;s word search or crossword. "+(books.length-earned)+" "+((books.length-earned)===1?"world":"worlds")+" still to collect.";
   }else{
     note.style.display="none";
     document.getElementById("ppWin").classList.add("show");
@@ -193,7 +216,7 @@ buildPixelBrand(document.getElementById("pxBrand"));
 
   /* explore strip — link to every world's landing page (internal links + dwell) */
   var ex=document.getElementById("exploreGrid");
-  keys.forEach(function(key){
+  books.forEach(function(key){
     var w=WORLDS[key];
     var c=document.createElement("a");
     c.className="wc";
@@ -201,7 +224,7 @@ buildPixelBrand(document.getElementById("pxBrand"));
     c.style.setProperty("--wc-accent",w.acc);
     c.innerHTML='<span class="wc-sil">'+w.motif+'</span>'+
       '<span class="wc-text"><span class="wc-name">'+w.name+'</span>'+
-      '<span class="wc-tag">'+w.tag+'</span></span>'+
+      '<span class="wc-tag">Storybook · '+w.tag+'</span></span>'+
       '<span class="wc-arrow">&rsaquo;</span>';
     ex.appendChild(c);
   });
@@ -217,6 +240,7 @@ buildPixelBrand(document.getElementById("pxBrand"));
 <script src="story-kit.js"></script>
 <script src="app.js"></script>
 <script>
+if (FP.rooms) FP.rooms("ppSwitch");
 (function(){
   var r=FP.riders(),box=document.getElementById("storyStamps");if(!box)return;
   box.innerHTML=STORY_ORDER.map(function(id){

@@ -311,7 +311,8 @@ var STORIES = {
     noticed:"The people who knew the most rules walked right past. The one nobody expected much from stopped and helped. Jesus often tells stories like that.",
     bigIdea:{ title:"Neighbor is something you do", body:"A neighbor isn’t only someone who lives near you. You become a neighbor when you show mercy, even to a stranger." },
     talk:[ "Who stopped, and who walked past? Why do you think they did?", "When has someone surprising been kind to you?", "Who could you be a neighbor to this week?" ]
-  },
+  ,
+    calmNote:"Robbers hurt a man, but we never show it happening: he is already lying by the road when the story reaches him, and calm mode says it more gently. The priest and the temple helper walk past, and like Jesus, we don’t say why. Luke 10:25–37 is the whole story.",},
 
   /* ------------------------------------------------------------ LOST SHEEP */
   "lost-sheep": {
@@ -390,7 +391,8 @@ var STORIES = {
     noticed:"The shepherd didn’t think of the lost sheep as “just one.” He went looking, and when he found it, he didn’t scold. He threw a party.",
     bigIdea:{ title:"Nobody is too small to be looked for", body:"Some people thought the lost were not worth the trouble. Jesus’ story says every single one matters, and finding them is worth a party." },
     talk:[ "Have you ever lost something special? How did it feel to find it?", "Who might feel lost or left out at school?", "Why didn’t the shepherd scold the sheep?" ]
-  },
+  ,
+    calmNote:"A wolf is far off in the dark while the sheep is lost; calm mode leaves it out. The sheep is found tired and muddy, never hurt. Luke 15:1–7 is the whole story, including the grumbling that made Jesus tell it.",},
 
   /* ------------------------------------------------------------ PRODIGAL SON */
   "prodigal-son": {
@@ -490,7 +492,8 @@ var STORIES = {
     noticed:"Both sons got lost in different ways. One ran far away. One stayed home but felt far from his father’s heart. And the father went out to both of them.",
     bigIdea:{ title:"Lost and found", body:"You can always come home. The father’s love didn’t depend on what either son did. It was already waiting." },
     talk:[ "Which son are you more like sometimes? Why?", "How does our family welcome someone back after a fight?", "Why did the father go outside to the older brother too?" ]
-  },
+  ,
+    calmNote:"The younger son spends all his money and goes hungry feeding pigs. Luke says he wasted it on “wild living” (15:13); we leave the details out. The story ends the way Luke ends it: the father pleading with the older brother, and we never find out whether he went in. Luke 15:11–32.",},
 
   /* ------------------------------------------------------------ DAVID AND GOLIATH */
   "david": {
@@ -3557,9 +3560,15 @@ var STORY_ORDER = ["creation","jonah","good-samaritan","lost-sheep","prodigal-so
 /* Seasonal stories: shown instead of "Story of the week" while in season.
    Fixed dates use from/to (month-day, can wrap the new year).
    Easter moves every year, so it uses days before/after Easter Sunday instead. */
+/* The church year on Home (first match wins). Dates are month-day; easter* are days from Easter Sunday;
+   thanksgiving* are days from U.S. Thanksgiving (the fourth Thursday of November). */
 var SEASONAL = [
+  { id:"ten-lepers", thanksgivingBefore:6, thanksgivingAfter:3, label:"Thanksgiving story" },
   { id:"christmas", from:"11-15", to:"01-06", label:"Christmas story" },
-  { id:"easter", easterBefore:21, easterAfter:14, label:"Easter story" }
+  { id:"baptism", from:"01-07", to:"01-14", label:"Epiphany story" },
+  { id:"palm-sunday", easterFrom:-10, easterTo:-7, label:"Palm Sunday story" },
+  { id:"easter", easterBefore:21, easterAfter:14, label:"Easter story" },
+  { id:"pentecost", easterFrom:42, easterTo:52, label:"Pentecost story" }
 ];
 /* Easter Sunday for a year (Western churches; anonymous Gregorian method). */
 function easterSunday(y) {
@@ -3576,9 +3585,13 @@ function seasonalNow(d) {
   var today = new Date(d.getFullYear(), d.getMonth(), d.getDate());
   for (var i = 0; i < SEASONAL.length; i++) {
     var x = SEASONAL[i], on;
-    if (x.easterBefore != null) {
+    if (x.easterBefore != null || x.easterFrom != null) {
       var days = Math.round((today - easterSunday(d.getFullYear())) / 86400000);
-      on = days >= -x.easterBefore && days <= x.easterAfter;
+      on = x.easterFrom != null ? (days >= x.easterFrom && days <= x.easterTo) : (days >= -x.easterBefore && days <= x.easterAfter);
+    } else if (x.thanksgivingBefore != null) {
+      var nov1 = new Date(d.getFullYear(), 10, 1), thu = new Date(d.getFullYear(), 10, 1 + ((4 - nov1.getDay() + 7) % 7) + 21);
+      var td = Math.round((today - thu) / 86400000);
+      on = td >= -x.thanksgivingBefore && td <= x.thanksgivingAfter;
     } else on = x.from <= x.to ? (md >= x.from && md <= x.to) : (md >= x.from || md <= x.to);
     if (on && STORIES[x.id]) return x;
   }
@@ -3769,14 +3782,17 @@ var PATHS = [
     blurb:"Five short, gentle stories. A perfect first adventure.", color:"#E0F5D6",
     stories:["creation","children","mustard-seed","lost-sheep","storm"] },
   { id:"christmas",    title:"Christmas",             img:IMG("star"),     ages:"Ages 4–11",
-    blurb:"From Bethlehem’s first family to the first Christmas night.", color:"#ECE3FF",
-    stories:["ruth","christmas"] },
+    blurb:"From Bethlehem’s first family to the first Christmas night, and the day God called Jesus “my Son.”", color:"#ECE3FF",
+    stories:["ruth","christmas","baptism"] },
   { id:"easter",       title:"Holy Week and Easter",  img:IMG("sun"),  ages:"Ages 5–12",
     blurb:"Meet the people Jesus welcomed, then walk through the first Easter.", color:"#FFE3C2",
     stories:["palm-sunday","zacchaeus","four-friends","easter","pentecost"] },
   { id:"brave-hearts", title:"Brave hearts",          img:IMG("lion"),     ages:"Ages 5–11",
-    blurb:"A shepherd boy, a queen, a man who prayed and a man who wasn’t good at talking.", color:"#FFE3C2",
-    stories:["david","esther","daniel","moses","red-sea"] },
+    blurb:"A shepherd boy, a queen, a man who prayed, and two friends who sang in jail.", color:"#FFE3C2",
+    stories:["david","esther","daniel","paul-silas"] },
+  { id:"out-of-egypt", title:"Out of Egypt",          img:IMG("staff"),    ages:"Ages 5–12",
+    blurb:"A burning bush, a path through the sea, and ten good rules for a free people.", color:"#FFF1C2",
+    stories:["moses","red-sea","commandments"] },
   { id:"second-chances", title:"Second chances",      img:IMG("hugface"),      ages:"Ages 5–12",
     blurb:"People who ran away, messed up or let others down, and found their way back.", color:"#FFE0E8",
     stories:["jonah","prodigal-son","zacchaeus","easter"] },
@@ -3784,8 +3800,8 @@ var PATHS = [
     blurb:"Brothers, sisters, moms and dads: what it means to stick together.", color:"#D6EBFF",
     stories:["jacob-esau","joseph-1","joseph-2","ruth","prodigal-son"] },
   { id:"big-feelings", title:"Big feelings",          img:IMG("steam"),    ages:"Ages 4–11",
-    blurb:"Storms outside and storms inside, and what helps.", color:"#D6EBFF",
-    stories:["storm","elijah","jonah","peter-water"] },
+    blurb:"Storms outside and storms inside, sad days too, and what helps.", color:"#D6EBFF",
+    stories:["storm","elijah","jonah","peter-water","lazarus"] },
   { id:"in-the-beginning", title:"In the beginning",  img:IMG("globe"),    ages:"Ages 4–12",
     blurb:"The first light, a big boat, a sky full of stars, and two brothers who made up.", color:"#FFF1C2",
     stories:["creation","noah","abraham","jacob-esau"] },
@@ -3796,8 +3812,8 @@ var PATHS = [
     blurb:"A quiet prayer, a voice in the night, a still small whisper, and learning how to pray.", color:"#ECE6F6",
     stories:["hannah","samuel","elijah","lords-prayer"] },
   { id:"everyone",     title:"Everyone belongs",      img:IMG("hearthands"), ages:"Ages 4–9",
-    blurb:"Kids, a blind man, a man up a tree, four friends and a roof, and the one who said thank you.", color:"#FFE0E8",
-    stories:["children","four-friends","zacchaeus","bartimaeus","ten-lepers"] }
+    blurb:"Kids, a hungry crowd, a blind man, a man up a tree, four friends and a roof, and the one who said thank you.", color:"#FFE0E8",
+    stories:["children","feeding","four-friends","zacchaeus","bartimaeus","ten-lepers"] }
 ];
 /* The path order on screen: a path holding the seasonal story comes first while in season. */
 function pathOrder() {

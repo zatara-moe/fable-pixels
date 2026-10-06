@@ -11,6 +11,124 @@
 
 No build step and no new services. Everything still runs as plain static files.
 
+## Newest: Spanish editorial review (Oct 6, 2026, evening)
+
+A Mexican American editorial pass on all the Spanish:
+- **Bible stories are “historias,” never “cuentos”** (which means fairy tales). Switches read “Historias en: English | Español” and “Idioma de las historias.” “Cuentos” is kept only for the storybook worlds, which makes the line between the two clear.
+- **“Juegos,” not “rompecabezas”** (in Mexico that means a jigsaw): Juegos bíblicos, Juegos de cuentos, Siguiente juego.
+- **“Medallas,” not “insignias,”** for badges, on kids' and grown-ups' screens.
+- **The Lord's Prayer** uses the words Mexican Catholic and Lutheran families pray: “Perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden.”
+- **The First Christmas:** Jesus is wrapped “en mantas” (not “telas”, and not “pañales”, which kids hear as diapers), and the trip to Bethlehem is “unas noventa millas”.
+- **“Señor,”** not “SEÑOR” in capitals.
+- **The Palm Sunday title** is “El rey montado en un burro” (“burrito” in a title reads as the food).
+- **Epiphany on Home** is “Historia del Bautismo de Jesús” (Día de Reyes is the Magi, Jan 6).
+- **Gender-neutral praise** (“¡Lo hiciste sin ayuda!”).
+- The glossary is in `es/kids/STYLE-KIDS.md`, so new stories follow it.
+
+## Newest: the whole kids' side in Spanish (Oct 6, 2026, late afternoon)
+
+With **Story language: Español**, everything a child sees is Spanish:
+- **Every kids' page:** Home, Stories (shelves, Bible timeline, feelings, ways of knowing), Paths, Puzzles and Me, plus the tab bar.
+- **The Bible puzzles:**
+  - I Spy asks “Busca la oveja.” / “Busca a Jonás.”
+  - Put it in order, Build a scene (Spanish sticker names), Who said it? and Pixel painter are all in Spanish.
+  - The Bible word search and crossword use a Spanish word list (JONAS, ARCA, PALOMA…) with Spanish clues.
+- **Home has a “Cuentos en: English | Español” switch** under the title, so a child can find it without a grown-up.
+- **The storybook worlds stay English** (Pooh, Alice, Oz, Sherlock, Aesop are English classics). Their labels are Spanish (“Mundos de cuentos”).
+- **Stays English:** the grown-up parts (grown-ups corner, the cards for parents, footer), which follow their own language setting.
+- How it's built:
+  - `es-kids/all.js` loads on the kids' pages and carries every story's Spanish; `es-kids/core.js` plus one story file load on a story page.
+  - Interface text: `es/kids/kid_ui.py` and `es/kids/hub-es.json`. Run `python3 tools/make_es_kids.py` after edits.
+- Tested:
+  - Every kids' page and puzzle in Spanish, with no English left except the storybook worlds.
+  - All 40 stories play to the end in both languages.
+  - The Spanish pages pass the same accessibility check.
+
+## Newest: the stories in Spanish for kids (Oct 6, 2026, afternoon)
+
+- **All 40 stories can be played in Spanish:** every line, choice, “In the Bible” reveal, way of knowing, picture name, badge and button. Read-aloud uses the device's Spanish voice (Latin American first) with the same word-by-word highlighting.
+- **Two ways to switch:**
+  - **English | Español** on every story's first screen, for kids who play in Spanish and for reading together with a grandparent.
+  - **Story language (for kids)** in the grown-ups corner settings.
+- It's separate from **Language for grown-ups**. A child can play in Spanish while the parent reads notes in English, or the other way round.
+- **What stays English for now:**
+  - The older-kids (10–12) wording.
+  - The Home, Stories, Paths, Puzzles and Me pages. On a story page, the top bar and titles are Spanish.
+- The “before you start” fold says the Spanish is in review.
+- How it's built:
+  - `es-kids/<story>.js` (one per story, loaded only when Spanish is chosen) plus `es-kids/core.js` (the kids' interface words, badge and path names, other stories' titles). Both are in the offline download.
+  - To edit the text, change `es/kids/es-1..5.json` or `es/kids/kid_ui.py`, then run `python3 tools/make_es_kids.py`.
+- Tested: all 40 play to the end in Spanish with no errors and no English left on the kids' screens; English is unchanged.
+
+## Newest: gap review fixes (Oct 6, 2026, noon)
+
+- **Who said it? could give the wrong answer.** It matched speakers by picture, and some pictures are shared: the soft light is Jesus in one story and an angel in another; one group picture is Joseph’s brothers and also the four friends. An angel’s words could be credited to Jesus. Now each speaker is their own answer, and the three faces in a round never share a picture.
+- **Every story is on a path.** Five stories weren't on any path. Now:
+  - Baptism joins Christmas (now three stories, ending with the day God called Jesus “my Son”).
+  - Paul and Silas joins Brave hearts.
+  - Lazarus joins Big feelings.
+  - Feeding the 5,000 joins Everyone belongs.
+  - A new **Out of Egypt** path holds Moses, the Red Sea and the Ten Commandments. That makes twelve paths.
+- **The church year on Home.** Besides Christmas and Easter, Home now features:
+  - **Thanksgiving:** The One Who Came Back (ten lepers), the week of U.S. Thanksgiving
+  - **Epiphany:** The Voice at the River, Jan 7–14
+  - **Palm Sunday:** The King on a Donkey, the days before Palm Sunday
+  - **Pentecost:** Wind and Fire, the week around Pentecost
+
+  Dates are worked out each year.
+- **Calm notes for the first three stories.** The Good Samaritan, The Lost Sheep and The Son Who Came Home now have the same grown-up “what we left out” note as the other 37, in English and Spanish.
+- **For churches, classrooms and families** (About): what you're free to do (home, Sunday school, classroom, big screen, print the cards, share links) and what not to do (sell it, put it behind a login, copy the stories elsewhere).
+- **“Spot a mistake? Tell us”** at the end of every story (in the grown-ups fold) opens an email with the story's name. That keeps the promise to fix errors within a week.
+- Accessibility: the faded “not yet” ways of knowing on Me now pass contrast, and the word search's crossword link is a button that keeps the same world. Every key page now passes an automated WCAG 2 AA check.
+
+## Newest: the two-room design across the site (Oct 6, 2026, late morning)
+
+The gold/teal split from the Puzzles tab now runs everywhere Bible content and storybook worlds meet:
+- **Home:** a new **Puzzles** section after Paths with two doors: **Bible puzzles** (gold) and **Storybook worlds** (teal, “Not Bible stories, just for fun”). The storybook worlds now have a front door on Home. The story shelf also no longer repeats the two stories already shown at the top.
+- **Passport:** the same sticky switch: **Bible stamps** (the 40 story stamps and the Bible word-puzzle stamp) and **Storybook stamps** (one per book, in the teal room). `passport.html#storybook` opens the second room.
+- **Me:** the nine counters became four (stories, badges, paths, ways of knowing). Puzzles get two doors: a gold Bible puzzles card with your puzzle counts and a teal Storybook worlds card with “X of 5 storybook stamps.” On a first visit, instead of a wall of zeros: “Nothing here yet. That’s how every collection starts!” with a button to play the first story.
+- **End of every story:** “Play with this story” offers Put it in order, I Spy and Build a scene, plus “More Bible puzzles.” The choice recap reads naturally (“When you live in the garden: Taste the fruit”).
+- The room switch is now one shared piece (`FP.rooms` in `app.js`), so any page can use it.
+
+## Newest: the Puzzles tab has two rooms (Oct 6, 2026, morning)
+
+- **A sticky switch under the top bar: “Bible puzzles | Storybook worlds.”** It stays in view while you scroll, so the storybook worlds are never hidden and never mixed in.
+  - Gold room: the Bible puzzles.
+  - Teal room: the storybook worlds, with its own background, a welcome panel (“Characters from classic books… These aren’t Bible stories”), the five book cards and their own stamps.
+- **The Bible room ends with a door to the other room,** “Visit the Storybook worlds,” showing the five characters. Anyone who scrolls the Bible room finds it.
+- **Each room has its own stamps:** Bible room shows stories finished (out of 40) and the Bible word-puzzle stamp; Storybook room shows one stamp per book.
+- **Links land in the right room.** `games.html#storybook` opens the storybook room. Inside a word search or crossword, the back link reads “← Bible puzzles” or “← Storybook worlds.”
+- **If a grown-up turns the storybook worlds off,** the tab stays visible, and the room says a grown-up closed it and where to turn it back on. The setting is now called “Storybook worlds.”
+
+## Newest: Bible puzzles and Storybook puzzles, kept apart (Oct 6, 2026)
+
+**The rule:** every puzzle is either a **Bible puzzle** (gold, with the dove: made from the 40 stories) or a **Storybook puzzle** (teal, with a book: from classic public-domain books). They never share a shelf.
+
+- **Puzzles tab, top to bottom:**
+  - “For the story you played”: Put it in order, I Spy and Build a scene for the last story. On a first visit it's In the Beginning, with a “Play the story” button.
+  - **Bible puzzles**: Make, then Look and listen, then Words. Every card has an age chip (Ages 4+, 5+, 6+, 8+).
+  - The stamp passport.
+  - **Storybook puzzles** last, in their own teal panel headed “Not Bible stories.” Each card shows the book and author (*From The Wonderful Wizard of Oz by L. Frank Baum (1900)*), an age chip, and Word search and Crossword buttons.
+- Removed the old duplicates: “Who’s playing today?” (that's on Me), the extra “Bible puzzles” banner, and “Two ways to play.”
+- **Inside a word search or crossword**, a label says which kind it is: “Bible puzzle” or “Storybook puzzle · not a Bible story,” with the book's source. The world picker lists Bible Stories first, then a “Storybook puzzles” divider.
+- **Passport:** Bible story stamps first, then puzzle stamps, with storybook worlds tagged “Storybook.”
+- **Grown-ups corner → Settings → “Storybook puzzles” (On/Off).** Off hides every storybook world everywhere, and old links fall back to Bible Stories. About explains the two kinds.
+- **I Spy asks for things a 4-year-old can picture.** Long story phrases (“People others left out”) are skipped in favor of simple targets (“the crowd,” “the sheep”), and moods or times (“calm,” “morning”) are never asked. “Give me a hint” now also shows a small picture of what to find.
+- **Content edits:**
+  - Bible word list sticks to our 40 stories and the Bible's own words: “a big fish,” not a whale; Moses “led God’s people out of Egypt.” Every word has a clue.
+  - Classic-book clues are gentler for young kids: no “Off with their heads,” no pipe-smoking, no Moriarty or suspects. The Wizard is “an ordinary man,” as in the book.
+  - Sherlock Holmes is marked Ages 9+.
+- **Noah’s big boat** in Pixel painter is hand-drawn now: roof, cabin with windows, hull and water. Pixel painter also keeps names capitalized (“Paint Noah’s big boat!”).
+
+## Newest: Puzzles tab review (Oct 6, 2026)
+
+- **Word search and Crossword open on Bible Stories** (they opened on Winnie the Pooh). The classic-book worlds are still one tap away, and Bible Stories comes first in every world list, including the passport.
+- **Crossword fits a phone screen:** the squares shrink so the whole grid shows (the right edge used to be cut off).
+- **The Wizard of Oz world sticks to Baum’s 1900 book:** “The Yellow Brick Road,” the Cowardly Lion as its picture, silver shoes. The rainbow song and ruby slippers come from the 1939 film, which is still under copyright.
+- **Gentler wrong-answer messages:** “Close!” is gone from Who said it? and I Spy, since a wrong pick often wasn’t close. Now it says “Good guess! Who else was in that story?” and “Nice try! Look again.”
+- **Build a scene puts the story’s own picture first** (the sheep for The Lost Sheep, not the teacher).
+- “Puzzles” replaces “Play” in every top bar and back link. “Color” spelled the American way in Pixel painter.
+
 ## Newest: first-time parent fixes (Oct 6, 2026)
 
 - **A lock button in Home's top bar** opens the press-and-hold gate straight to “New here? Three steps.” Parents no longer have to scroll to the bottom of Home to find the grown-ups corner.

@@ -42,7 +42,7 @@
       <a class="tb-link" href="index.html">Home</a>
       <a class="tb-link" href="paths.html">Paths</a>
       <a class="tb-link" href="stories.html">Stories</a>
-      <a class="tb-link" href="games.html">Play</a>
+      <a class="tb-link" href="games.html">Puzzles</a>
       <a class="tb-link" href="me.html">Me</a>
     </nav>
   </div>
@@ -51,6 +51,7 @@
 <main class="k-wrap">
   <div class="lib-tools"><div class="who" id="who"></div><button class="pill dark" data-gate><img src="img/3d/lock.png" alt=""><span>Grown-ups</span></button></div>
   <div class="hub-head"><img src="img/3d/star.png" alt=""><div><h1 id="meTitle">Me</h1><p>Everything you’ve found so far. It’s saved on this device only.</p></div></div>
+  <div class="me-start" id="meStart" hidden></div>
   <div class="me-stats" id="stats"></div>
 
   <div id="meNext"></div>
@@ -66,8 +67,8 @@
   <div class="sec-head"><h2>Ways of knowing you’ve used</h2><a class="more" href="ways.html">All 8 ways</a></div>
   <div class="lens-used" id="lensUsed"></div>
 
-  <div class="sec-head"><h2>Puzzle passport</h2></div>
-  <a class="path-card" style="--pc:#F5ECDA;max-width:560px" href="passport.html"><span class="top"><img src="img/3d/puzzle.png" alt=""><span class="n">My puzzle passport</span></span><span class="b">Stamps from word searches and crosswords.</span></a>
+  <div class="sec-head"><h2>Puzzles</h2><a class="more" href="games.html">All puzzles</a></div>
+  <div class="me-doors" id="meDoors"></div>
 
   <section class="me-about no-print" aria-labelledby="meAboutTitle">
     <h2 id="meAboutTitle" style="font-size:18px;margin:0 0 6px">About Fable Pixels</h2>
@@ -127,11 +128,22 @@
       '<div class="me-stat"><b>' + badges + '</b><span>badges</span></div>' +
       '<div class="me-stat"><b>' + pathsDone.length + '</b><span>of ' + PATHS.length + ' paths</span></div>' +
       '<div class="me-stat"><b>' + Object.keys(used).length + '</b><span>of 8 ways to know</span></div>' +
-      '<div class="me-stat"><b>' + ordered + '</b><span>put in order</span></div>' +
-      '<div class="me-stat"><b>' + found + '</b><span>I Spy stories</span></div>' +
-      '<div class="me-stat"><b>' + built + '</b><span>scenes built</span></div>' +
-      '<div class="me-stat"><b>' + painted + '</b><span>pixel pictures</span></div>' +
-      '<div class="me-stat"><b>' + voices + '</b><span>voices you know</span></div>';
+      '';
+    /* first visit: one friendly start instead of a wall of zeros */
+    var fresh = !Object.keys(all).length && !(ordered + found + built + painted + voices);
+    document.getElementById("stats").style.display = fresh ? "none" : "";
+    var ms = document.getElementById("meStart"); ms.hidden = !fresh;
+    if (fresh) { var F = STORIES[(PATHS.filter(function (P) { return P.id === "start-here"; })[0] || { stories: [STORY_ORDER[0]] }).stories[0]];
+      ms.innerHTML = '<img src="' + F.art + '" alt=""><div><b>Nothing here yet. That’s how every collection starts!</b><span>Play your first story. Your badges and stamps will show up right here.</span></div><a class="btn-main btn-sun" href="' + F.page + '">Play ' + esc(F.title) + '</a>'; }
+    /* puzzles: two doors, the same two rooms as the Puzzles tab */
+    var bookN = 0, booksOn = FP.settings().books !== false;
+    try { var PP = JSON.parse(localStorage.getItem("fp_passport") || "{}"), rk = "r" + r.active;
+      ["pooh", "alice", "oz", "sherlock", "aesop"].forEach(function (k) { var a = (PP[rk] || {})[k] || (r.active === 0 ? PP[k] : null); if (a && (a["word-search"] || a["crossword"])) bookN++; }); } catch (e) {}
+    document.getElementById("meDoors").innerHTML =
+      '<a class="me-door bible" href="passport.html"><span class="kind-badge"><img src="img/3d/dove.png" alt="">Bible puzzles</span>' +
+        '<span class="md-n">' + ordered + ' put in order · ' + found + ' I Spy · ' + built + ' scenes · ' + painted + ' pictures · ' + voices + ' voices</span><span class="md-go">Bible stamps ›</span></a>' +
+      '<a class="me-door book" href="passport.html#storybook"><span class="kind-badge"><img src="img/3d/book.png" alt="">Storybook worlds</span>' +
+        '<span class="md-n">' + (booksOn ? bookN + ' of 5 storybook stamps' : 'Closed on this device by a grown-up') + '</span><span class="md-go">Storybook stamps ›</span></a>';
     /* Your next passport: after 10 stories or 2 paths, once per player until "Not now" */
     var nx = document.getElementById("meNext"), earned = done.length >= 10 || pathsDone.length >= 2;
     nx.innerHTML = (earned && typeof FP_HANDOFF !== "undefined" && !FP_HANDOFF.mine()["me-milestone"])
@@ -154,7 +166,7 @@
     }).join("");
     document.getElementById("lensUsed").innerHTML = LENS_ORDER.map(function (k) {
       var L = LENSES[k];
-      return '<span style="--ls:' + (used[k] ? L.soft : '#F4F2F6') + ';opacity:' + (used[k] ? 1 : .55) + '"><img src="' + L.img + '" alt="">' + esc(L.kid) + (used[k] ? '' : ' (not yet)') + '</span>';
+      return '<span style="--ls:' + (used[k] ? L.soft : '#F4F2F6') + (used[k] ? '' : ';color:#5E5670;border:1px dashed #D9D2E6') + '"><img src="' + L.img + '" alt=""' + (used[k] ? '' : ' style="opacity:.45"') + '>' + esc(L.kid) + (used[k] ? '' : ' (not yet)') + '</span>';
     }).join("");
   }
   function renderAll() { renderWho(renderAll); render(); }

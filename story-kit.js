@@ -32,7 +32,7 @@
   FP.riderKey = function (idx) { return "r" + (typeof idx === "number" ? idx : FP.riders().active); };
 
   /* ---------- settings (set by grown-ups, used everywhere) ---------- */
-  var DEFAULTS = { read: true, wide: false, calm: false, refs: true, stop: 0, older: false, sound: true, together: false, night: "off", lang: "en" };
+  var DEFAULTS = { read: true, wide: false, calm: false, refs: true, stop: 0, older: false, sound: true, together: false, night: "off", lang: "en", books: true, kidlang: "en" };
   FP.settings = function () {
     var s = read("fp_settings", {}), out = {};
     for (var k in DEFAULTS) out[k] = (s && k in s) ? s[k] : DEFAULTS[k];
@@ -79,6 +79,45 @@
   if (FP.lang() === "es" && document.readyState === "loading") {
     try { document.write('<script src="es.js"><\/script>'); } catch (e) {}
   }
+  /* the kids' story language (separate from the grown-ups' one): on a story page,
+     Spanish loads the shared kids' words and that story's Spanish text */
+  FP.kidLang = function () { return FP.settings().kidlang === "es" ? "es" : "en"; };
+  FP.K = FP.K || function (s) { return s; };
+  FP.setKidLang = function (l) { FP.setSetting("kidlang", l === "es" ? "es" : "en"); location.reload(); };
+  var GROWN_PAGE = /(^|\/)(grown-ups|privacy|about)\.html$/.test(location.pathname);
+  if (FP.kidLang() === "es" && document.readyState === "loading" && !GROWN_PAGE) {
+    try {
+      if (typeof window.FP_STORY === "string" && /^[a-z0-9-]+$/.test(window.FP_STORY)) document.write('<script src="es-kids/core.js"><\/script><script src="es-kids/' + window.FP_STORY + '.js"><\/script>');
+      else document.write('<script src="es-kids/all.js"><\/script>');
+    } catch (e) {}
+  }
+
+
+  /* ---------- plain names for pictures ----------
+     The shortest name any story gives a picture (usually the plain noun: "Sheep", "Crowd"),
+     with a few fixed ones. Used by Build a scene and I Spy. */
+  var NAME_BY_IMG = null;
+  var GENERIC = null;
+  /* generic: only the fixed object names (sheep, boat, crowd), never a person's name borrowed from another story */
+  FP.plainName = function (img, fallback, generic) {
+    if (generic) { FP.plainName("", ""); return GENERIC[img] || fallback; }
+    if (!NAME_BY_IMG) {
+      NAME_BY_IMG = {};
+      var FIXED = { houses: "Town", sun: "Sun", moon: "Moon", star: "Star", sparkles: "Sparkles", rain: "Rain", storm: "Storm", mountain: "Hills", city: "City", tree: "Tree", wood: "Wood", hammer: "Hammer", bread: "Bread", boat: "Boat", ark: "Ark", fish: "Fish", whale: "Big fish", fire: "Fire", rainbow: "Rainbow", heart: "Heart", dove: "Pip", bird: "Bird", ewe: "Sheep", lion: "Lion", camel: "Camel", donkey: "Donkey", pig: "Pigs", cow: "Cow", coin: "Coin", crown: "Crown", ring: "Ring", scroll: "Scroll", book: "Book", door: "Door", window: "Window", home: "Home", hut: "Hut", hotel: "Inn", manger: "Manger", cross: "Cross", palm: "Palm", seed: "Seed", seedling: "Sprout", plant: "Plant", leaf: "Leaf", rock: "Rock", desert: "Desert", bush: "Bush", staff: "Staff", sandal: "Sandal", cup: "Cup", gift: "Gift", party: "Party", wave: "Waves", droplet: "Water", traveler: "Traveler", hourglass: "Hourglass", giraffe: "Giraffes", elephant: "Elephants", zebra: "Zebras", beetle: "Beetles", amphora: "Jar", robe: "Robe", royalrobe: "Royal robe", officials: "Officials", elders: "Elders", hamanangry: "Angry Haman", jonahgrump: "Grumpy Jonah", jonahsleep: "Sleeping Jonah", elijahsleep: "Sleeping Elijah", farmersleep: "Sleeping farmer", josephtears: "Sad Joseph", sonsad: "Sad son", brotherangry: "Angry brother", hugface: "Hug", hearthands: "Kind hands", glow: "Light", speech: "Words", thought: "Thought", bulb: "Idea" };
+      var up = function (n) { return n.charAt(0).toUpperCase() + n.slice(1); };
+      var short = function (n) { return n.replace(/^You, (the )?/, "").split(/[,(]/)[0].replace(/^(A|An|The) /, "").trim(); };
+      if (typeof STORIES !== "undefined") Object.keys(STORIES).forEach(function (id) { (STORIES[id].scenes || []).forEach(function (sc) { (sc.props || []).forEach(function (p) {
+        if (/^You[,.]/.test(p.name)) return;
+        var n = up(short(p.name)); if (!NAME_BY_IMG[p.img] || n.length < NAME_BY_IMG[p.img].length) NAME_BY_IMG[p.img] = n;
+      }); }); });
+      FIXED.crowd = "Crowd"; FIXED.ewe = "Sheep"; FIXED.lamb = "Lamb"; FIXED.ship = "Ship"; FIXED.wheat = "Wheat"; FIXED.grain = "Grain"; FIXED.tent = "Tent"; FIXED.well = "Well";
+      GENERIC = {};
+      Object.keys(FIXED).forEach(function (k) { NAME_BY_IMG["img/3d/" + k + ".png"] = FIXED[k]; GENERIC["img/3d/" + k + ".png"] = FIXED[k]; });
+      /* Spanish for kids: the same plain names, in Spanish */
+      if (FP.KS && FP.plainNameES) Object.keys(FP.plainNameES).forEach(function (img) { NAME_BY_IMG[img] = FP.plainNameES[img]; GENERIC[img] = FP.plainNameES[img]; });
+    }
+    return NAME_BY_IMG[img] || fallback;
+  };
 
   /* ---------- this week's story (picked by a grown-up, or set by a shared link) ----------
      Stored as fp_week {id, at}. Lasts 8 days, then Home goes back to its own pick. */
@@ -216,6 +255,13 @@
   FP.wordsHTML = function (text) {
     return String(text).split(" ").map(function (w) { return '<span class="w">' + FP.esc(w) + "</span>"; }).join(" ");
   };
+  /* a Spanish voice when the story is in Spanish (Latin American first, then any) */
+  function spanishVoice() {
+    try {
+      var vs = window.speechSynthesis.getVoices() || [];
+      return vs.filter(function (v) { return /^es[-_](US|MX|419)/i.test(v.lang); })[0] || vs.filter(function (v) { return /^es/i.test(v.lang); })[0] || null;
+    } catch (e) { return null; }
+  }
   FP.speak = function (items, done) {
     FP.hush();
     if (!FP.canSpeak()) { if (done) done(); return; }
@@ -236,6 +282,7 @@
       try {
         var u = new SpeechSynthesisUtterance(it.text);
         u.rate = 0.9;
+        if (FP.speakLang) { u.lang = FP.speakLang; var v = spanishVoice(); if (v) u.voice = v; }
         u.onboundary = function (e) {
           if (my !== token || (e.name && e.name !== "word")) return;
           var idx = 0;

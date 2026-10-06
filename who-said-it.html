@@ -85,7 +85,7 @@ html.fp-calm .ws-face.no img,html.fp-calm .ws-face.yes img{animation:none}
       <a class="tb-link" href="index.html">Home</a>
       <a class="tb-link" href="paths.html">Paths</a>
       <a class="tb-link" href="stories.html">Stories</a>
-      <a class="tb-link" href="games.html">Play</a>
+      <a class="tb-link" href="games.html">Puzzles</a>
       <a class="tb-link" href="me.html">Me</a>
     </nav>
   </div>
@@ -111,7 +111,7 @@ html.fp-calm .ws-face.no img,html.fp-calm .ws-face.yes img{animation:none}
   var view = document.getElementById("wsView");
   var PIP = "img/3d/dove.png", ROUNDS = 8;
   var CHEERS = ["Yes! That’s right.", "You know that voice!", "Exactly.", "Good listening!", "That’s the one!"];
-  var NUDGES = ["Not quite. Listen again…", "Hmm, try another.", "Close! Who else was there?"];
+  var NUDGES = ["Not that one. Listen again…", "Hmm, try another.", "Good guess! Who else was in that story?"];
   var m = /[?&]s=([a-z0-9-]+)/.exec(location.search), only = m && STORIES[m[1]] ? m[1] : null;
 
   function calm() { try { return !!FP.settings().calm; } catch (e) { return false; } }
@@ -125,8 +125,9 @@ html.fp-calm .ws-face.no img,html.fp-calm .ws-face.yes img{animation:none}
     var S = STORIES[id];
     S.scenes.forEach(function (sc) {
       if (!sc.speaker || sc.speaker.name === "Pip" || !sc.line || sc.line.length < 12) return;
-      var key = sc.speaker.img, name = cap(shortName(sc.speaker.name));
-      if (!CAST[key]) { CAST[key] = { img: key, name: name, stories: {} }; castList.push(CAST[key]); }
+      /* one entry per speaker, not per picture: the same picture can be Jesus in one story and an angel in another */
+      var name = cap(shortName(sc.speaker.name)), key = sc.speaker.img + "|" + name;
+      if (!CAST[key]) { CAST[key] = { key: key, img: sc.speaker.img, name: name, stories: {} }; castList.push(CAST[key]); }
       CAST[key].stories[id] = 1;
       LINES.push({ story: id, title: S.title, line: sc.line, who: key, name: name });
     });
@@ -144,10 +145,13 @@ html.fp-calm .ws-face.no img,html.fp-calm .ws-face.yes img{animation:none}
   }
   function facesFor(L) {
     /* the real speaker plus two others: from the same story first (that's the fun part), then anyone */
-    var same = castList.filter(function (c) { return c.img !== L.who && c.stories[L.story]; });
-    var others = castList.filter(function (c) { return c.img !== L.who && !c.stories[L.story]; });
-    var picks = shuffle(same).slice(0, 2); if (picks.length < 2) picks = picks.concat(shuffle(others).slice(0, 2 - picks.length));
-    return shuffle(picks.concat([CAST[L.who]]));
+    /* never two faces with the same picture, so the right answer is always clear */
+    var me = CAST[L.who], seen = {}; seen[me.img] = 1;
+    function fresh(c) { if (seen[c.img]) return false; seen[c.img] = 1; return true; }
+    var same = shuffle(castList.filter(function (c) { return c.key !== L.who && c.stories[L.story]; })).filter(fresh);
+    var others = shuffle(castList.filter(function (c) { return c.key !== L.who && !c.stories[L.story]; })).filter(fresh);
+    var picks = same.slice(0, 2); if (picks.length < 2) picks = picks.concat(others.slice(0, 2 - picks.length));
+    return shuffle(picks.concat([me]));
   }
 
   function render() {
@@ -157,12 +161,12 @@ html.fp-calm .ws-face.no img,html.fp-calm .ws-face.yes img{animation:none}
       var L = rounds[r], faces = facesFor(L); missed = false;
       var dots = rounds.map(function (_, k) { return '<span class="' + (k < r ? 'done' : k === r ? 'now' : '') + '"></span>'; }).join("");
       view.innerHTML =
-        '<div class="ws-top">' + (only ? '<a class="back" href="who-said-it.html">← All stories</a>' : '<a class="back" href="games.html">← Play</a>') + '<span class="spacer"></span>' +
+        '<div class="ws-top">' + (only ? '<a class="back" href="who-said-it.html">← All stories</a>' : '<a class="back" href="games.html">← Puzzles</a>') + '<span class="spacer"></span>' +
           '<div class="ws-dots" aria-label="Line ' + (r + 1) + ' of ' + rounds.length + '">' + dots + '<span class="ws-count">' + (r + 1) + ' of ' + rounds.length + '</span></div></div>' +
         '<div class="ws-bubble k-rise"><div class="ws-line" id="wsLine">' + L.line.split(" ").map(function (w) { return '<span class="w">' + esc(w) + '</span>'; }).join(" ") + '</div>' +
           '<span class="ws-from">From ' + esc(L.title) + '</span><button class="round" id="hearBtn" aria-label="Hear it">' + FP.ICON_SPEAK + '</button></div>' +
-        '<div class="ws-who" id="wsWho"><span class="mystery"><i>?</i><img src="' + L.who + '" alt=""></span><span class="ws-q">Who said it?</span></div>' +
-        '<div class="ws-faces" id="wsFaces">' + faces.map(function (c) { return '<button class="ws-face" data-who="' + c.img + '"><img src="' + c.img + '" alt="">' + esc(c.name) + '</button>'; }).join("") + '</div>' +
+        '<div class="ws-who" id="wsWho"><span class="mystery"><i>?</i><img src="' + CAST[L.who].img + '" alt=""></span><span class="ws-q">Who said it?</span></div>' +
+        '<div class="ws-faces" id="wsFaces">' + faces.map(function (c) { return '<button class="ws-face" data-who="' + esc(c.key) + '"><img src="' + c.img + '" alt="">' + esc(c.name) + '</button>'; }).join("") + '</div>' +
         '<div id="wsMsg"></div>' +
         '<div class="cover-btns" style="margin-top:14px"><button class="btn-soft" id="hintBtn">Give me a hint</button></div>';
       var say = function () { FP.speak([{ text: L.line, el: document.getElementById("wsLine") }]); };
@@ -180,7 +184,7 @@ html.fp-calm .ws-face.no img,html.fp-calm .ws-face.yes img{animation:none}
           document.getElementById("wsWho").classList.add("shown");
           /* a stamp for the story when the voice was known first time, with no hint */
           if (!missed && typeof fpStamp === "function") fpStamp("who:" + L.story, "who-said-it");
-          if (!met.some(function (c) { return c.img === L.who; })) met.push(CAST[L.who]);
+          if (!met.some(function (c) { return c.key === L.who; })) met.push(CAST[L.who]);
           msg(pick(CHEERS) + " It was " + L.name + ".", "win");
           FP.say(pick(CHEERS) + " It was " + L.name + ".");
           setTimeout(function () { busy = false; r++; if (r < rounds.length) draw(); else finish(); }, calm() ? 1400 : 1900);

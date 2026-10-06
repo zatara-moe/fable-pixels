@@ -91,7 +91,7 @@
       <a class="tb-link" href="index.html">Home</a>
       <a class="tb-link" href="paths.html">Paths</a>
       <a class="tb-link" href="stories.html">Stories</a>
-      <a class="tb-link" href="games.html">Play</a>
+      <a class="tb-link" href="games.html">Puzzles</a>
       <a class="tb-link" href="me.html">Me</a>
     </nav>
   </div>
@@ -133,21 +133,14 @@
   function savedFor(id) { var all = loadAll(); return (all[FP.riderKey()] || {})[id] || null; }
   function saveFor(id, data) { var all = loadAll(), rk = FP.riderKey(); all[rk] = all[rk] || {}; all[rk][id] = data; try { localStorage.setItem(KEY, JSON.stringify(all)); } catch (e) {} }
 
-  /* sticker names: the shortest name any story gives that picture (usually the plain noun), with a few fixed ones */
-  var FIXED = { houses: "Town", sun: "Sun", moon: "Moon", star: "Star", sparkles: "Sparkles", rain: "Rain", storm: "Storm", mountain: "Hills", city: "City", tree: "Tree", wood: "Wood", hammer: "Hammer", bread: "Bread", boat: "Boat", ark: "Ark", fish: "Fish", whale: "Big fish", fire: "Fire", rainbow: "Rainbow", heart: "Heart", dove: "Pip", bird: "Bird", ewe: "Sheep", lion: "Lion", camel: "Camel", donkey: "Donkey", pig: "Pigs", cow: "Cow", coin: "Coin", crown: "Crown", ring: "Ring", scroll: "Scroll", book: "Book", door: "Door", window: "Window", home: "Home", hut: "Hut", hotel: "Inn", manger: "Manger", cross: "Cross", palm: "Palm", seed: "Seed", seedling: "Sprout", plant: "Plant", leaf: "Leaf", rock: "Rock", desert: "Desert", bush: "Bush", staff: "Staff", sandal: "Sandal", cup: "Cup", gift: "Gift", party: "Party", wave: "Waves", droplet: "Water", traveler: "Traveler", hourglass: "Hourglass", giraffe: "Giraffes", elephant: "Elephants", zebra: "Zebras", beetle: "Beetles", amphora: "Jar", robe: "Robe", royalrobe: "Royal robe", officials: "Officials", elders: "Elders", hamanangry: "Angry Haman", jonahgrump: "Grumpy Jonah", jonahsleep: "Sleeping Jonah", elijahsleep: "Sleeping Elijah", farmersleep: "Sleeping farmer", josephtears: "Sad Joseph", sonsad: "Sad son", brotherangry: "Angry brother", hugface: "Hug", hearthands: "Kind hands", glow: "Light", speech: "Words", thought: "Thought", bulb: "Idea" };
-  var NAME_BY_IMG = (function () {
-    var best = {};
-    Object.keys(STORIES).forEach(function (id) { (STORIES[id].scenes || []).forEach(function (sc) { (sc.props || []).forEach(function (p) {
-      if (/^You[,.]/.test(p.name)) return;
-      var n = upperFirst(shortName(p.name)); if (!best[p.img] || n.length < best[p.img].length) best[p.img] = n;
-    }); }); });
-    Object.keys(FIXED).forEach(function (k) { best["img/3d/" + k + ".png"] = FIXED[k]; });
-    return best;
-  })();
-  function stickerName(img, fallback) { return NAME_BY_IMG[img] || fallback; }
+  /* sticker names come from FP.plainName (story-kit.js), shared with I Spy */
+  function stickerName(img, fallback) { return FP.plainName(img, fallback); }
   /* the cast of a story: every different picture in its scenes */
   function castOf(S) {
-    var seen = {}, out = [];
+    var seen = {}, out = [], lead = null;
+    /* the story's own picture (the sheep, the whale…) comes first */
+    (S.scenes || []).some(function (sc) { return (sc.props || []).some(function (p) { if (p.img === S.art) { lead = p; return true; } return false; }); });
+    if (lead) { seen[lead.img] = 1; out.push({ img: lead.img, name: stickerName(lead.img, upperFirst(shortName(lead.name))) }); }
     (S.scenes || []).forEach(function (sc) {
       (sc.props || []).forEach(function (p) { var n = stickerName(p.img, upperFirst(shortName(p.name))); if (!seen[p.img]) { seen[p.img] = 1; out.push({ img: p.img, name: n }); } });
       if (sc.speaker && sc.speaker.img && !seen[sc.speaker.img] && sc.speaker.name !== "Pip") { seen[sc.speaker.img] = 1; out.push({ img: sc.speaker.img, name: stickerName(sc.speaker.img, sc.speaker.name) }); }

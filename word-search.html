@@ -91,7 +91,7 @@
       <a class="tb-link" href="index.html">Home</a>
       <a class="tb-link" href="paths.html">Paths</a>
       <a class="tb-link" href="stories.html">Stories</a>
-      <a class="tb-link" href="games.html">Play</a>
+      <a class="tb-link" href="games.html">Puzzles</a>
       <a class="tb-link" href="me.html">Me</a>
     </nav>
   </div>
@@ -100,8 +100,10 @@
 <main class="col">
   <div class="puzzle-area">
     <div class="pa-head"><h1 class="pa-badge" style="margin:0">Word Search</h1><span class="pa-meta" id="paMeta"></span></div>
+    <a class="world-back" id="wBack" href="games.html"></a>
+    <span class="world-kind" id="wKind"></span>
     <div class="pa-world"><div class="pa-sil" id="paSil"></div><span class="pa-name" id="paName"></span></div>
-    <div class="pa-flavor" id="paFlavor"></div>
+    <div class="pa-flavor" id="paFlavor"></div><span class="world-src" id="wSrc"></span>
     <div class="diff-row">
       <span class="dl">Difficulty</span>
       <div class="seg" id="diffSeg"><button class="sb" data-diff="gentle">Gentle</button><button class="sb" data-diff="classic">Classic</button><button class="sb" data-diff="challenge">Challenge</button></div>
@@ -123,7 +125,7 @@
 
   <section class="worlds-section">
     <div class="ws-title">Pick a world</div>
-    <div class="ws-sub">Same game, different stories. <a href="crossword.html" style="color:var(--acc-deep)">Try the crossword &rarr;</a></div>
+    <div class="ws-sub">Bible Stories first. The storybook worlds come from classic books. <a class="pill-link" href="crossword.html" id="toXw" style="margin-top:6px">Try the crossword &rarr;</a></div>
     <div class="worlds" id="worldGrid"></div>
   </section>
 
@@ -146,14 +148,16 @@ function generate(wk,dk,num){var cfg=DIFF[dk],R=cfg.size,C=cfg.size,rnd=mulberry
 
 var fxC=document.getElementById("fx"),field=ParticleField(fxC);
 var params=new URLSearchParams(location.search);
-var world=(params.get("world")&&WORLDS[params.get("world")])?params.get("world"):"pooh";
+var world=fpWorldOk(params.get("world"))?params.get("world"):"bible";
 var diff="gentle",fm=0.54,counters={};
-try{var sv=JSON.parse(localStorage.getItem("fp_ws")||"{}");if(sv.d&&DIFF[sv.d])diff=sv.d;if(sv.f)fm=sv.f;if(sv.c)counters=sv.c;if(!params.get("world")&&sv.w&&WORLDS[sv.w])world=sv.w}catch(e){}
+try{var sv=JSON.parse(localStorage.getItem("fp_ws")||"{}");if(sv.d&&DIFF[sv.d])diff=sv.d;if(sv.f)fm=sv.f;if(sv.c)counters=sv.c;if(!params.get("world")&&fpWorldOk(sv.w))world=sv.w}catch(e){}
 function save(){try{localStorage.setItem("fp_ws",JSON.stringify({w:world,d:diff,f:fm,c:counters}))}catch(e){}}
 var puzzle=null,found=new Set(),pending=null,down=false,dragged=false,sel=[];
 var gridEl=document.getElementById("grid"),wordsEl=document.getElementById("words"),fillEl=document.getElementById("fill"),ptEl=document.getElementById("ptext"),doneEl=document.getElementById("done"),dlineEl=document.getElementById("dline"),flashEl=document.getElementById("wordFlash");
 
-function skin(){var w=WORLDS[world],s=document.documentElement.style;s.setProperty("--w-acc",w.acc);s.setProperty("--w-acc-deep",w.accDeep);s.setProperty("--w-acc-soft",w.accSoft);s.setProperty("--w-paper",w.paper);s.setProperty("--w-paper2",w.paper2);s.setProperty("--w-found",w.found);s.setProperty("--w-found-ink",w.foundInk);document.getElementById("paName").textContent=w.name;document.getElementById("paFlavor").textContent=w.flavor;document.getElementById("bkLabel").textContent=w.bankLabel;document.getElementById("paSil").textContent=w.motif;document.body.style.background=w.paper}
+function fpKind(w){var b=w.kind!=="book";var k=document.getElementById("wKind"),src=document.getElementById("wSrc");if(k){k.className="world-kind "+(b?"bible":"book");k.innerHTML=b?'<img src="img/3d/dove.png" alt="">Bible puzzle':'<img src="img/3d/book.png" alt="">Storybook puzzle · not a Bible story';}if(src)src.textContent=w.source||"";var bk=document.getElementById("wBack");if(bk){bk.href=b?"games.html":"games.html#storybook";bk.textContent=b?"← Bible puzzles":"← Storybook worlds";}}
+function fpGroup(el,key){if(key!=="bible"&&!el.querySelector(".ws-group")){var g=document.createElement("div");g.className="ws-group";g.innerHTML='<span class="kind-chip">Storybook puzzles</span> From classic children’s books. Not Bible stories.';el.appendChild(g);}}
+function skin(){var w=WORLDS[world],s=document.documentElement.style;s.setProperty("--w-acc",w.acc);s.setProperty("--w-acc-deep",w.accDeep);s.setProperty("--w-acc-soft",w.accSoft);s.setProperty("--w-paper",w.paper);s.setProperty("--w-paper2",w.paper2);s.setProperty("--w-found",w.found);s.setProperty("--w-found-ink",w.foundInk);document.getElementById("paName").textContent=w.name;document.getElementById("paFlavor").textContent=w.flavor;document.getElementById("bkLabel").textContent=w.bankLabel;document.getElementById("paSil").textContent=w.motif;document.body.style.background=w.paper;fpKind(w);var tx=document.getElementById("toXw");if(tx)tx.href="crossword.html?world="+world}
 function cellEl(c){return gridEl.querySelector('.cell[data-row="'+c.row+'"][data-col="'+c.col+'"]')}
 function lineCells(a,b){var dr=Math.sign(b.row-a.row),dc=Math.sign(b.col-a.col);if(dr===0&&dc===0)return[a];if(dr!==0&&dc!==0&&Math.abs(b.row-a.row)!==Math.abs(b.col-a.col))return null;var steps=Math.max(Math.abs(b.row-a.row),Math.abs(b.col-a.col)),out=[];for(var i=0;i<=steps;i++)out.push({row:a.row+i*dr,col:a.col+i*dc});return out}
 function paint(cells){gridEl.querySelectorAll(".cell.sel").forEach(function(c){c.classList.remove("sel")});for(var i=0;i<cells.length;i++){var el=cellEl(cells[i]);if(el)el.classList.add("sel")}}
@@ -181,7 +185,7 @@ document.getElementById("sizeSeg").addEventListener("click",function(e){var b=e.
 document.getElementById("newBtn").addEventListener("click",function(){counters[world]++;build()});
 document.getElementById("nextBtn").addEventListener("click",function(){counters[world]++;build();window.scrollTo({top:0,behavior:"smooth"})});
 document.getElementById("hintBtn").addEventListener("click",hint);
-function buildWorldCards(){var el=document.getElementById("worldGrid");el.innerHTML="";WKEYS.forEach(function(key){var w=WORLDS[key];var a=document.createElement("a");a.className="wc";a.href="word-search.html?world="+key;a.style.setProperty("--wc-accent",w.accent);a.innerHTML='<div class="wc-sil">'+w.motif+'</div><div class="wc-text"><div class="wc-name">'+w.name+'</div><div class="wc-tag">'+w.tag+'</div><div class="wc-flavor">'+w.flavor+'</div></div><span class="wc-arrow">\u203A</span>';a.addEventListener("click",function(e){e.preventDefault();world=key;counters[key]=counters[key]||1;skin();build();history.replaceState(null,"","word-search.html?world="+key);window.scrollTo({top:0,behavior:"smooth"})});el.appendChild(a)})}
+function buildWorldCards(){var el=document.getElementById("worldGrid");el.innerHTML="";WKEYS.forEach(function(key){fpGroup(el,key);var w=WORLDS[key];var a=document.createElement("a");a.className="wc";a.href="word-search.html?world="+key;a.style.setProperty("--wc-accent",w.accent);a.innerHTML='<div class="wc-sil">'+w.motif+'</div><div class="wc-text"><div class="wc-name">'+w.name+'</div><div class="wc-tag">'+w.tag+' · Ages '+(w.ages||6)+'+</div><div class="wc-flavor">'+w.flavor+'</div></div><span class="wc-arrow">\u203A</span>';a.addEventListener("click",function(e){e.preventDefault();world=key;counters[key]=counters[key]||1;skin();build();history.replaceState(null,"","word-search.html?world="+key);window.scrollTo({top:0,behavior:"smooth"})});el.appendChild(a)})}
 buildPixelBrand(document.getElementById("pxBrand"));
 setActive("diffSeg","diff",diff);setActive("sizeSeg","size",fm.toFixed(2));
 skin();buildWorldCards();build();

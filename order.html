@@ -42,7 +42,7 @@
       <a class="tb-link" href="index.html">Home</a>
       <a class="tb-link" href="paths.html">Paths</a>
       <a class="tb-link" href="stories.html">Stories</a>
-      <a class="tb-link" href="games.html">Play</a>
+      <a class="tb-link" href="games.html">Puzzles</a>
       <a class="tb-link" href="me.html">Me</a>
     </nav>
   </div>
@@ -153,8 +153,14 @@
       hintFor = null;
       if (!wrong) {
         if (typeof fpStamp === "function") fpStamp("order:" + sid, "order");
-        var msg = tries === 1 ? "You remembered the whole story, in order! " : "You did it! ";
-        msg += S.acts.map(function (a, k) { return (k === 0 ? "First " : (k === n - 1 ? "and finally " : "then ")) + a.name.replace(/^The /, "the "); }).join(", ") + ".";
+        var msg;
+        if (FP.KS) {
+          msg = tries === 1 ? "¡Recordaste toda la historia, en orden! " : "¡Lo lograste! ";
+          msg += S.acts.map(function (a, k) { return (k === 0 ? "Primero: " : (k === n - 1 ? "y al final: " : "luego: ")) + a.name; }).join(", ") + ".";
+        } else {
+          msg = tries === 1 ? "You remembered the whole story, in order! " : "You did it! ";
+          msg += S.acts.map(function (a, k) { return (k === 0 ? "First " : (k === n - 1 ? "and finally " : "then ")) + a.name.replace(/^The /, "the "); }).join(", ") + ".";
+        }
         draw(msg, "win"); FP.sfx("finish"); FP.say(msg);
       } else {
         var right = locked.filter(Boolean).length;

@@ -13,6 +13,9 @@
   /* Spanish for grown-ups (es.js): E holds this story's notes; kids' words stay English */
   var E = FP.esStory ? FP.esStory(ID) : null, T = FP.T || function (x) { return x; }, BK = FP.books || function (x) { return x; };
   function ref(r) { return E ? BK(r) : r; }
+  /* Spanish for kids (es-kids/*.js, merged into S before this runs): K translates the kids' interface */
+  var KS = !!S.esKids, K = FP.K || function (x) { return x; };
+  function kref(r) { return KS && FP.kidBooks ? FP.kidBooks(r) : r; }
   var N = S.scenes.length;
   var ICON = {
     home: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2A2140" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7 M5 10v10h14V10"/></svg>',
@@ -54,16 +57,24 @@
   function rolesOf() {
     var out = [];
     S.scenes.forEach(function (sc) {
-      if (!sc.pov || !/^Now YOU are /.test(sc.pov)) return;
-      var r = sc.pov.replace(/^Now YOU are /, "").replace(/!$/, "");
-      if (/ again$/.test(r) || out.indexOf(r) >= 0) return;
+      if (!sc.pov || !/^(Now YOU are |¡Ahora TÚ eres )/.test(sc.pov)) return;
+      var r = sc.pov.replace(/^Now YOU are /, "").replace(/^¡Ahora TÚ eres /, "").replace(/!$/, "");
+      if (/ again$/.test(r) || /^todavía /.test(r) || out.indexOf(r) >= 0) return;
       out.push(r);
     });
     return out;
   }
   function calmHelps() { return S.scenes.some(function (sc) { return sc.calmLine || (sc.props || []).some(function (p) { return p.calmHide; }); }); }
   function previewText() {
-    var r = rolesOf(), t = "Here’s what to expect. This story has " + N + " screens and takes about " + S.minutes + " minutes. ";
+    var r = rolesOf();
+    if (KS) {
+      var e = "Esto es lo que vas a encontrar. Esta historia tiene " + N + " pantallas y dura unos " + S.minutes + " minutos. ";
+      if (r.length) e += "Vas a ser " + r.join(", ") + ". ";
+      if (S.heads) e += "Aviso: " + S.heads + " ";
+      if (calmHelps()) e += "El modo tranquilo hace más suaves las partes que asustan.";
+      return e;
+    }
+    var t = "Here’s what to expect. This story has " + N + " screens and takes about " + S.minutes + " minutes. ";
     if (r.length) t += "You’ll get to be " + r.join(", ") + ". ";
     if (S.heads) t += "Heads up: " + S.heads + " ";
     if (calmHelps()) t += "Calm mode makes the scary parts gentler.";
@@ -82,7 +93,7 @@
   function calm() { return FP.settings().calm; }
   function scene() { return S.scenes[st.i]; }
   /* older-kids mode (ages 10–12): OLDER[id].scenes[i] can replace line / why / noticed */
-  function older() { return !!FP.settings().older && typeof OLDER !== "undefined" && !!OLDER[ID]; }
+  function older() { return !KS && !!FP.settings().older && typeof OLDER !== "undefined" && !!OLDER[ID]; }
   function oldOf(sc) { if (!older()) return {}; return OLDER[ID].scenes[S.scenes.indexOf(sc)] || {}; }
   function lineOf(sc) { var o = oldOf(sc); if (o.line) return o.line; return (calm() && sc.calmLine) ? sc.calmLine : sc.line; }
   function whyOf(sc) { return oldOf(sc).why || sc.why; }
@@ -136,11 +147,15 @@
           '<div class="meta-chips"><span>' + choices + ' choices</span><span>' + lenses + ' ways of looking</span><span>About ' + S.minutes + ' minutes</span><span>Every word read aloud</span></div>' +
           previewHTML() +
           '<div class="pip"><img src="' + PIP.img + '" alt="Pip the dove"><div><div class="who">Pip</div><div class="say" id="say-pip">' +
-            W(resume ? "Welcome back! Want to keep going where you left off?" : "Hi! I’m Pip. You choose what to do. Then we’ll see what really happened!") + '</div></div></div>' +
+            W(K(resume ? "Welcome back! Want to keep going where you left off?" : "Hi! I’m Pip. You choose what to do. Then we’ll see what really happened!")) + '</div></div></div>' +
           '<div class="set-row">' + toolsHTML() + '</div>' +
+          /* story language: for kids who play in Spanish, and for reading together with abuela */
+          '<div class="klang" role="group" aria-label="Story language / Idioma de las historias"><span class="klang-k">' + (KS ? 'Idioma de las historias' : 'Story language') + '</span>' +
+            '<button data-act="klang" data-l="en" lang="en" aria-pressed="' + !KS + '">English</button><button data-act="klang" data-l="es" lang="es" aria-pressed="' + KS + '">Español</button></div>' +
           /* the settings a parent cares about, gathered in one place before the story starts */
           '<details class="before"' + (st.bfOpen ? ' open' : '') + '><summary><img src="img/3d/lock.png" alt="">For grown-ups: before you start</summary><div class="bf-body">' +
-            (typeof OLDER !== "undefined" && OLDER[ID] ? bfRow("Version", s.older ? "Older kids (10–12): fuller wording" : "Younger kids (4–9): short and simple", "older", s.older ? "Switch to younger" : "Switch to older") : '') +
+            (KS ? '<p class="es-review" lang="es">Historia en español: traducción en revisión. La versión para niños mayores (10 a 12) está solo en inglés por ahora. ¿Algo no suena bien? hello@luthersworld.com</p>' : '') +
+            (!KS && typeof OLDER !== "undefined" && OLDER[ID] ? bfRow("Version", s.older ? "Older kids (10–12): fuller wording" : "Younger kids (4–9): short and simple", "older", s.older ? "Switch to younger" : "Switch to older") : '') +
             bfRow("Calm mode", s.calm ? "On: gentler words, no scary pictures, no motion" : "Off" + (calmHelps() ? ". This story has a scary part." : ""), "calm", s.calm ? "Turn off" : "Turn on") +
             bfRow("Reading together", s.together ? "On: the voice stays quiet and your question shows on every page" : "Off: the story reads itself aloud", "together", s.together ? "Turn off" : "Turn on") +
             bfRow("Break after", s.stop ? s.stop + (s.stop === 1 ? " story" : " stories") + ", then Pip suggests a rest" : "No limit", "stop-n", "Change") +
@@ -159,13 +174,13 @@
   function propsShown(sc) { var c = calm(); return (sc.props || []).filter(function (p) { return !(c && p.calmHide); }); }
   /* the page's one picture: who you are, else who is talking, else the biggest thing */
   function spotOf(sc) {
-    var ps = propsShown(sc), me = ps.filter(function (p) { return /^You[,.]/.test(p.name); })[0];
-    if (me) return { img: me.img, name: me.name.replace(/^You, /, "You, ") };
+    var ps = propsShown(sc), me = ps.filter(function (p) { return /^(You|Tú)[,.]/.test(p.name); })[0];
+    if (me) return { img: me.img, name: me.name };
     if (sc.speaker && sc.speaker.name !== "Pip") return { img: sc.speaker.img, name: sc.speaker.name };
     var big = ps.slice().sort(function (x, y) { return y.s - x.s; })[0];
     return big ? { img: big.img, name: big.name } : { img: S.art, name: S.title };
   }
-  function shortName(n) { return n.replace(/^You, (the )?/, "").split(/[,(]/)[0].replace(/^(A|An|The) /, "").trim(); }
+  function shortName(n) { return n.replace(/^(You|Tú), (the |el |la |los |las )?/, "").split(/[,(]/)[0].replace(/^(A|An|The|El|La|Los|Las|Un|Una|Unos|Unas) /, "").trim(); }
   /* names in the sentence become dotted, tappable words (they say who or what it is) */
   function lineHTML(sc) {
     var html = W(lineOf(sc)), used = {};
@@ -173,7 +188,7 @@
       if (calm() && p.calmHide) return;
       var words = shortName(p.name).split(" "), word = words[words.length - 1];
       if (!word || word.length < 3 || used[word.toLowerCase()]) return;
-      var re = new RegExp('<span class="w">([“"(]?)(' + word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ')([^<]*)</span>', "i");
+      var re = new RegExp('<span class="w">([“"(¡¿]?)(' + word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ')([^<]*)</span>', "i");
       if (!re.test(html)) return;
       used[word.toLowerCase()] = 1;
       html = html.replace(re, '<span class="w">$1<button class="tw" data-prop="' + k + '" aria-label="' + esc(p.name) + '">$2</button>$3</span>');
@@ -210,7 +225,7 @@
         h += '<div class="rd-lbody k-rise" style="--ls:' + L2.soft + ';--lc:' + L2.color + '">' +
           (older() ? '<div class="rd-lk">What it shows you</div>' : '') + '<p id="say-shows">' + W(lo.shows) + '</p>' +
           (older() ? '<div class="rd-lk">What it can miss</div><p class="m" id="say-misses">' + W(lo.misses) + '</p>'
-                   : '<p class="m" id="say-misses">' + W("But… " + lo.misses) + '</p>') + '</div>';
+                   : '<p class="m" id="say-misses">' + W(K("But… ") + lo.misses) + '</p>') + '</div>';
       }
       foot = seen.length ? '<button class="btn-main btn-sun" data-act="next">' + (st.i < N - 1 ? 'Next page' : 'The end') + ' <span aria-hidden="true">→</span></button>'
                          : '<span class="rd-wait">Pick a way to look</span>';
@@ -222,7 +237,7 @@
   function bibleRef() { return (typeof BIBLE_WORDS !== "undefined" && BIBLE_WORDS[ID] && BIBLE_WORDS[ID][String(st.i)]) || ""; }
   function minsLeft() {
     var m = Math.max(1, Math.round(S.minutes * (N - st.i) / N));
-    return st.i === N - 1 ? 'last page!' : 'about ' + m + ' min left';
+    return K(st.i === N - 1 ? 'last page!' : 'about ' + m + ' min left');
   }
   function renderPlay() {
     var sc = scene(), sp = sc.speaker || PIP, spot = spotOf(sc), act = S.acts[sc.act], s = FP.settings(), ph = phaseHTML(sc);
@@ -247,7 +262,7 @@
           '<div class="rd-who"><img src="' + sp.img + '" alt=""><span>' + esc(sp.name) + '</span>' +
             '<button class="rd-voice" data-act="voice" id="voiceBtn" aria-label="Read this page to me">' + ICON.speak + '<span>Read to me</span></button></div>' +
           '<p class="rd-line' + (st.i < 3 && !calm() ? ' shimmer' : '') + '" id="say-line">' + lineHTML(sc) + '</p>' +
-          (bibleRef() ? '<div class="rd-bible"><img src="img/3d/book.png" alt="">Words from the Bible <span>' + esc(bibleRef()) + '</span></div>' : '') +
+          (bibleRef() ? '<div class="rd-bible"><img src="img/3d/book.png" alt="">Words from the Bible <span>' + esc(kref(bibleRef())) + '</span></div>' : '') +
           (st.i < 2 && !st.tappedOnce ? '<div class="rd-hint" id="tapHint"><i></i>Tap a dotted word to meet who it is</div>' : '') +
           ph.body +
           '<div class="rd-nav">' + (st.i > 0 ? '<button class="btn-soft" data-act="back">Back</button>' : '') +
@@ -268,9 +283,16 @@
       if (sc.taken == null) { open++; kind = '<span class="ys-k open">Your idea. The Bible doesn’t say!</span>'; }
       else if (st.picks[i] === sc.taken) { same++; kind = '<span class="ys-k same">Same as the story</span>'; }
       else { own++; kind = '<span class="ys-k own">Your own way</span>'; }
-      rows += '<li><img src="' + mine.img + '" alt=""><span><span class="ys-q">' + esc(sc.pov ? sc.pov.replace(/^Now YOU are /, "As ").replace(/!$/, ":") + ' ' : '') + esc(mine.label) + '</span>' + kind + '</span></li>';
+      rows += '<li><img src="' + mine.img + '" alt=""><span><span class="ys-q">' + esc(sc.pov ? sc.pov.replace(/^Now YOU are /, "As ").replace(/^Now YOU /, "When you ").replace(/^¡Ahora TÚ eres /, "Como ").replace(/^¡Ahora TÚ /, "Cuando tú ").replace(/!$/, ":") + ' ' : '') + esc(mine.label) + '</span>' + kind + '</span></li>';
     });
     if (!rows) return "";
+    if (KS) {
+      var v = function (n) { return n + (n === 1 ? " vez" : " veces"); };
+      var es = "Elegiste " + (same ? v(same) + " como en la historia" : "") + (same && own ? " y " : "") + (own ? v(own) + " a tu manera" : "") +
+        ((same || own) && open ? ", y además " : "") + (open ? (open === 1 ? "una vez donde dependía de ti" : open + " veces donde dependía de ti") : "") + ".";
+      es += same && own ? " Las dos cosas están bien. Eso hace que sea tu historia." : own ? " ¡Está bien! Eso hace que sea tu historia." : same ? " Igual que la gente de la historia." : " Eso hace que sea tu historia.";
+      return '<div class="panel ys"><h2>Your story</h2><p class="ys-sum" id="say-ys">' + W(es) + '</p><ul class="ys-list">' + rows + '</ul></div>';
+    }
     var sum = "You chose " + (same ? same + (same === 1 ? " time" : " times") + " like the story" : "") +
       (same && own ? " and " : "") + (own ? own + (own === 1 ? " time" : " times") + " your own way" : "") +
       ((same || own) && open ? ", plus " : "") + (open ? open + " where it was up to you" : "") + ".";
@@ -338,7 +360,12 @@
         (FP_HANDOFF.showFor(ID) ? '<div class="lw-next" id="lwNext"><span class="eyebrow">Ready for more?</span><p>' + esc(LW_NEXT[ID].line) + '</p>' +
           '<div class="cover-btns" style="margin:0"><a class="btn-main" href="' + FP_HANDOFF.url(ID) + '" rel="noopener" target="_blank" data-act="lw-go">Go to Luther’s World</a><button class="btn-soft" data-act="lw-later">Not now</button></div>' +
           '<span class="lw-next-note">Luther’s World is our sister site for ages 10 and up. Free, no ads, no sign-up.</span></div>' : '') +
-        '<a class="end1-order" href="order.html?s=' + ID + '"><img src="img/3d/puzzle.png" alt=""><span><b>Put it in order</b><br>Can you remember what happened first?</span></a>' +
+        /* Bible puzzles for this story: the same three as the Puzzles tab suggests */
+        '<div class="end-play"><span class="eyebrow">Play with this story</span>' +
+          '<div class="fs-ways"><a class="fs-way" href="order.html?s=' + ID + '"><img src="img/3d/puzzle.png" alt="">Put it in order</a>' +
+          '<a class="fs-way" href="find-it.html?s=' + ID + '"><img src="img/3d/eye.png" alt="">I Spy</a>' +
+          '<a class="fs-way" href="build.html?s=' + ID + '"><img src="img/3d/party.png" alt="">Build a scene</a></div>' +
+          '<a class="more" href="games.html">More Bible puzzles ›</a></div>' +
         /* everything for grown-ups, one tap away */
         '<details class="end1-grown"><summary>For grown-ups: verse, questions and an “Ask me” card</summary><div class="end1-gbody">' +
           '<p style="font-size:17px"><b>The big idea:</b> ' + esc(E ? E.idea_b : S.bigIdea.body) + '</p>' +
@@ -349,6 +376,7 @@
           (S.calmNote ? '<p style="font-size:15px;color:var(--k-ink3)">' + esc(E ? E.calm : S.calmNote) + '</p>' : '') +
           '<div class="share-row"><button class="btn-soft" data-act="share"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share this story</button><span class="share-msg" id="shareMsg" role="status"></span></div>' +
           '<a class="pill-link" href="grown-ups.html" style="align-self:flex-start">See every choice in the grown-ups corner</a>' +
+          '<a class="pill-link" href="mailto:hello@luthersworld.com?subject=' + encodeURIComponent("Fable Pixels: " + S.title) + '" style="align-self:flex-start">Spot a mistake? Tell us</a>' +
           deeperHTML() +
         '</div></details>' +
       '</div>';
@@ -401,7 +429,7 @@
     var sc = scene(), items = [{ text: lineOf(sc), el: el("say-line") }];
     if (sc.type === "choice" && st.phase === "ask") {
       items.push({ text: sc.ask, el: el("say-ask") });
-      items.push({ text: sc.choices.map(function (c) { return c.label; }).join(" Or: ") });
+      items.push({ text: sc.choices.map(function (c) { return c.label; }).join(K(" Or: ")) });
     } else if (sc.type === "choice") {
       items = [{ text: el("say-head").textContent, el: el("say-head") }];
       if (el("say-why")) items.push({ text: whyOf(sc), el: el("say-why") });
@@ -409,10 +437,10 @@
       var lo = sc.lenses.filter(function (l) { return l.k === st.open; })[0];
       items = older()
         ? [{ text: LENSES[st.open].kid + ". What it shows you:" }, { text: lo.shows, el: el("say-shows") }, { text: "What it can miss:" }, { text: lo.misses, el: el("say-misses") }]
-        : [{ text: LENSES[st.open].kid + "." }, { text: lo.shows, el: el("say-shows") }, { text: "But… " + lo.misses, el: el("say-misses") }];
+        : [{ text: LENSES[st.open].kid + "." }, { text: lo.shows, el: el("say-shows") }, { text: K("But… ") + lo.misses, el: el("say-misses") }];
     } else {
       items.push({ text: sc.ask, el: el("say-ask") });
-      items.push({ text: sc.lenses.map(function (l) { return LENSES[l.k].kid; }).join(" Or: ") });
+      items.push({ text: sc.lenses.map(function (l) { return LENSES[l.k].kid; }).join(K(" Or: ")) });
     }
     voiceBtn(true);
     FP.speak(items, function () { voiceBtn(false); });
@@ -519,6 +547,7 @@
         var m = el("shareMsg"); if (m) m.textContent = r === "copied" ? "Link copied." : r === "shared" ? "Shared." : r === "failed" ? "Couldn’t share from this browser." : "";
       });
     }
+    else if (act === "klang") { var kl = t.getAttribute("data-l"); if ((kl === "es") !== KS) FP.setKidLang(kl); return; }
     else if (act === "replay") speakScene(true);
     else if (act === "hear-noticed") FP.speak([{ text: noticedOf(), el: el("say-noticed") }]);
     else if (act === "hear-preview") FP.speak([{ text: previewText() }]);

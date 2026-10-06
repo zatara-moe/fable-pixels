@@ -138,7 +138,7 @@
       <a class="tb-link" href="index.html">Home</a>
       <a class="tb-link" href="paths.html">Paths</a>
       <a class="tb-link" href="stories.html">Stories</a>
-      <a class="tb-link" href="games.html">Play</a>
+      <a class="tb-link" href="games.html">Puzzles</a>
       <a class="tb-link" href="me.html">Me</a>
     </nav>
   </div>
@@ -153,11 +153,13 @@
 
     <div class="sheet">
       <div class="sheet-head">
+        <a class="world-back" id="wBack" href="games.html"></a>
+    <span class="world-kind" id="wKind" style="align-self:center"></span>
         <div class="pa-world" style="justify-content:center">
           <div class="pa-sil" id="paSil"></div>
           <span class="pa-name" id="paName"></span>
         </div>
-        <div class="pa-flavor" id="paFlavor" style="margin-bottom:0"></div>
+        <div class="pa-flavor" id="paFlavor" style="margin-bottom:0"></div><span class="world-src" id="wSrc"></span>
         <div class="sheet-progress">
           <div class="track"><div class="fill" id="progFill"></div></div>
           <span class="pt" id="progText">0 of 0</span>
@@ -318,7 +320,7 @@ function buildCrossword(wkey,seed){
 
 /* ===== STATE ===== */
 var _xwp=new URLSearchParams(location.search);
-var world=(_xwp.get("world")&&WORLDS[_xwp.get("world")])?_xwp.get("world"):"pooh",cellSize=34,xword=null;
+var world=fpWorldOk(_xwp.get("world"))?_xwp.get("world"):"bible",cellSize=34,xword=null;
 var userGrid=[];           // user-entered letters
 var curDir="A",curNum=null,curCells=[];
 var revealedDate=Math.floor(Date.now()/86400000);
@@ -334,7 +336,7 @@ function skinWorld(){
   s.setProperty("--w-acc",w.acc);s.setProperty("--w-acc-deep",w.accDeep);s.setProperty("--w-acc-soft",w.accSoft);
   s.setProperty("--w-paper",w.paper);s.setProperty("--w-paper2",w.paper2);s.setProperty("--w-found",w.found);s.setProperty("--w-found-ink",w.foundInk);
   document.getElementById("paName").textContent=w.name;
-  document.getElementById("paFlavor").textContent=w.flavor;
+  document.getElementById("paFlavor").textContent=w.flavor;fpKind(w);
   document.getElementById("paSil").textContent=w.motif;
   document.body.style.background=w.paper;
 }
@@ -344,7 +346,8 @@ function cellAt(r,c){return xwEl.querySelector('.xc[data-r="'+r+'"][data-c="'+c+
 function render(){
   xwEl.innerHTML="";
   xwEl.style.gridTemplateColumns="repeat("+xword.cols+",var(--cell))";
-  xwEl.style.setProperty("--cell",cellSize+"px");
+  var fitW=(xwEl.parentElement?xwEl.parentElement.clientWidth:360)-24, fit=Math.max(22,Math.floor(fitW/xword.cols)-2);
+  xwEl.style.setProperty("--cell",Math.min(cellSize,fit)+"px");
   for(var r=0;r<xword.rows;r++)for(var c=0;c<xword.cols;c++){
     var d=document.createElement("div");
     var letter=xword.grid[r][c];
@@ -547,12 +550,15 @@ document.getElementById("sizeSeg").addEventListener("click",function(e){
 });
 
 /* world cards */
+function fpKind(w){var b=w.kind!=="book";var k=document.getElementById("wKind"),src=document.getElementById("wSrc");if(k){k.className="world-kind "+(b?"bible":"book");k.innerHTML=b?'<img src="img/3d/dove.png" alt="">Bible puzzle':'<img src="img/3d/book.png" alt="">Storybook puzzle · not a Bible story';}if(src)src.textContent=w.source||"";var bk=document.getElementById("wBack");if(bk){bk.href=b?"games.html":"games.html#storybook";bk.textContent=b?"← Bible puzzles":"← Storybook worlds";}}
+function fpGroup(el,key){if(key!=="bible"&&!el.querySelector(".ws-group")){var g=document.createElement("div");g.className="ws-group";g.innerHTML='<span class="kind-chip">Storybook puzzles</span> From classic children’s books. Not Bible stories.';el.appendChild(g);}}
 function buildWorldCards(){
   var el=document.getElementById("worldGrid");el.innerHTML="";
   WKEYS.forEach(function(key){
+    fpGroup(el,key);
     var w=WORLDS[key];
     var card=document.createElement("div");card.className="wc";card.style.setProperty("--wc-accent",w.accent);
-    card.innerHTML='<div class="wc-sil">'+w.motif+'</div><div class="wc-text"><div class="wc-name">'+w.name+'</div><div class="wc-tag">'+w.tag+'</div></div><span class="wc-arrow">\u203A</span>';
+    card.innerHTML='<div class="wc-sil">'+w.motif+'</div><div class="wc-text"><div class="wc-name">'+w.name+'</div><div class="wc-tag">'+w.tag+' · Ages '+(w.ages||6)+'+</div></div><span class="wc-arrow">\u203A</span>';
     card.addEventListener("click",function(){world=key;counters[key]=counters[key]||1;skinWorld();build();window.scrollTo({top:0,behavior:"smooth"})});
     el.appendChild(card);
   });

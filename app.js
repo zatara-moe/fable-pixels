@@ -71,6 +71,42 @@
     paint(); document.addEventListener("fp-settings", paint);
   }
 
+  /* ---------- two rooms behind a sticky switch (Puzzles, Passport) ----------
+     <nav id=… class="room-switch" role="tablist"> with <button role="tab" data-room="bible|storybook" aria-controls="panelId">.
+     The first room is the default; any other room is opened by #room in the URL.
+     Bible rooms come first; storybook rooms get their own teal page (body.in-storybook). */
+  FP.rooms = function (navId) {
+    var sw = document.getElementById(navId); if (!sw) return null;
+    var tabs = [].slice.call(sw.querySelectorAll("[data-room]")), first = tabs[0].getAttribute("data-room");
+    function panel(t) { return document.getElementById(t.getAttribute("aria-controls")); }
+    function bar() { var t = document.querySelector(".topbar"); document.documentElement.style.setProperty("--tbh", (t ? t.offsetHeight : 0) + "px"); }
+    function show(name, scroll) {
+      if (!tabs.some(function (t) { return t.getAttribute("data-room") === name; })) name = first;
+      tabs.forEach(function (t) { var on = t.getAttribute("data-room") === name, pn = panel(t);
+        t.setAttribute("aria-selected", on ? "true" : "false"); t.tabIndex = on ? 0 : -1; if (pn) pn.hidden = !on; });
+      document.body.classList.toggle("in-storybook", name === "storybook");
+      try { history.replaceState(null, "", name === first ? location.pathname + location.search : "#" + name); } catch (e) {}
+      if (scroll) {
+        var hero = sw.previousElementSibling, tb = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--tbh"), 10) || 0;
+        var top = hero ? hero.getBoundingClientRect().bottom + window.pageYOffset - tb : 0;
+        if (window.pageYOffset > top) window.scrollTo(0, top);
+        var t = tabs.filter(function (x) { return x.getAttribute("data-room") === name; })[0];
+        if (t && FP.say) FP.say(t.textContent.replace(/\s+/g, " ").trim());
+      }
+    }
+    document.addEventListener("click", function (e) { var b = e.target.closest("[data-room]"); if (!b) return; e.preventDefault(); show(b.getAttribute("data-room"), true); });
+    sw.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      var i = tabs.indexOf(document.activeElement); if (i < 0) return;
+      var n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; show(n.getAttribute("data-room"), false); n.focus();
+    });
+    bar(); window.addEventListener("resize", bar);
+    var fromHash = function () { return location.hash.replace("#", "") || first; };
+    show(fromHash(), false);
+    window.addEventListener("hashchange", function () { show(fromHash(), true); });
+    return { show: show };
+  };
+
   /* ---------- Home only: a small lock in the top bar, so a first-time parent finds the grown-ups corner
      without scrolling to the bottom. It opens the same press-and-hold gate. ---------- */
   function buildGrownLock() {
@@ -251,7 +287,7 @@
    Wherever one is shown, swap it for the matching Microsoft 3D picture so
    every page uses the same picture style. */
 (function () {
-  var MAP = { "🍯": "w-honeypot", "🗝️": "w-oldkey", "🗝": "w-oldkey", "👠": "w-heel",
+  var MAP = { "🍯": "w-honeypot", "🗝️": "w-oldkey", "🗝": "w-oldkey", "👠": "w-heel", "🦁": "lion",
               "🔍": "w-magnify", "🦊": "w-fox", "🕊️": "dove", "🕊": "dove" };
   var SEL = ".wc-sil,.pa-sil,.pp-disc,.cc-motif,.disc,#fMotif,.pp-hero .motif,.f-motif";
   function swap(root) {

@@ -63,6 +63,7 @@ html.fp-calm .fi-stage .prop.hint::before,html.fp-calm .fi-stage .prop.wrong img
 .fi-top{display:flex;align-items:center;gap:10px;margin:16px 0 0;flex-wrap:wrap}
 .fi-top .back{font-weight:600;color:var(--k-acc-deep,#43299E);text-decoration:none;font-size:16px}
 .fi-top .spacer{flex:1}
+.fi-clue{width:44px;height:44px;float:right;margin:0 0 4px 8px;border-radius:12px;background:#fff;padding:4px;box-shadow:0 0 0 2px var(--k-acc,#6B4FD8)}
 </style>
 </head>
 <body class="fpk" data-tab="play">
@@ -73,7 +74,7 @@ html.fp-calm .fi-stage .prop.hint::before,html.fp-calm .fi-stage .prop.wrong img
       <a class="tb-link" href="index.html">Home</a>
       <a class="tb-link" href="paths.html">Paths</a>
       <a class="tb-link" href="stories.html">Stories</a>
-      <a class="tb-link" href="games.html">Play</a>
+      <a class="tb-link" href="games.html">Puzzles</a>
       <a class="tb-link" href="me.html">Me</a>
     </nav>
   </div>
@@ -101,7 +102,7 @@ html.fp-calm .fi-stage .prop.hint::before,html.fp-calm .fi-stage .prop.wrong img
   var MAX_ROUNDS = 6;
   var PIP = "img/3d/dove.png";
   var CHEERS = ["You found it!", "There it is!", "Sharp eyes!", "Yes! That’s the one.", "Found it!", "Great looking!"];
-  var NUDGES = ["Not that one. Keep looking!", "Close! Try another.", "That’s not it. Look again.", "Hmm, somewhere else. You’ve got this!"];
+  var NUDGES = ["Not that one. Keep looking!", "Nice try! Look again.", "That’s not it. Look again.", "Hmm, somewhere else. You’ve got this!"];
 
   function calm() { try { return !!FP.settings().calm; } catch (e) { return false; } }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -109,8 +110,35 @@ html.fp-calm .fi-stage .prop.hint::before,html.fp-calm .fi-stage .prop.wrong img
   function shortName(n) { return n.replace(/^You, (the )?/, "").split(/[,(]/)[0].replace(/^(A|An|The) /, "").trim(); }
   /* words that show up capitalised in the middle of story lines are names (Jesus, Jonah, Nineveh) */
   var PROPER = (function () { var set = {}; Object.keys(STORIES).forEach(function (id) { (STORIES[id].scenes || []).forEach(function (sc) { var t = (sc.line || "") + " " + (sc.why || ""); (t.match(/[^.!?”"]\s+([A-Z][a-z]+)/g) || []).forEach(function (x) { set[x.replace(/^.*\s/, "")] = 1; }); }); }); set.God = 1; return set; })();
+  /* Spanish names: capitalized words in the middle of the (merged, Spanish) story lines */
+  var PROPES = (function () { var set = {}; if (!FP.KS) return set; Object.keys(STORIES).forEach(function (id) { (STORIES[id].scenes || []).forEach(function (sc) { var t = (sc.line || "") + " " + (sc.why || "") + " " + (sc.same || ""); (t.match(/[^.!?”"¡¿]\s+([A-ZÁÉÍÓÚÑ][a-záéíóúñü]+)/g) || []).forEach(function (x) { set[x.replace(/^.*\s/, "")] = 1; }); }); }); return set; })();
   function lowerFirst(n) { var w = n.split(" ")[0]; return PROPER[w] ? n : n.charAt(0).toLowerCase() + n.slice(1); }
   function upperFirst(n) { return n.charAt(0).toUpperCase() + n.slice(1); }
+  /* what Pip asks for: a name a 4-year-old can picture. Long story phrases
+     ("People others left out") become the plain noun ("Crowd"); names stay names. */
+  /* feelings, times and moods aren't things you can point at */
+  var VAGUE = /^(hot|deep|calm|still|big|one day|morning|easter morning|brand-new morning|mary’s yes|louder!|walking!|worries|thought|words|everyone|calma|la mañana|un día|grande|todos|palabras|el pensamiento|las palabras|preocupaciones|el amanecer|calor|orando|tantas preguntas|hora de hablar|la tormenta empeora|la idea)$/i;
+  /* Spanish: plain picture names with their article (“la luna”, “el pan”), else the story's own short name */
+  function esArt(n) {
+    if (/^(Pip|Dios)$/.test(n)) return n;
+    var w = n.split(" ")[0].toLowerCase();
+    var fem = /(a|ción|dad|tud|z)$/.test(w) && !/^(día|mapa|agua|arca)$/.test(w);
+    if (/^(agua|arca)$/.test(w)) return "el " + n.toLowerCase();
+    if (/s$/.test(w) && !/(ís|és|ús)$/.test(w)) return (/as$/.test(w) ? "las " : "los ") + n.toLowerCase();
+    return (fem ? "la " : "el ") + n.toLowerCase();
+  }
+  function findName(p) {
+    if (FP.KS) {
+      var g = FP.plainName ? FP.plainName(p.img, "", true) : "";
+      if (g && g !== "Pip") return esArt(g);
+      var es = p.name.replace(/^Tú, /, "").split(/[,(.!¡:]/)[0].trim();
+      return es;
+    }
+    var n = shortName(p.name), words = n.split(" ").length;
+    if (words <= 2 || PROPER[n.split(" ")[0]]) return n;
+    var plain = FP.plainName ? FP.plainName(p.img, "", true) : "";
+    return plain && plain.split(" ").length <= 2 ? plain : n;
+  }
   function stamped(id) { try { var p = JSON.parse(localStorage.getItem("fp_passport") || "{}"); return !!((p["r" + FP.riders().active] || {})["find:" + id]); } catch (e) { return false; } }
 
   /* the pictures Pip can ask about: scenes with at least 3 different things in them */
@@ -150,11 +178,21 @@ html.fp-calm .fi-stage .prop.hint::before,html.fp-calm .fi-stage .prop.wrong img
       var cands = distinct(ps).filter(function (p) { return p.img !== lastImg; });
       if (!cands.length) cands = distinct(ps);
       /* prefer things that aren't "you" so the ask reads naturally */
-      var notMe = cands.filter(function (p) { return !/^You[,.]/.test(p.name); });
-      return pick(notMe.length ? notMe : cands);
+      var notMe = cands.filter(function (p) { return !/^(You|Tú)[,.]/.test(p.name); });
+      var pool = notMe.length ? notMe : cands;
+      var plain = pool.filter(function (p) { var n = findName(p); return n.split(" ").length <= (FP.KS ? 3 : 2) && !VAGUE.test(n); });
+      return pick(plain.length ? plain : pool);
     }
     function askText(p) {
-      var n = shortName(p.name), lower = lowerFirst(n), the = PROPER[n.split(" ")[0]] ? "" : "the ";
+      if (FP.KS) {
+        /* Spanish: “¿Dónde está la oveja?” / “¿Dónde están los marineros?” */
+        /* Spanish: “Busca la oveja perdida.” / “Busca a Jonás.” (works for any name, one or many) */
+        var ne = findName(p), first = ne.split(" ")[0], art = /^(el|la|los|las|un|una|unos|unas|tu|tus)$/i.test(first);
+        var prop = !art && (/^[A-ZÁÉÍÓÚÑ]/.test(ne) && PROPES[first]), le = (prop || /^[a-záéíóúñ]/.test(ne)) ? ne : ne.charAt(0).toLowerCase() + ne.slice(1);
+        var q = prop ? "Busca a " : "Busca ";
+        return { html: q + '<em>' + esc(le) + '</em>.', say: q + le + "." };
+      }
+      var n = findName(p), lower = lowerFirst(n), the = PROPER[n.split(" ")[0]] ? "" : "the ";
       return { html: 'Can you find ' + the + '<em>' + esc(lower) + '</em>?', say: "Can you find " + the + lower + "?" };
     }
 
@@ -179,6 +217,8 @@ html.fp-calm .fi-stage .prop.hint::before,html.fp-calm .fi-stage .prop.wrong img
       document.getElementById("hintBtn").onclick = function () {
         var el = stage.querySelector('.prop[data-img="' + target.img + '"]');
         if (el) { el.classList.add("hint"); setTimeout(function () { el.classList.remove("hint"); }, 2600); }
+        var tx = document.getElementById("fiText");
+        if (tx && !tx.querySelector(".fi-clue")) tx.insertAdjacentHTML("afterbegin", '<img class="fi-clue" src="' + target.img + '" alt="">');
       };
       stage.addEventListener("click", function (e) {
         var el = e.target.closest(".prop"); if (!el || busy) return;
@@ -187,14 +227,14 @@ html.fp-calm .fi-stage .prop.hint::before,html.fp-calm .fi-stage .prop.wrong img
           busy = true;
           el.classList.remove("hint"); el.classList.add("found", "bounce");
           el.insertAdjacentHTML("beforeend", '<span class="fi-check">✓</span>');
-          label(el, upperFirst(shortName(p.name)));
+          label(el, upperFirst(findName(p)));
           cheer(stage, el);
-          foundList.push({ img: p.img, name: upperFirst(shortName(p.name)) });
+          foundList.push({ img: p.img, name: upperFirst(findName(p)) });
           say(pick(CHEERS));
           setTimeout(function () { busy = false; r++; if (r < rounds.length) draw(); else finish(); }, calm() ? 1100 : 1500);
         } else {
           el.classList.remove("wrong"); void el.offsetWidth; el.classList.add("wrong");
-          label(el, "That’s " + (/^You[,.]/.test(p.name) ? "you" : lowerFirst(shortName(p.name))));
+          label(el, "That’s " + (/^(You|Tú)[,.]/.test(p.name) ? "you" : lowerFirst(findName(p))));
           say(pick(NUDGES));
         }
       });

@@ -166,7 +166,7 @@ body.game .featured-motif img.e3d{max-width:150px!important;max-height:150px!imp
       <a class="tb-link" href="index.html">Home</a>
       <a class="tb-link" href="paths.html">Paths</a>
       <a class="tb-link" href="stories.html">Stories</a>
-      <a class="tb-link" href="games.html">Play</a>
+      <a class="tb-link" href="games.html">Puzzles</a>
       <a class="tb-link" href="me.html">Me</a>
     </nav>
   </div>
@@ -174,52 +174,47 @@ body.game .featured-motif img.e3d{max-width:150px!important;max-height:150px!imp
 
 <main class="col">
   <section class="play-hero">
-    <div class="hub-head"><img src="img/3d/puzzle.png" alt=""><div><h1>Puzzles and games</h1><p>Things to make, find, hear and solve. Calm, free, and no timers.</p></div></div>
+    <div class="hub-head"><img src="img/3d/puzzle.png" alt=""><div><h1>Puzzles and games</h1><p>Calm puzzles with no timers and no scores. Two places to play: puzzles from the Bible stories, and storybook worlds from classic books.</p></div></div>
     <span id="pxHero" hidden></span><div id="pxRow" hidden></div>
-    <div class="shelf-head"><h2>Make</h2><p>No wrong answers.</p></div>
-    <div class="play-picks">
-      <a class="play-pick" href="pixels.html"><span class="pp-art" style="background:linear-gradient(160deg,#FFF4DD,#FFD66B)"><img src="img/3d/sparkles.png" alt=""></span><span><b>Pixel painter</b><span>Colour by number until the picture appears. A new one every day.</span></span></a>
-      <a class="play-pick" href="build.html"><span class="pp-art" style="background:linear-gradient(160deg,#FFE9F3,#F4A6C8)"><img src="img/3d/party.png" alt=""></span><span><b>Build a scene</b><span>Drag a story’s people onto the picture and make it yours.</span></span></a>
-    </div>
-    <div class="shelf-head"><h2>Find and match</h2><p>Look and listen.</p></div>
-    <div class="play-picks">
-      <a class="play-pick" href="find-it.html"><span class="pp-art" style="background:linear-gradient(160deg,#E3F6EC,#9FD9B6)"><img src="img/3d/eye.png" alt=""></span><span><b>I Spy</b><span>Pip asks you to find someone in a story picture. Tap it!</span></span></a>
-      <a class="play-pick" href="who-said-it.html"><span class="pp-art" style="background:linear-gradient(160deg,#EDE7FF,#C6B1F0)"><img src="img/3d/ear.png" alt=""></span><span><b>Who said it?</b><span>Hear a line from a story, then tap who said it.</span></span></a>
-    </div>
-    <div class="shelf-head"><h2>Puzzles</h2><p>Calm, with hints.</p></div>
-    <div class="play-picks">
-      <a class="play-pick" href="order.html"><span class="pp-art" style="background:linear-gradient(160deg,#FFF1D6,#F2C47C)"><img src="img/3d/puzzle.png" alt=""></span><span><b>Put it in order</b><span>Tap a Bible story’s pictures in the order they happened.</span></span></a>
-      <a class="play-pick" href="word-search.html"><span class="pp-art" style="background:linear-gradient(160deg,#E7F0FF,#A9C6F2)"><img src="img/3d/w-magnify.png" alt=""></span><span><b>Word search</b><span>Find the hidden words from a story.</span></span></a>
-      <a class="play-pick" href="crossword.html"><span class="pp-art" style="background:linear-gradient(160deg,#F1E8FF,#C6B1F0)"><img src="img/3d/scroll.png" alt=""></span><span><b>Crossword</b><span>Clues that quietly teach a story.</span></span></a>
-    </div>
   </section>
 
-  <!-- WHO'S PLAYING -->
-  <section class="riders">
-    <div class="riders-head">
-      <h2>Who's playing today?</h2>
-      <span class="rh-sub">Tap to switch</span>
+  <!-- the two rooms: always visible, sticky under the top bar -->
+  <nav class="room-switch" id="roomSwitch" role="tablist" aria-label="Kind of puzzle">
+    <button role="tab" id="tabBible" data-room="bible" aria-controls="roomBible" aria-selected="true"><img src="img/3d/dove.png" alt=""><span><b>Bible puzzles</b><small>From the 40 stories</small></span></button>
+    <button role="tab" id="tabBook" data-room="storybook" aria-controls="roomBook" aria-selected="false"><img src="img/3d/book.png" alt=""><span><b>Storybook worlds</b><small>Classic book characters</small></span></button>
+  </nav>
+
+  <section class="room room-bible" id="roomBible" role="tabpanel" aria-labelledby="tabBible">
+
+    <!-- picked for you: puzzles for the last story played (or the first story, on a first visit) -->
+    <div class="for-story" id="forStory" hidden></div>
+
+    <div class="kind-head kind-bible" id="bibleHead">
+      <span class="kind-badge"><img src="img/3d/dove.png" alt="">Bible puzzles</span>
+      <p>Made from the 40 Bible stories you play here. Every one has a story behind it.</p>
     </div>
-    <div class="rider-row" id="riderRow"></div>
-  </section>
+    <div class="shelf-head"><h2>Make</h2><p>No wrong answers.</p></div>
+    <div class="play-picks">
+      <a class="play-pick" href="build.html"><span class="pp-art" style="background:linear-gradient(160deg,#FFE9F3,#F4A6C8)"><img src="img/3d/party.png" alt=""></span><span><b>Build a scene</b><span>Drag a story’s people onto the picture and make it yours.</span><span class="age-chip">Ages 4+</span></span></a>
+      <a class="play-pick" href="pixels.html"><span class="pp-art" style="background:linear-gradient(160deg,#FFF4DD,#FFD66B)"><img src="img/3d/sparkles.png" alt=""></span><span><b>Pixel painter</b><span>Color by number until a picture from a story appears.</span><span class="age-chip">Ages 4+</span></span></a>
+    </div>
+    <div class="shelf-head"><h2>Look and listen</h2><p>Tap to answer.</p></div>
+    <div class="play-picks">
+      <a class="play-pick" href="find-it.html"><span class="pp-art" style="background:linear-gradient(160deg,#E3F6EC,#9FD9B6)"><img src="img/3d/eye.png" alt=""></span><span><b>I Spy</b><span>Pip asks you to find something in a story picture. Tap it!</span><span class="age-chip">Ages 4+</span></span></a>
+      <a class="play-pick" href="order.html"><span class="pp-art" style="background:linear-gradient(160deg,#FFF1D6,#F2C47C)"><img src="img/3d/puzzle.png" alt=""></span><span><b>Put it in order</b><span>Tap a story’s pictures in the order they happened.</span><span class="age-chip">Ages 4+</span></span></a>
+      <a class="play-pick" href="who-said-it.html"><span class="pp-art" style="background:linear-gradient(160deg,#EDE7FF,#C6B1F0)"><img src="img/3d/ear.png" alt=""></span><span><b>Who said it?</b><span>Hear a line from a story, then tap who said it.</span><span class="age-chip">Ages 5+</span></span></a>
+    </div>
+    <div class="shelf-head"><h2>Words</h2><p>For readers. Gentle hints included.</p></div>
+    <div class="play-picks">
+      <a class="play-pick" href="word-search.html?world=bible"><span class="pp-art" style="background:linear-gradient(160deg,#E7F0FF,#A9C6F2)"><img src="img/3d/w-magnify.png" alt=""></span><span><b>Word search</b><span>Find the hidden names and places from the Bible stories.</span><span class="age-chip">Ages 6+</span></span></a>
+      <a class="play-pick" href="crossword.html?world=bible"><span class="pp-art" style="background:linear-gradient(160deg,#F1E8FF,#C6B1F0)"><img src="img/3d/scroll.png" alt=""></span><span><b>Crossword</b><span>Clues about the Bible stories. Start with Small.</span><span class="age-chip">Ages 8+</span></span></a>
+    </div>
 
   <!-- RESUME -->
   <a class="resume" id="resume" href="word-search.html">
     <span class="r-motif" id="rMotif"></span>
     <span class="r-text"><span class="r-label">Jump back in</span><span class="r-name" id="rName"></span></span>
     <span class="r-arrow">&rsaquo;</span>
-  </a>
-
-  <!-- FEATURED DAILY -->
-  <a class="featured" id="featured" href="#">
-    <div class="featured-top" id="featuredTop">
-      <span class="featured-badge">Bible puzzles</span>
-      <div class="featured-motif" id="fMotif"></div>
-      <div class="featured-name" id="fName"></div>
-      <div class="featured-tag" id="fTag"></div>
-      <div class="featured-flavor" id="fFlavor"></div>
-    </div>
-    <span class="featured-cta" id="fCta">Play Bible puzzles &rarr;</span>
   </a>
 
   <!-- PASSPORT STRIP -->
@@ -231,23 +226,33 @@ body.game .featured-motif img.e3d{max-width:150px!important;max-height:150px!imp
     <div class="pp-mini" id="ppMini"></div>
   </section>
 
-  <!-- WORLDS (tilt cards) -->
-  <section class="cast-section">
-    <div class="cast-head">
-      <div class="cast-title">More puzzle worlds</div>
-      <div class="cast-sub">Puzzles from classic books. Each world is a whole set of puzzles.</div>
-    </div>
-    <div class="cast-grid" id="castGrid"></div>
+  <!-- so nobody misses the other room -->
+  <a class="room-door" href="#storybook" data-room="storybook">
+    <span class="rd-books"><img src="img/3d/w-honeypot.png" alt=""><img src="img/3d/w-oldkey.png" alt=""><img src="img/3d/lion.png" alt=""><img src="img/3d/w-magnify.png" alt=""><img src="img/3d/w-fox.png" alt=""></span>
+    <span><b>Visit the Storybook worlds</b><span>Pooh, Alice, Dorothy, Sherlock Holmes and Aesop’s animals. Word puzzles from classic books.</span></span>
+    <span class="rd-go">&rsaquo;</span>
+  </a>
   </section>
 
-  <!-- TWO GAMES -->
-  <section class="games">
-    <div class="games-title">Two ways to play</div>
-    <div class="games-sub">Every world works with both.</div>
-    <div class="games-row">
-      <a class="game-card" href="word-search.html"><div class="gc-icon">&#128270;</div><div class="gc-name">Word Search</div><div class="gc-desc">Find the hidden words</div></a>
-      <a class="game-card" href="crossword.html"><div class="gc-icon">&#9999;&#65039;</div><div class="gc-name">Crossword</div><div class="gc-desc">Solve clues that teach a story</div></a>
+  <!-- STORYBOOK WORLDS: classic public-domain books, a room of their own -->
+  <section class="room room-book" id="roomBook" role="tabpanel" aria-labelledby="tabBook" hidden>
+    <div class="book-hero">
+      <span class="kind-badge"><img src="img/3d/book.png" alt="">Storybook worlds</span>
+      <h2>Characters from classic books</h2>
+      <p>Find Pooh’s friends, follow Alice, walk the yellow brick road with Dorothy, solve clues with Sherlock Holmes, and meet Aesop’s clever animals.</p>
+      <p class="bh-note"><b>These aren’t Bible stories.</b> They’re word puzzles from much-loved children’s books, here for the fun of words.</p>
     </div>
+    <div class="cast-grid" id="castGrid"></div>
+    <div class="book-off" id="bookOff" hidden>
+      <img src="img/3d/lock.png" alt="">
+      <div><b>A grown-up turned the storybook worlds off on this device.</b><span>They can turn them back on in the grown-ups corner, under Settings.</span></div>
+      <a class="pill-link" href="grown-ups.html#settingsSec" data-gate>For grown-ups</a>
+    </div>
+    <section class="pp-strip pp-strip-book">
+      <div class="pp-strip-head"><h2>Storybook stamps</h2><a href="passport.html">View passport &rsaquo;</a></div>
+      <div class="pp-mini" id="ppMiniBook"></div>
+    </section>
+    <p class="book-credit">All five books are in the public domain. Puzzles use only what’s in the books themselves.</p>
   </section>
 
   </main>
@@ -269,7 +274,7 @@ body.game .featured-motif img.e3d{max-width:150px!important;max-height:150px!imp
    ============================================================ */
 (function(){
   if(typeof WORLDS==="undefined"){console.error("worlds.js did not load");return;}
-  var keys=["bible"].concat(Object.keys(WORLDS).filter(function(k){return k!=="bible";}));
+  var keys=WKEYS;
 
   /* brand marks + hero pixel row */
   buildPixelBrand(document.getElementById("pxBrand"));
@@ -289,7 +294,7 @@ body.game .featured-motif img.e3d{max-width:150px!important;max-height:150px!imp
 
   var adding=false;
   function renderRiders(){
-    var row=document.getElementById("riderRow");row.innerHTML="";
+    var row=document.getElementById("riderRow");if(!row)return;row.innerHTML="";
     riders.list.forEach(function(p,i){
       var a=AVATARS[p.av],on=i===riders.active;
       var b=document.createElement("button");
@@ -334,35 +339,29 @@ body.game .featured-motif img.e3d{max-width:150px!important;max-height:150px!imp
 
   /* ---------- RESUME ---------- */
   (function(){
-    var last=null;try{var sv=JSON.parse(localStorage.getItem("fp_ws")||"{}");if(sv.w&&WORLDS[sv.w])last=sv.w}catch(e){}
+    var last=null;try{var sv=JSON.parse(localStorage.getItem("fp_ws")||"{}");if(sv.w&&fpWorldOk(sv.w))last=sv.w}catch(e){}
     if(last){var w=WORLDS[last];var r=document.getElementById("resume");r.classList.add("show");r.style.setProperty("--r-acc",w.acc);r.href="word-search.html?world="+last;document.getElementById("rMotif").textContent=w.motif;document.getElementById("rName").textContent=w.name;}
   })();
 
-  /* ---------- FEATURED daily ---------- */
-  (function(){
-    var dailyN=Math.floor(Date.now()/86400000);
-    var fk="bible",w=WORLDS[fk]; /* Fable Pixels is Bible stories first */
-    var top=document.getElementById("featuredTop");top.style.setProperty("--f-soft",w.accSoft);
-    var f=document.getElementById("featured");f.style.setProperty("--f-acc",w.acc);
-    var cta=document.getElementById("fCta");cta.style.setProperty("--f-deep",w.accDeep);cta.style.color=w.accDeep;
-    document.getElementById("fMotif").textContent=w.motif;document.getElementById("fName").textContent=w.name;
-    document.getElementById("fTag").textContent=w.tag;document.getElementById("fFlavor").textContent=w.flavor;
-    f.href="word-search.html?world="+fk;
-  })();
+  /* (The daily "featured" card is retired: the Bible word search has its own card above.) */
 
   /* ---------- PASSPORT STRIP ---------- */
   function renderPassportStrip(){
     var a=AVATARS[activeRider().av];
     document.getElementById("ppAv").textContent=a.e;
     document.getElementById("ppTitle").textContent=activeRider().name+"'s passport";
-    var mini=document.getElementById("ppMini");mini.innerHTML="";
+    var mini=document.getElementById("ppMini"),miniB=document.getElementById("ppMiniBook");mini.innerHTML="";if(miniB)miniB.innerHTML="";
+    /* Bible room: story stamps (finished stories) + the Bible word-puzzle stamp. Storybook room: one stamp per book. */
+    var done=0;try{var st=JSON.parse(localStorage.getItem("fp_stories")||"{}")["r"+riders.active]||{};Object.keys(st).forEach(function(id){if(st[id]&&st[id].done)done++;});}catch(e){}
+    var tile=document.createElement("a");tile.className="pp-m "+(done?"got":"locked");tile.href="passport.html";
+    tile.innerHTML='<span class="disc">'+(done?"\u2605":"\u2726")+'</span><span class="ml">'+done+' of 40 stories</span>';mini.appendChild(tile);
     keys.forEach(function(k){
       var w=WORLDS[k],got=riderEarned(riders.active,k);
       var el=document.createElement(got?"a":"span");
       el.className="pp-m "+(got?"got":"locked");
       if(got){el.href="word-search.html?world="+k;el.style.setProperty("--m-acc",w.acc);el.style.setProperty("--m-soft",w.accSoft);}
-      el.innerHTML='<span class="disc">'+(got?w.motif:"\u2726")+'</span><span class="ml">'+(got?esc(w.archetype):"Locked")+'</span>';
-      mini.appendChild(el);
+      el.innerHTML='<span class="disc">'+(got?w.motif:"\u2726")+'</span><span class="ml">'+(got?esc(w.archetype):({bible:"Bible words",pooh:"Pooh",alice:"Alice",oz:"Oz",sherlock:"Sherlock",aesop:"Aesop"}[k]||"Locked"))+'</span>';
+      (k==="bible"||!miniB?mini:miniB).appendChild(el);
     });
   }
 
@@ -374,16 +373,17 @@ body.game .featured-motif img.e3d{max-width:150px!important;max-height:150px!imp
       if(k==="bible")return; /* the Bible world is "Today's puzzle" at the top */
       var w=WORLDS[k],got=riderEarned(riders.active,k);
       var wrap=document.createElement("div");wrap.className="tilt";
-      var a=document.createElement("a");a.className="tilt-inner";
-      a.href="word-search.html?world="+k;
+      var a=document.createElement("div");a.className="tilt-inner";
       a.style.setProperty("--t-acc",w.acc);
       a.innerHTML=
         '<span class="tilt-glare"></span>'+
         '<div class="cc-motif">'+w.motif+'</div>'+
-        '<div class="cc-tag eyebrow">'+esc(w.tag)+'</div>'+
+        '<div class="cc-chips"><span class="kind-chip">Storybook</span><span class="age-chip">Ages '+(w.ages||6)+'+</span></div>'+
         '<div class="cc-name">'+esc(w.name)+'</div>'+
         '<div class="cc-flavor">'+esc(w.flavor)+'</div>'+
-        '<div class="cc-foot"><span class="cc-stamp '+(got?"earned":"unearned")+'">'+(got?"\u2713 "+esc(w.archetype):"Stamp not yet earned")+'</span><span class="cc-go">Play &rarr;</span></div>';
+        '<div class="cc-src">'+esc(w.source||"")+'</div>'+
+        '<div class="cc-foot"><span class="cc-stamp '+(got?"earned":"unearned")+'">'+(got?"\u2713 "+esc(w.archetype):"Stamp not yet earned")+'</span>'+
+        '<span class="cc-ways"><a class="pill-link" href="word-search.html?world='+k+'">Word search</a><a class="pill-link" href="crossword.html?world='+k+'">Crossword</a></span></div>';
       wireTilt(wrap,a);
       wrap.appendChild(a);grid.appendChild(wrap);
     });
@@ -408,11 +408,14 @@ body.game .featured-motif img.e3d{max-width:150px!important;max-height:150px!imp
 
   function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 
-  function renderAll(){renderRiders();renderPassportStrip();renderWorlds();}
+  function renderAll(){renderRiders();renderPassportStrip();renderWorlds();
+    var off=keys.length<2,bo=document.getElementById("bookOff");if(bo)bo.hidden=!off;}
   renderAll();
 })();
 </script>
+<script src="stories.js"></script>
 <script src="story-kit.js"></script>
 <script src="app.js"></script>
+<script src="games-guide.js"></script>
 </body>
 </html>

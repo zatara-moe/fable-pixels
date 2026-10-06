@@ -42,7 +42,7 @@
       <a class="tb-link" href="index.html">Home</a>
       <a class="tb-link" href="paths.html">Paths</a>
       <a class="tb-link" href="stories.html">Stories</a>
-      <a class="tb-link" href="games.html">Play</a>
+      <a class="tb-link" href="games.html">Puzzles</a>
       <a class="tb-link" href="me.html">Me</a>
     </nav>
   </div>
@@ -338,7 +338,8 @@
       ["calm", "Calm mode", "No moving pictures or sparkles, gentler words in the scary parts, and the scariest pictures (a wolf, lions, a storm) are left out."],
       ["sound", "Little sounds", "Soft taps and chimes when your child makes a choice or finishes a story. Quieter in calm mode."],
       ["older", "Older-kids mode (ages 10–12)", "Same stories and choices, told in a drier, more honest voice with a bit more history."],
-      ["refs", "Show Bible references", "Adds the key verse (BSB) at the end of each story."]
+      ["refs", "Show Bible references", "Adds the key verse (BSB) at the end of each story."],
+      ["books", "Storybook worlds", "Word searches and crosswords with characters from classic children’s books (Aesop’s Fables, Alice in Wonderland, The Wizard of Oz, Winnie-the-Pooh, Sherlock Holmes). They have their own room on the Puzzles tab, marked “not Bible stories.” Turn off to keep that room closed on this device."]
     ];
     var h = rows.map(function (r) {
       return '<div class="set-line"><div class="lbl"><b>' + r[1] + '</b><span>' + r[2] + '</span></div><button class="switch" data-set="' + r[0] + '" aria-pressed="' + !!s[r[0]] + '" aria-label="' + r[1] + '">' + (s[r[0]] ? 'On' : 'Off') + '</button></div>';
@@ -349,10 +350,13 @@
       [[1, "1"], [2, "2"], [3, "3"], [0, "No limit"]].map(function (o) { return '<button data-stop="' + o[0] + '" aria-pressed="' + (s.stop === o[0]) + '">' + o[1] + '</button>'; }).join("") + '</div></div>';
     h += '<div class="set-line"><div class="lbl"><b>Language for grown-ups</b><span>Notes, questions and this corner in Spanish. The stories themselves stay in English for now.</span></div><div class="seg-k" data-en>' +
       [["en", "English"], ["es", "Español"]].map(function (o) { return '<button data-lang="' + o[0] + '" lang="' + o[0] + '" aria-pressed="' + (FP.lang() === o[0]) + '">' + o[1] + '</button>'; }).join("") + '</div></div>';
+    h += '<div class="set-line"><div class="lbl"><b>Story language (for kids)</b><span>The stories themselves: words, choices and read-aloud voice. Spanish uses this device’s Spanish voice; the translation is in review. You can also switch on any story’s first screen.</span></div><div class="seg-k" data-en>' +
+      [["en", "English"], ["es", "Español"]].map(function (o) { return '<button data-kidlang="' + o[0] + '" lang="' + o[0] + '" aria-pressed="' + (FP.kidLang() === o[0]) + '">' + o[1] + '</button>'; }).join("") + '</div></div>';
     document.getElementById("settings").innerHTML = h;
   }
   document.getElementById("settings").addEventListener("click", function (e) {
-    var b = e.target.closest("[data-set],[data-stop],[data-night],[data-lang]"); if (!b) return;
+    var b = e.target.closest("[data-set],[data-stop],[data-night],[data-lang],[data-kidlang]"); if (!b) return;
+    if (b.hasAttribute("data-kidlang")) { FP.setSetting("kidlang", b.getAttribute("data-kidlang")); renderSettings(); return; }
     if (b.hasAttribute("data-lang")) { if (b.getAttribute("data-lang") !== FP.lang()) FP.setLang(b.getAttribute("data-lang")); return; }
     if (b.hasAttribute("data-set")) { var k = b.getAttribute("data-set"); FP.setSetting(k, !FP.settings()[k]); }
     else if (b.hasAttribute("data-night")) FP.setSetting("night", b.getAttribute("data-night"));
