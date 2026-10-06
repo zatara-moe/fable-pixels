@@ -11,6 +11,14 @@
 
 No build step and no new services. Everything still runs as plain static files.
 
+## Newest: light/night switch, even cards, no underlined links (Oct 5, 2026, late)
+
+- **A light/night switch in the top bar on every page** (moon for night, sun to go back). Night mode is off unless someone turns it on.
+- Fixed: an earlier build saved the old night-mode default for anyone who changed any setting, so the tint stuck. That saved value is now ignored, and settings only ever save what you actually change.
+- **Path cards line up:** the “stories · ages” line and progress bar sit at the bottom of every card, and on desktop the row shows exactly four cards (three on tablets) with none cut off.
+- **Links are options, not underlines:** the grown-ups card on Home, the three start steps, About’s contact links and the story-ending links are now pill buttons. Links inside sentences are bold purple, never underlined.
+- First steps card now says “Five short, gentle stories.”
+
 ## Newest: v1.2 for families (Oct 5, 2026, night)
 
 All in the grown-ups corner unless noted. Nothing new is sent anywhere; it all stays on the device.

@@ -58,6 +58,19 @@
     document.body.classList.add("has-tabbar");
   }
 
+  /* ---------- light / night switch in the top bar (every page) ---------- */
+  var MOON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
+  var SUN = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  function buildNightSwitch() {
+    var bar = document.querySelector(".topbar-in"); if (!bar || !FP.nightNow) return;
+    var b = document.querySelector(".tb-night");
+    if (!b) { b = document.createElement("button"); b.type = "button"; b.className = "tb-night"; bar.appendChild(b);
+      b.addEventListener("click", function () { FP.setSetting("night", FP.nightNow() ? "off" : "on"); paint(); }); }
+    function paint() { var on = FP.nightNow(); b.innerHTML = on ? SUN : MOON; b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.setAttribute("aria-label", on ? "Night mode is on. Switch to light" : "Switch to night mode"); b.title = on ? "Light" : "Night"; }
+    paint(); document.addEventListener("fp-settings", paint);
+  }
+
   /* ---------- grown-ups gate: a speed bump, not a lock ---------- */
   function buildGate() {
     var openers = document.querySelectorAll("[data-gate]");
@@ -208,8 +221,8 @@
   /* once it's on the home screen, quietly save everything for offline */
   if (FP.isInstalled() && !FP.offlineSaved()) window.addEventListener("load", function () { setTimeout(function () { FP.saveOffline(); }, 4000); });
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { buildTabs(); buildGate(); netLine(); });
-  else { buildTabs(); buildGate(); netLine(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { buildTabs(); buildGate(); netLine(); buildNightSwitch(); });
+  else { buildTabs(); buildGate(); netLine(); buildNightSwitch(); }
 })();
 
 /* The puzzle worlds still store a plain emoji as their icon (worlds.js).

@@ -36,10 +36,17 @@
   FP.settings = function () {
     var s = read("fp_settings", {}), out = {};
     for (var k in DEFAULTS) out[k] = (s && k in s) ? s[k] : DEFAULTS[k];
+    /* An earlier build saved night:"auto" for everyone who changed any setting.
+       Night mode only counts if a grown-up or the top-bar switch actually chose it. */
+    if (!(s && s.nightSet)) out.night = "off";
     return out;
   };
+  /* Save only what was changed, so defaults never get frozen into the device. */
   FP.setSetting = function (k, v) {
-    var s = FP.settings(); s[k] = v; write("fp_settings", s); FP.applySettings();
+    var s = read("fp_settings", {}) || {}; s[k] = v;
+    if (k === "night") s.nightSet = true;
+    write("fp_settings", s); FP.applySettings();
+    try { document.dispatchEvent(new CustomEvent("fp-settings")); } catch (e) {}
   };
   /* wider letters + calm mode are classes on <html>, styled in stories.css */
   FP.applySettings = function () {

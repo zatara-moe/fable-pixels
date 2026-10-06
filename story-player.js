@@ -342,7 +342,7 @@
             S.talk.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") + '</ol>' +
           (S.calmNote ? '<p style="font-size:15px;color:var(--k-ink3)">' + esc(S.calmNote) + '</p>' : '') +
           '<div class="share-row"><button class="btn-soft" data-act="share"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share this story</button><span class="share-msg" id="shareMsg" role="status"></span></div>' +
-          '<a href="grown-ups.html" style="font-size:16px;font-weight:600">See every choice in the grown-ups corner</a>' +
+          '<a class="pill-link" href="grown-ups.html" style="align-self:flex-start">See every choice in the grown-ups corner</a>' +
           deeperHTML() +
         '</div></details>' +
       '</div>';
@@ -361,7 +361,7 @@
     return '<div class="deeper"><h3>New to this story?</h3><p>' + esc(G.what) + '</p>' +
       (G.ask ? '<div class="dq"><b>If they ask: “' + esc(G.ask.q) + '”</b>' + esc(G.ask.a) + '</div>' : '') +
       '<div class="deeper-links">' + links + '</div>' +
-      '<p class="tonight">Tonight: <a href="' + DLC_HOME + DLC_TONIGHT.u + '" rel="noopener" target="_blank">' + esc(DLC_TONIGHT.t) + '</a> on Digital Lutheran Church.</p></div>';
+      '<p class="tonight">Tonight: <a class="pill-link" href="' + DLC_HOME + DLC_TONIGHT.u + '" rel="noopener" target="_blank">' + esc(DLC_TONIGHT.t) + '</a></p></div>';
   }
 
   /* ---------- reading aloud ---------- */

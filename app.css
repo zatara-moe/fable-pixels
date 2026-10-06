@@ -898,8 +898,6 @@ html.fp-night body::after{content:"";position:fixed;inset:0;pointer-events:none;
 .start3 .n{flex-shrink:0;width:34px;height:34px;border-radius:50%;background:var(--k-acc,#6B4FD8);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
 .start3 li b{display:block;font-size:17px;margin-bottom:2px}
 .start3 li span{font-size:15px;color:var(--k-ink2);line-height:1.45}
-.start3 li a,.start3 li button.linkish{display:inline-flex;margin-top:6px;font-weight:600;font-size:15px;color:#3A2E8C;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-family:inherit}
-.start3 .hide{margin-top:10px;background:none;border:0;color:var(--k-ink3);font-size:14px;cursor:pointer;text-decoration:underline;font-family:inherit;min-height:40px}
 
 /* This week's story + moving progress */
 .wk-pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
@@ -919,3 +917,30 @@ html.fp-night body::after{content:"";position:fixed;inset:0;pointer-events:none;
 
 /* Home: "New here?" link in the grown-ups card */
 .trust .trust-links{display:flex;flex-wrap:wrap;gap:6px 18px}
+
+/* ---------- light / night switch in the top bar ---------- */
+.tb-night{flex-shrink:0;width:42px;height:42px;margin-left:6px;border-radius:50%;border:2px solid var(--k-line,#E4DCF5);background:#fff;color:#3A2E8C;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.tb-night:hover,.tb-night:focus-visible{border-color:var(--k-acc,#6B4FD8)}
+.tb-night[aria-pressed="true"]{background:#3A2E8C;color:#FFD66B;border-color:#3A2E8C}
+.topbar-in{gap:8px}
+.topbar-in .tb-nav{margin-left:auto}
+@media print{.tb-night{display:none}}
+
+/* ---------- links are options, not underlined blog links ---------- */
+:where(a){text-decoration:none}
+:where(a):hover{text-decoration:none}
+:where(p a, li a, .sf-credit a, .sis-hub a){font-weight:600;color:#43299E}
+:where(p a, li a):hover{color:var(--k-acc)}
+a.pill-link,button.pill-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;border:2px solid var(--k-line,#E4DCF5);color:#3A2E8C;font:inherit;font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;line-height:1.2}
+a.pill-link:hover,a.pill-link:focus-visible,button.pill-link:hover,button.pill-link:focus-visible{border-color:var(--k-acc,#6B4FD8);color:#3A2E8C}
+.ab-link{display:inline-flex!important;align-items:center;min-height:44px;margin-top:12px!important;padding:0 16px;border-radius:999px;background:#fff;border:2px solid var(--k-line,#E4DCF5);color:#3A2E8C!important;font-weight:600;text-decoration:none!important}
+.ab-link:hover{border-color:var(--k-acc,#6B4FD8)}
+.trust .trust-links{gap:8px 10px}
+.start3 li .pill-link{margin-top:10px}
+.deeper .tonight{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+
+/* ---------- path cards: the same shape, bottoms lined up ---------- */
+.path-card .a{margin-top:auto}
+.path-card .b{flex:0 0 auto}
+@media (min-width:1000px){ .row-scroll .path-card{width:calc((100% - 42px) / 4)} }
+@media (min-width:700px) and (max-width:999px){ .row-scroll .path-card{width:calc((100% - 28px) / 3)} }
