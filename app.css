@@ -944,3 +944,16 @@ a.pill-link:hover,a.pill-link:focus-visible,button.pill-link:hover,button.pill-l
 .path-card .b{flex:0 0 auto}
 @media (min-width:1000px){ .row-scroll .path-card{width:calc((100% - 42px) / 4)} }
 @media (min-width:700px) and (max-width:999px){ .row-scroll .path-card{width:calc((100% - 28px) / 3)} }
+
+/* ---------- Spanish for grown-ups (v1.3) ---------- */
+.es-review{margin:10px 0 0;padding:10px 14px;border-radius:14px;background:#FFF6E5;border:1px dashed #E3C27A;font-size:14px;line-height:1.45;color:var(--k-ink2)}
+main > .es-review{margin:0 0 16px}
+.lang-pill{font-size:15px}
+
+/* Home: grown-ups lock in the top bar (first-time parent review, Oct 6) */
+.tb-lock{flex-shrink:0;width:42px;height:42px;margin-left:auto;border-radius:50%;border:2px solid var(--k-line,#E4DCF5);background:#fff;display:inline-flex;align-items:center;justify-content:center}
+.tb-lock img{width:24px;height:24px}
+.tb-lock + .tb-night,.tb-lock ~ .tb-night{margin-left:8px}
+.tb-lock:hover,.tb-lock:focus-visible{border-color:var(--k-acc,#6B4FD8)}
+@media print{.tb-lock{display:none}}
+@media (max-width:760px){.gu-hero .gu-art{display:none}}

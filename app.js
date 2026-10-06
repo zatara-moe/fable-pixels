@@ -16,7 +16,7 @@
     { id:"home",    name:"Home",    href:"index.html",    img:"img/3d/home.png",       match:["index.html", ""] },
     { id:"paths",   name:"Paths",   href:"paths.html",    img:"img/3d/footprints.png", match:["paths.html"] },
     { id:"stories", name:"Stories", href:"stories.html",  img:"img/3d/book.png",       match:["stories.html", "timeline.html", "feelings.html", "ways.html"] },
-    { id:"play",    name:"Play",    href:"games.html",    img:"img/3d/puzzle.png",     match:["games.html", "word-search.html", "crossword.html", "order.html", "find-it.html", "build.html", "pixels.html", "who-said-it.html"] },
+    { id:"play",    name:"Puzzles", href:"games.html",    img:"img/3d/puzzle.png",     match:["games.html", "word-search.html", "crossword.html", "order.html", "find-it.html", "build.html", "pixels.html", "who-said-it.html"] },
     { id:"me",      name:"Me",      href:"me.html",       img:"img/3d/star.png",       match:["me.html", "passport.html"] }
   ];
   var file = (location.pathname.split("/").pop() || "index.html").toLowerCase();
@@ -69,6 +69,28 @@
     function paint() { var on = FP.nightNow(); b.innerHTML = on ? SUN : MOON; b.setAttribute("aria-pressed", on ? "true" : "false");
       b.setAttribute("aria-label", on ? "Night mode is on. Switch to light" : "Switch to night mode"); b.title = on ? "Light" : "Night"; }
     paint(); document.addEventListener("fp-settings", paint);
+  }
+
+  /* ---------- Home only: a small lock in the top bar, so a first-time parent finds the grown-ups corner
+     without scrolling to the bottom. It opens the same press-and-hold gate. ---------- */
+  function buildGrownLock() {
+    if (!document.getElementById("keep")) return;
+    var bar = document.querySelector(".topbar-in"); if (!bar || bar.querySelector(".tb-lock")) return;
+    var a = document.createElement("a");
+    a.className = "tb-lock"; a.href = "grown-ups.html#start"; a.setAttribute("data-gate", "");
+    a.setAttribute("aria-label", "For grown-ups"); a.title = "For grown-ups";
+    a.innerHTML = '<img src="img/3d/lock.png" alt="">';
+    bar.appendChild(a);
+  }
+
+  /* ---------- language for grown-ups: a one-tap switch on Home (grown-up text only) ---------- */
+  function buildLangPill() {
+    var b = document.getElementById("langPill"); if (!b || !FP.lang) return;
+    var es = FP.lang() === "es";
+    b.textContent = es ? "English" : "Español";
+    b.setAttribute("lang", es ? "en" : "es");
+    b.setAttribute("aria-label", es ? "Grown-up notes in English" : "Notas para adultos en español");
+    b.onclick = function () { FP.setLang(es ? "en" : "es"); };
   }
 
   /* ---------- grown-ups gate: a speed bump, not a lock ---------- */
@@ -130,7 +152,7 @@
   };
 
   /* ---------- version (shown in the grown-ups corner) ---------- */
-  FP.VERSION = "2026.10.05";
+  FP.VERSION = "2026.10.06";
 
   /* ---------- sharing: the phone's share sheet, or copy the link ---------- */
   FP.share = function (o) {
@@ -221,8 +243,8 @@
   /* once it's on the home screen, quietly save everything for offline */
   if (FP.isInstalled() && !FP.offlineSaved()) window.addEventListener("load", function () { setTimeout(function () { FP.saveOffline(); }, 4000); });
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { buildTabs(); buildGate(); netLine(); buildNightSwitch(); });
-  else { buildTabs(); buildGate(); netLine(); buildNightSwitch(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { buildTabs(); buildGrownLock(); buildGate(); netLine(); buildNightSwitch(); buildLangPill(); });
+  else { buildTabs(); buildGrownLock(); buildGate(); netLine(); buildNightSwitch(); buildLangPill(); }
 })();
 
 /* The puzzle worlds still store a plain emoji as their icon (worlds.js).

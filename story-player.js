@@ -9,6 +9,10 @@
   var root = document.getElementById("player");
   if (!S || !root) { if (root) root.innerHTML = '<p class="empty-k">This story could not load. <a href="index.html">Go Home</a></p>'; return; }
   var esc = FP.esc, W = FP.wordsHTML;
+  function endDot(t) { return /[.!?…]$/.test(t) ? t : t + "."; }
+  /* Spanish for grown-ups (es.js): E holds this story's notes; kids' words stay English */
+  var E = FP.esStory ? FP.esStory(ID) : null, T = FP.T || function (x) { return x; }, BK = FP.books || function (x) { return x; };
+  function ref(r) { return E ? BK(r) : r; }
   var N = S.scenes.length;
   var ICON = {
     home: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2A2140" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7 M5 10v10h14V10"/></svg>',
@@ -50,7 +54,7 @@
   function rolesOf() {
     var out = [];
     S.scenes.forEach(function (sc) {
-      if (!sc.pov) return;
+      if (!sc.pov || !/^Now YOU are /.test(sc.pov)) return;
       var r = sc.pov.replace(/^Now YOU are /, "").replace(/!$/, "");
       if (/ again$/.test(r) || out.indexOf(r) >= 0) return;
       out.push(r);
@@ -141,6 +145,8 @@
             bfRow("Reading together", s.together ? "On: the voice stays quiet and your question shows on every page" : "Off: the story reads itself aloud", "together", s.together ? "Turn off" : "Turn on") +
             bfRow("Break after", s.stop ? s.stop + (s.stop === 1 ? " story" : " stories") + ", then Pip suggests a rest" : "No limit", "stop-n", "Change") +
             bfRow("Sounds", s.sound ? "On" : "Off", "sound", s.sound ? "Turn off" : "Turn on") +
+            (E && E.heads ? '<div class="bf-row"><span class="bf-k">' + esc(T("Heads up")) + '</span><span class="bf-v">' + esc(E.heads) + '</span></div>' : '') +
+            (E ? '<p class="es-review">' + esc(FP.REVIEW) + '</p>' : '') +
           '</div></details>' +
         '</div>' +
       '</div>';
@@ -247,8 +253,8 @@
           '<div class="rd-nav">' + (st.i > 0 ? '<button class="btn-soft" data-act="back">Back</button>' : '') +
             '<span class="sp"></span>' + ph.foot + '</div>' +
           '<details class="rd-grown"' + (FP.settings().together ? ' open' : '') + '><summary>For grown-ups' + (sc.grownAsk ? ': a question to ask' : '') + '</summary>' +
-            (sc.grownAsk ? '<p>' + esc(sc.grownAsk) + '</p>' : '') +
-            '<p class="rd-ref"><img src="img/3d/book.png" alt="">This story is in <b>' + esc(S.ref) + '</b>. ' + (bibleRef() ? 'The words marked “Words from the Bible” follow ' + esc(bibleRef()) + ', shortened for kids. ' : 'This page retells the story in our own words. ') + (S.freescripture ? '<a href="' + S.freescripture + '" rel="noopener" target="_blank">Read it together</a>' : '') + '</p></details>' +
+            (sc.grownAsk ? '<p>' + esc((E && E.grown[st.i]) || sc.grownAsk) + '</p>' : '') +
+            '<p class="rd-ref"><img src="img/3d/book.png" alt="">' + esc(T("This story is in")) + ' <b>' + esc(ref(S.ref)) + '</b>. ' + (bibleRef() ? esc(T("The words marked “Words from the Bible” follow")) + ' ' + esc(ref(bibleRef())) + esc(T(", shortened for kids.")) + ' ' : esc(T("This page retells the story in our own words.")) + ' ') + (S.freescripture ? '<a href="' + S.freescripture + '" rel="noopener" target="_blank">' + esc(E ? T("Read it together (in English)") : "Read it together") + '</a>' : '') + '</p></details>' +
         '</article>' +
       '</div>';
   }
@@ -289,7 +295,7 @@
     var cardText = "";
     if (card) {
       var mine = card.sc.choices[st.picks[card.i]], theirs = choiceById(card.sc, card.sc.taken);
-      cardText = 'I chose “' + mine.label + '.”' + (theirs ? ' ' + card.sc.who.replace(/ chose$/, "") + ' chose “' + theirs.label + '.”' : '');
+      cardText = 'I chose “' + endDot(mine.label) + '”' + (theirs ? ' ' + card.sc.who.replace(/ chose$/, "") + ' chose “' + endDot(theirs.label) + '”' : '');
     }
     var limit = s.stop > 0 && FP.sessionCount() >= s.stop;
     /* what comes next: the path, Part 2, or play again */
@@ -335,12 +341,12 @@
         '<a class="end1-order" href="order.html?s=' + ID + '"><img src="img/3d/puzzle.png" alt=""><span><b>Put it in order</b><br>Can you remember what happened first?</span></a>' +
         /* everything for grown-ups, one tap away */
         '<details class="end1-grown"><summary>For grown-ups: verse, questions and an “Ask me” card</summary><div class="end1-gbody">' +
-          '<p style="font-size:17px"><b>The big idea:</b> ' + esc(S.bigIdea.body) + '</p>' +
+          '<p style="font-size:17px"><b>The big idea:</b> ' + esc(E ? E.idea_b : S.bigIdea.body) + '</p>' +
           (card ? '<div class="ask-card"><img src="' + S.art + '" alt=""><div><div class="t">Ask me about ' + esc(S.title.replace(/^The /, "the ")) + '!</div><p style="font-size:17px">' + esc(cardText) + '</p></div></div>' : '') +
-          (s.refs ? '<p class="verse">' + esc(S.verse.t) + '<span class="ref">' + esc(S.verse.r) + ' (BSB) · The whole story: ' + esc(S.ref) + '</span></p>' : '') +
+          (s.refs ? '<p class="verse">' + esc(S.verse.t) + '<span class="ref">' + esc(ref(S.verse.r)) + ' ' + esc(T("(BSB, in English)").replace(/, in English/, E ? ", en inglés" : "")) + ' · ' + esc(T("The whole story:")) + ' ' + esc(ref(S.ref)) + '</span></p>' : '') +
           '<h3 style="margin:10px 0 4px">Talk about it together</h3><ol style="padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:17px">' +
-            S.talk.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") + '</ol>' +
-          (S.calmNote ? '<p style="font-size:15px;color:var(--k-ink3)">' + esc(S.calmNote) + '</p>' : '') +
+            ((E && E.talk) || S.talk).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") + '</ol>' +
+          (S.calmNote ? '<p style="font-size:15px;color:var(--k-ink3)">' + esc(E ? E.calm : S.calmNote) + '</p>' : '') +
           '<div class="share-row"><button class="btn-soft" data-act="share"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share this story</button><span class="share-msg" id="shareMsg" role="status"></span></div>' +
           '<a class="pill-link" href="grown-ups.html" style="align-self:flex-start">See every choice in the grown-ups corner</a>' +
           deeperHTML() +
@@ -357,11 +363,28 @@
     if (S.freescripture) links += '<a href="' + S.freescripture + '" rel="noopener" target="_blank">Read the whole story<small>Free Scripture · ' + esc(S.ref) + '</small></a>';
     if (typeof LW_NEXT !== "undefined" && LW_NEXT[ID]) links += '<a href="' + FP_HANDOFF.url(ID) + '" rel="noopener" target="_blank">' + esc(LW_NEXT[ID].t) + '<small>Luther’s World · what it teaches, ages 10+</small></a>';
     if (G && G.dlc) links += '<a href="' + DLC_HOME + G.dlc.u + '" rel="noopener" target="_blank">' + esc(G.dlc.t) + '<small>Digital Lutheran Church · for you</small></a>';
+    if (E && G) return deeperES(G);
     if (!G) return '<p class="sister">Going deeper? Read the whole story on <a href="' + S.freescripture + '" rel="noopener" target="_blank">Free Scripture</a>.</p>';
     return '<div class="deeper"><h3>New to this story?</h3><p>' + esc(G.what) + '</p>' +
       (G.ask ? '<div class="dq"><b>If they ask: “' + esc(G.ask.q) + '”</b>' + esc(G.ask.a) + '</div>' : '') +
       '<div class="deeper-links">' + links + '</div>' +
       '<p class="tonight">Tonight: <a class="pill-link" href="' + DLC_HOME + DLC_TONIGHT.u + '" rel="noopener" target="_blank">' + esc(DLC_TONIGHT.t) + '</a></p></div>';
+  }
+
+  /* the same block for Spanish-speaking grown-ups: where each link goes, and in which language */
+  function deeperES(G) {
+    var links = '';
+    if (S.freescripture) links += '<a href="' + S.freescripture + '" rel="noopener" target="_blank">' + esc(T("Read the whole story")) + '<small>' + esc(T("Free Scripture · in English")) + ' · ' + esc(ref(S.ref)) + '</small></a>';
+    if (typeof LW_NEXT !== "undefined" && LW_NEXT[ID]) {
+      var u = LW_NEXT[ID].u, has = FP.lwHasES(u);
+      links += '<a href="' + FP.lwES(u) + '" rel="noopener" target="_blank">' + esc(has ? E.lwt : "Historias bíblicas en español") + '<small>' + esc(has ? T("Luther’s World · in Spanish, ages 10+") : "Luther’s World · desde 10 años") + '</small></a>';
+    }
+    if (G.dlc) links += '<a href="' + DLC_HOME + G.dlc.u + '" rel="noopener" target="_blank">' + esc(E.dlc || G.dlc.t) + '<small>' + esc(T("Digital Lutheran Church · for you, in English")) + '</small></a>';
+    return '<div class="deeper" lang="es"><h3>' + esc(T("New to this story?")) + '</h3><p>' + esc(E.what) + '</p>' +
+      (E.q ? '<div class="dq"><b>' + esc(T("If they ask:")) + ' “' + esc(E.q) + '”</b>' + esc(E.a) + '</div>' : '') +
+      '<div class="deeper-links">' + links + '</div>' +
+      '<p class="tonight">' + esc(T("Tonight:")) + ' <a class="pill-link" href="' + DLC_HOME + DLC_TONIGHT.u + '" rel="noopener" target="_blank">' + esc(T("A bedtime prayer with kids (in English)")) + '</a></p>' +
+      '<p class="es-review">' + esc(FP.REVIEW) + '</p></div>';
   }
 
   /* ---------- reading aloud ---------- */
@@ -492,7 +515,7 @@
     else if (act === "cover") { save(false); go("cover"); }
     else if (act === "lw-later" || act === "lw-go") { FP_HANDOFF.hide(ID); if (act === "lw-later") { var ln = el("lwNext"); if (ln) ln.remove(); } return; }
     else if (act === "share" && FP.share) {
-      FP.share({ title: S.title + " on Fable Pixels", text: "We played “" + S.title + "” on Fable Pixels. Free Bible stories kids step inside.", url: FP.SITE + S.page }).then(function (r) {
+      FP.share({ title: S.title + " on Fable Pixels", text: E ? T("We played") + " “" + S.title + "” " + T("on Fable Pixels. Free Bible stories kids step inside.") : "We played “" + S.title + "” on Fable Pixels. Free Bible stories kids step inside.", url: FP.SITE + S.page }).then(function (r) {
         var m = el("shareMsg"); if (m) m.textContent = r === "copied" ? "Link copied." : r === "shared" ? "Shared." : r === "failed" ? "Couldn’t share from this browser." : "";
       });
     }

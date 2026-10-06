@@ -6,10 +6,10 @@ Fable Pixels is organized like an app, the same way freescripture.org and luther
 
 | Tab | Page | What's there |
 |---|---|---|
-| Home | `index.html` | Keep going, Story of the week (or the Christmas/Easter story in season), "How are you feeling?", Paths, Way of knowing of the week, Newest stories |
+| Home | `index.html` | Start here (In the Beginning on a first visit, or a story someone sent), Keep going, Story of the week (or the Christmas/Easter story in season), "How are you feeling?", Paths, Way of knowing of the week, Newest stories |
 | Paths | `paths.html` | Eleven guided sets of stories. `paths.html?p=<id>` shows one path as a trail. Finish them all to earn the path's stamp |
 | Stories | `stories.html` | Every story by shelf, age or length. Links to the Bible timeline, feelings and 8 ways to know |
-| Play | `games.html`, `order.html` | Word searches, crosswords, and **Put it in order** (sequence each story's parts, with hints and no timer) |
+| Puzzles | `games.html`, `order.html` | Word searches, crosswords, and **Put it in order** (sequence each story's parts, with hints and no timer) |
 | Me | `me.html` | Who's playing, badges, path stamps, story stamps, ways of knowing used, puzzle passport |
 
 Phones and small tablets get a bottom tab bar and **no footer** (About, Privacy and the grown-ups corner live at the bottom of the Me tab). Desktops use the top navigation and a one-line footer. Story pages hide the bottom bar; on phones the story cover shows one way back instead of the tabs.
@@ -30,6 +30,14 @@ The grown-ups corner (`grown-ups.html`) stays behind the press-and-hold gate. An
 - **This week’s story:** `fp_week` {id, at}; set in the grown-ups corner or by `index.html?week=<id>`; lasts 8 days
 - **Share:** `FP.share()` in `app.js` (share sheet, or copy link)
 - **Move progress:** `FP.exportProgress()` / `FP.importProgress()` / `FP.progressCode()` in `story-kit.js`; every `fp*` key except offline/session flags
+
+## Spanish for grown-ups (v1.3, Phase 1)
+
+- **Setting:** `lang` in `fp_settings` (`en` default, `es`). Switched from “Language for grown-ups” in the grown-ups corner, or the “Español / English” pill on Home's grown-ups card. Switching reloads the page.
+- **Loading:** when `lang` is `es`, `story-kit.js` writes in `es.js`, so it runs before `app.js` and the page. English visitors never download it.
+- **`es.js`** is generated: edit `es/ui.py` (interface phrases, number patterns, Bible book names, Spanish Luther's World pages) and `es/es-1..4.json` (each story's grown-up notes), then run `python3 tools/make_es.py`. It provides `FP.T()`, `FP.esStory(id)`, `FP.books()`, `FP.lwES()`.
+- **What turns Spanish:** the grown-ups corner, Privacy and About (whole pages); on Home, Me and story pages only the grown-up parts (Home's grown-ups card, the “For grown-ups” folds, “New to this story?”, the footer, the press-and-hold gate). Kids' story words, story titles, choices and the “Ask me” cards stay English. Anything marked `data-en` is left alone.
+- Every Spanish grown-up surface shows “Traducción en revisión…” until a native speaker has read it.
 
 ## Where it's all set (stories.js)
 

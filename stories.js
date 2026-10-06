@@ -3765,7 +3765,7 @@ var FEELINGS = [
 
 /* Paths: short guided sets of stories. Finish them all to earn the path’s stamp. */
 var PATHS = [
-  { id:"start-here",   title:"First steps",            img:IMG("seedling"), ages:"Ages 4–6",
+  { id:"start-here",   title:"First steps",            img:IMG("seedling"), ages:"Ages 4–8",
     blurb:"Five short, gentle stories. A perfect first adventure.", color:"#E0F5D6",
     stories:["creation","children","mustard-seed","lost-sheep","storm"] },
   { id:"christmas",    title:"Christmas",             img:IMG("star"),     ages:"Ages 4–11",

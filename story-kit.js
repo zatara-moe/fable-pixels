@@ -32,7 +32,7 @@
   FP.riderKey = function (idx) { return "r" + (typeof idx === "number" ? idx : FP.riders().active); };
 
   /* ---------- settings (set by grown-ups, used everywhere) ---------- */
-  var DEFAULTS = { read: true, wide: false, calm: false, refs: true, stop: 0, older: false, sound: true, together: false, night: "off" };
+  var DEFAULTS = { read: true, wide: false, calm: false, refs: true, stop: 0, older: false, sound: true, together: false, night: "off", lang: "en" };
   FP.settings = function () {
     var s = read("fp_settings", {}), out = {};
     for (var k in DEFAULTS) out[k] = (s && k in s) ? s[k] : DEFAULTS[k];
@@ -68,6 +68,17 @@
   if (darkMQ && darkMQ.addEventListener) darkMQ.addEventListener("change", function () { FP.applySettings(); });
   setInterval(function () { FP.applySettings(); }, 5 * 60 * 1000);
   FP.applySettings();
+
+  /* ---------- language for grown-ups (Phase 1: English or Spanish) ----------
+     Only the grown-up text changes. Kids' stories stay in English.
+     es.js is written in right here, so it runs before app.js and the page's own scripts. */
+  FP.lang = function () { return FP.settings().lang === "es" ? "es" : "en"; };
+  FP.T = FP.T || function (s) { return s; };
+  FP.esStory = FP.esStory || function () { return null; };
+  FP.setLang = function (l) { FP.setSetting("lang", l === "es" ? "es" : "en"); location.reload(); };
+  if (FP.lang() === "es" && document.readyState === "loading") {
+    try { document.write('<script src="es.js"><\/script>'); } catch (e) {}
+  }
 
   /* ---------- this week's story (picked by a grown-up, or set by a shared link) ----------
      Stored as fp_week {id, at}. Lasts 8 days, then Home goes back to its own pick. */

@@ -224,6 +224,7 @@
 <script>
 (function () {
   var esc = FP.esc, viewIdx = FP.riders().active, when = "car";
+  function endDot(t) { return /[.!?…]$/.test(t) ? t : t + "."; }
   buildPixelBrand(document.getElementById("pxBrand"));
 
   function storiesFor(idx) {
@@ -255,6 +256,7 @@
       });
     });
     var nL = Object.keys(lensSet).length;
+    document.getElementById("stats").style.display = list.length ? "" : "none";
     document.getElementById("stats").innerHTML =
       '<div class="stat"><b>' + list.length + '</b><span>' + (list.length === 1 ? 'story' : 'stories') + ' started (' + finished + ' finished)</span></div>' +
       '<div class="stat"><b>' + choices + '</b><span>choices made</span></div>' +
@@ -262,6 +264,8 @@
       '<div class="stat"><b>' + diff + '</b><span>times they chose differently from the Bible character</span></div>';
   }
 
+  /* Spanish notes for grown-ups, when chosen (es.js); kids' words stay English */
+  function gAsk(id, i, sc) { var E = FP.esStory(id); return (E && E.grown[i]) || sc.grownAsk; }
   function renderMoments(list) {
     var box = document.getElementById("moments");
     if (!list.length) { box.innerHTML = '<div class="empty-k">Nothing played yet on this device. When your child plays a story, their choices will show up here.</div>'; return; }
@@ -273,13 +277,13 @@
           var mine = sc.choices[x.p.picks[i]], theirs = sc.taken != null ? sc.choices[sc.taken] : null;
           cards += '<div class="moment"><div class="top"><img src="' + mine.img + '" alt=""><span><span class="st">' + esc(x.S.title) + ' · ' + esc(actName) + '</span><span class="mt">' + esc(sc.ask) + '</span></span></div>' +
             '<div class="tags"><span>They chose: <b>' + esc(mine.label) + '</b></span>' + (theirs ? '<span class="b">' + esc(sc.who) + ': <b>' + esc(theirs.label) + '</b></span>' : '<span class="b">The Bible leaves this one open</span>') + '</div>' +
-            '<div class="askq"><img src="img/3d/bulb.png" alt=""><span><b>Ask:</b> ' + esc(sc.grownAsk) + '</span></div></div>';
+            '<div class="askq"><img src="img/3d/bulb.png" alt=""><span><b>Ask:</b> ' + esc(gAsk(x.id, i, sc)) + '</span></div></div>';
         }
         var seen = (x.p.lenses || {})[i];
         if (sc.type === "lens" && seen && seen.length) {
           cards += '<div class="moment"><div class="top"><img src="' + LENSES[seen[0]].img + '" alt=""><span><span class="st">' + esc(x.S.title) + ' · ' + esc(actName) + '</span><span class="mt">' + esc(sc.ask) + '</span></span></div>' +
             '<div class="tags">' + seen.map(function (k) { return '<span>They looked with: <b>' + esc(LENSES[k].kid) + '</b> (' + esc(LENSES[k].tok) + ')</span>'; }).join("") + '</div>' +
-            '<div class="askq"><img src="img/3d/bulb.png" alt=""><span><b>Ask:</b> ' + esc(sc.grownAsk) + '</span></div></div>';
+            '<div class="askq"><img src="img/3d/bulb.png" alt=""><span><b>Ask:</b> ' + esc(gAsk(x.id, i, sc)) + '</span></div></div>';
         }
       });
       return '<h3 style="font-size:22px;margin:18px 0 10px">' + esc(x.S.title) + (x.p.done ? ' · finished' : ' · in progress') + '</h3><div class="grid-auto">' + (cards || '<div class="empty-k">They opened this story but haven’t made a choice yet.</div>') + '</div>';
@@ -292,12 +296,12 @@
     bed: { label: "At bedtime", when: "At bedtime (quiet)", tip: "Calm and slow. It’s fine if the answer is just a hug." }
   };
   function renderPrompt(list) {
-    var S = list.length ? list[0].S : STORIES[STORY_ORDER[0]];
+    var sid = list.length ? list[0].id : STORY_ORDER[0], S = STORIES[sid], E = FP.esStory(sid);
     var k = { car: 0, dinner: 1, bed: 2 }[when];
     document.getElementById("when").innerHTML = Object.keys(TIPS).map(function (w) {
       return '<button data-when="' + w + '" aria-pressed="' + (w === when) + '">' + TIPS[w].label + '</button>';
     }).join("");
-    document.getElementById("prompt").innerHTML = '<span class="when">' + TIPS[when].when + ' · from ' + esc(S.title) + '</span><span class="pt">' + esc(S.talk[k]) + '</span><span class="tip">' + TIPS[when].tip + '</span>';
+    document.getElementById("prompt").innerHTML = '<span class="when">' + TIPS[when].when + ' · from ' + esc(S.title) + '</span><span class="pt">' + esc(E ? E.talk[k] : S.talk[k]) + '</span><span class="tip">' + TIPS[when].tip + '</span>';
   }
   document.getElementById("when").addEventListener("click", function (e) {
     var b = e.target.closest("[data-when]"); if (!b) return; when = b.getAttribute("data-when"); renderPrompt(storiesFor(viewIdx));
@@ -315,7 +319,7 @@
       var mine = pick.sc.choices[x.p.picks[pick.i]], theirs = pick.sc.taken != null ? pick.sc.choices[pick.sc.taken] : null;
       var name = (FP.riders().list[viewIdx] || {}).name || "";
       return '<div class="ask-card"><img src="' + x.S.art + '" alt=""><div><div class="t">Ask ' + esc(name || "me") + ' about ' + esc(x.S.title.replace(/^The /, "the ")) + '!</div>' +
-        '<p style="font-size:17px">I chose “' + esc(mine.label) + '.”' + (theirs ? ' ' + esc(pick.sc.who.replace(/ chose$/, "")) + ' chose “' + esc(theirs.label) + '.”' : '') + '</p></div></div>';
+        '<p style="font-size:17px">I chose “' + esc(endDot(mine.label)) + '”' + (theirs ? ' ' + esc(pick.sc.who.replace(/ chose$/, "")) + ' chose “' + esc(endDot(theirs.label)) + '”' : '') + '</p></div></div>';
     }).join("");
   }
   document.getElementById("printBtn").onclick = function () { try { window.print(); } catch (e) {} };
@@ -343,10 +347,13 @@
       [["off", "Off"], ["auto", "Like this device"], ["evening", "7pm–7am"], ["on", "Always"]].map(function (o) { return '<button data-night="' + o[0] + '" aria-pressed="' + (s.night === o[0]) + '">' + o[1] + '</button>'; }).join("") + '</div></div>';
     h += '<div class="set-line"><div class="lbl"><b>Gentle stopping point</b><span>After this many stories in one visit, Pip suggests a break.</span></div><div class="seg-k">' +
       [[1, "1"], [2, "2"], [3, "3"], [0, "No limit"]].map(function (o) { return '<button data-stop="' + o[0] + '" aria-pressed="' + (s.stop === o[0]) + '">' + o[1] + '</button>'; }).join("") + '</div></div>';
+    h += '<div class="set-line"><div class="lbl"><b>Language for grown-ups</b><span>Notes, questions and this corner in Spanish. The stories themselves stay in English for now.</span></div><div class="seg-k" data-en>' +
+      [["en", "English"], ["es", "Español"]].map(function (o) { return '<button data-lang="' + o[0] + '" lang="' + o[0] + '" aria-pressed="' + (FP.lang() === o[0]) + '">' + o[1] + '</button>'; }).join("") + '</div></div>';
     document.getElementById("settings").innerHTML = h;
   }
   document.getElementById("settings").addEventListener("click", function (e) {
-    var b = e.target.closest("[data-set],[data-stop],[data-night]"); if (!b) return;
+    var b = e.target.closest("[data-set],[data-stop],[data-night],[data-lang]"); if (!b) return;
+    if (b.hasAttribute("data-lang")) { if (b.getAttribute("data-lang") !== FP.lang()) FP.setLang(b.getAttribute("data-lang")); return; }
     if (b.hasAttribute("data-set")) { var k = b.getAttribute("data-set"); FP.setSetting(k, !FP.settings()[k]); }
     else if (b.hasAttribute("data-night")) FP.setSetting("night", b.getAttribute("data-night"));
     else FP.setSetting("stop", +b.getAttribute("data-stop"));
@@ -355,8 +362,8 @@
 
   function renderSources() {
     document.getElementById("sources").innerHTML = STORY_ORDER.map(function (id) {
-      var S = STORIES[id];
-      return '<div class="feature"><img src="' + S.art + '" alt=""><span><b>' + esc(S.title) + '</b>' + esc(S.ref) + '<span class="src-links"><a class="src-btn" href="' + S.page + '">Play</a><a class="src-btn" href="' + S.freescripture + '" rel="noopener" target="_blank">Read it on Free Scripture</a>' + ((typeof GROWN_UPS !== "undefined" && GROWN_UPS[id] && GROWN_UPS[id].dlc) ? '<a class="src-btn" href="' + DLC_HOME + GROWN_UPS[id].dlc.u + '" rel="noopener" target="_blank">' + esc(GROWN_UPS[id].dlc.t) + '</a>' : '') + '</span></span></div>';
+      var S = STORIES[id], E = FP.esStory(id);
+      return '<div class="feature"><img src="' + S.art + '" alt=""><span><b>' + esc(S.title) + '</b>' + (E ? '<span lang="es">' + esc(E.title_es) + ' · </span>' : '') + esc(S.ref) + '<span class="src-links"><a class="src-btn" href="' + S.page + '">Play</a><a class="src-btn" href="' + S.freescripture + '" rel="noopener" target="_blank">Read it on Free Scripture</a>' + ((typeof GROWN_UPS !== "undefined" && GROWN_UPS[id] && GROWN_UPS[id].dlc) ? '<a class="src-btn" href="' + DLC_HOME + GROWN_UPS[id].dlc.u + '" rel="noopener" target="_blank">' + esc((E && E.dlc) || GROWN_UPS[id].dlc.t) + '</a>' : '') + '</span></span></div>';
     }).join("");
   }
 

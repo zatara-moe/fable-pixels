@@ -11,6 +11,25 @@
 
 No build step and no new services. Everything still runs as plain static files.
 
+## Newest: first-time parent fixes (Oct 6, 2026)
+
+- **A lock button in Home's top bar** opens the press-and-hold gate straight to “New here? Three steps.” Parents no longer have to scroll to the bottom of Home to find the grown-ups corner.
+- **First visit starts with In the Beginning**, the first of the First steps stories, instead of Jonah. Now Home and the grown-ups' three steps give the same answer to “where do we start?”
+- **A shared story leads:** opening a `?week=` link shows that story at the top of Home as “Sent to you” until it's played.
+- Story covers list only real roles under “You’ll be” (no more “Now YOU live in the garden” as a role).
+- **The puzzles tab is now called “Puzzles”** (it was “Play,” the same word as every story button). It still opens the same page.
+- First steps is marked **Ages 4–8**, matching its five stories.
+- Grown-ups corner on a phone: the big picture is gone, so the three steps show without scrolling, and the four stat boxes stay hidden until a story has been played.
+
+## Newest: Spanish for grown-ups (Oct 5, 2026, v1.3 Phase 1)
+
+- **“Language for grown-ups: English | Español”** in the grown-ups corner settings, and an **Español** pill on Home's grown-ups card.
+- In Spanish: the grown-ups corner, Privacy and About; every story's “For grown-ups” folds (the question to ask on each page, the big idea, talk questions, the calm note, “New to this story?” with its “If they ask” answer); Home's grown-ups card, the footer and the press-and-hold gate. Bible references use Spanish book names (Lucas 17:11–19).
+- **The kids' stories stay in English**, along with story titles, their choices and the “Ask me” cards, so a child plays exactly what they always played.
+- Doors are labeled by language: Free Scripture and Digital Lutheran Church say “en inglés”; Luther's World opens its Spanish edition (the matching lesson where one exists, otherwise its Spanish Bible-story trail). Key verses stay BSB, marked “(BSB, en inglés)”.
+- Every Spanish surface carries **“Traducción en revisión”** with the email address, until a native-speaking reader has gone through it.
+- Also fixed: “Ask me” cards no longer print a double period when a choice already ends in one.
+
 ## Newest: light/night switch, even cards, no underlined links (Oct 5, 2026, late)
 
 - **A light/night switch in the top bar on every page** (moon for night, sun to go back). Night mode is off unless someone turns it on.
@@ -111,7 +130,7 @@ The library goes from 20 to **40 stories**, and from 7 to **11 paths**. Every ne
 
 - **What to expect:** every story's start screen now shows how long it is, who you'll get to be, a one-line heads-up about any scary or sad part, and whether calm mode helps. Tap the speaker to hear it.
 - **Screens left:** a small counter in the corner of each story picture ("4 more to go", then "Last screen!").
-- **Put it in order** (`order.html`, in the Play tab): tap a story's pictures in the order they happened. It has hints and gentle retries, with no timer and no score. Every story's ending links to it, and the Me tab counts them.
+- **Put it in order** (`order.html`, in the Puzzles tab): tap a story's pictures in the order they happened. It has hints and gentle retries, with no timer and no score. Every story's ending links to it, and the Me tab counts them.
 
 ## Newest: the app framework
 
