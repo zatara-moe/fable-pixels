@@ -1,4 +1,4 @@
-# Writing FablePixels stories
+# Writing Fable Pixels stories
 
 How the story mode works, and how to add a story without touching any code.
 

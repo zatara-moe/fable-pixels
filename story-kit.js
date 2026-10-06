@@ -4,7 +4,7 @@
    grown-ups corner: players (riders), settings, saved story
    progress, and read-aloud with word highlighting.
    Everything is stored on this device only (localStorage).
-   Keys: fp_riders (shared with the puzzles), fp_settings, fp_stories.
+   Keys: fp_riders (shared with the puzzles), fp_settings, fp_stories, fp_week.
    ============================================================ */
 (function () {
   var FP = window.FP = window.FP || {};
@@ -32,7 +32,7 @@
   FP.riderKey = function (idx) { return "r" + (typeof idx === "number" ? idx : FP.riders().active); };
 
   /* ---------- settings (set by grown-ups, used everywhere) ---------- */
-  var DEFAULTS = { read: true, wide: false, calm: false, refs: true, stop: 0, older: false, sound: true, together: false };
+  var DEFAULTS = { read: true, wide: false, calm: false, refs: true, stop: 0, older: false, sound: true, together: false, night: "auto" };
   FP.settings = function () {
     var s = read("fp_settings", {}), out = {};
     for (var k in DEFAULTS) out[k] = (s && k in s) ? s[k] : DEFAULTS[k];
@@ -46,8 +46,71 @@
     var s = FP.settings(), h = document.documentElement;
     h.classList.toggle("fp-wide", !!s.wide);
     h.classList.toggle("fp-calm", !!s.calm);
+    h.classList.toggle("fp-night", FP.nightNow());
   };
+  /* Night mode: a warm, dimmed screen for bedtime (not a grey "dark mode").
+     off · auto (when this device is set to dark) · evening (7pm to 7am) · on */
+  var darkMQ = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  FP.nightNow = function () {
+    var n = FP.settings().night, hr = new Date().getHours();
+    if (n === "on") return true;
+    if (n === "evening") return hr >= 19 || hr < 7;
+    if (n === "auto") return !!(darkMQ && darkMQ.matches);
+    return false;
+  };
+  if (darkMQ && darkMQ.addEventListener) darkMQ.addEventListener("change", function () { FP.applySettings(); });
+  setInterval(function () { FP.applySettings(); }, 5 * 60 * 1000);
   FP.applySettings();
+
+  /* ---------- this week's story (picked by a grown-up, or set by a shared link) ----------
+     Stored as fp_week {id, at}. Lasts 8 days, then Home goes back to its own pick. */
+  FP.week = function () {
+    var w = read("fp_week", null);
+    if (!w || !w.id || typeof STORIES === "undefined" || !STORIES[w.id]) return null;
+    if (Date.now() - (w.at || 0) > 8 * 86400000) return null;
+    return w;
+  };
+  FP.setWeek = function (id, by) {
+    if (!id) { try { localStorage.removeItem("fp_week"); } catch (e) {} return; }
+    write("fp_week", { id: id, at: Date.now(), by: by || "grown-up" });
+  };
+
+  /* ---------- move progress to another device (no accounts) ----------
+     Everything Fable Pixels saves lives in localStorage keys starting with "fp".
+     Export bundles them into one small JSON file or a copyable code; import writes them back. */
+  var SKIP = { fp_offline: 1, fp_session: 1, fp_session_done: 1 };
+  FP.exportProgress = function () {
+    var data = {};
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf("fp") === 0 && !SKIP[k]) data[k] = localStorage.getItem(k);
+      }
+    } catch (e) {}
+    return { app: "fable-pixels", v: 1, at: new Date().toISOString(), data: data };
+  };
+  FP.progressCode = function () {
+    var json = JSON.stringify(FP.exportProgress());
+    try { return "FP1:" + btoa(unescape(encodeURIComponent(json))); } catch (e) { return ""; }
+  };
+  FP.importProgress = function (input) {
+    var obj = input;
+    try {
+      if (typeof input === "string") {
+        var t = input.trim();
+        if (t.indexOf("FP1:") === 0) t = decodeURIComponent(escape(atob(t.slice(4).replace(/\s+/g, ""))));
+        obj = JSON.parse(t);
+      }
+    } catch (e) { return { ok: false, why: "That doesn’t look like a Fable Pixels file or code." }; }
+    if (!obj || obj.app !== "fable-pixels" || !obj.data) return { ok: false, why: "That doesn’t look like a Fable Pixels file or code." };
+    var n = 0;
+    try {
+      Object.keys(obj.data).forEach(function (k) {
+        if (k.indexOf("fp") === 0 && !SKIP[k] && typeof obj.data[k] === "string") { localStorage.setItem(k, obj.data[k]); n++; }
+      });
+    } catch (e) { return { ok: false, why: "This device wouldn’t let us save. Is it in private browsing?" }; }
+    return { ok: true, n: n };
+  };
 
   /* ---------- little sounds (made in the browser, no audio files) ----------
      Soft and short. Calm mode makes them quieter and skips the bigger ones.

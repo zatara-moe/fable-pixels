@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Not here: Fable Pixels</title>
+<meta name="description" content="That page isn’t here. Pick a story instead.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#6B4FD8">
+<link rel="apple-touch-icon" href="img/app/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fable Pixels">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="stories.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="fpk" data-tab="">
+<header class="topbar">
+  <div class="topbar-in" style="max-width:1180px">
+    <a class="tb-brand" href="index.html"><span class="px-grid" id="pxBrand"></span><span>Fable Pixels</span></a>
+    <nav class="tb-nav">
+      <a class="tb-link" href="index.html">Home</a>
+      <a class="tb-link" href="paths.html">Paths</a>
+      <a class="tb-link" href="stories.html">Stories</a>
+      <a class="tb-link" href="games.html">Play</a>
+      <a class="tb-link" href="me.html">Me</a>
+    </nav>
+  </div>
+</header>
+
+<main class="k-wrap" style="max-width:720px;text-align:center;padding-top:28px">
+  <img src="img/3d/w-magnify.png" alt="" style="width:120px;height:120px" onerror="this.src='img/3d/book.png'">
+  <h1 style="margin:12px 0 6px">Hmm, that page isn’t here.</h1>
+  <p style="font-size:18px;color:var(--k-ink2);margin:0 0 20px">Maybe it moved, or the link had a typo. Every story is still right here.</p>
+  <div class="cover-btns" style="justify-content:center"><a class="btn-main btn-sun" href="stories.html">All stories</a><a class="btn-soft" href="index.html">Go Home</a></div>
+  <div class="sec-head" style="margin-top:32px"><h2>Pick a story</h2></div>
+  <div class="mini-grid" id="picks" style="text-align:left"></div>
+</main>
+<footer class="site-foot no-print">
+  <div class="sf-line">
+    <a class="sf-logo" href="index.html"><span class="px-grid sf-px"><span style="background:#F4845F"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span><span style="background:#C99BE0"></span><span style="background:#F4A6C8"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span></span>Fable Pixels</a>
+    <span class="sf-credit">A <a href="about.html">Hope for Americans</a> project</span>
+    <nav class="sf-row" aria-label="For grown-ups"><a href="grown-ups.html" data-gate>Grown-ups</a><a href="about.html">About</a><a href="privacy.html">Privacy</a></nav>
+  </div>
+</footer>
+
+<script src="engine.js"></script>
+<script src="stories.js"></script>
+<script src="story-kit.js"></script>
+<script src="app.js"></script>
+<script>
+(function(){
+  if (window.buildPixelBrand) buildPixelBrand(document.getElementById("pxBrand"));
+  var ids = (typeof STORY_ORDER !== "undefined") ? STORY_ORDER.slice(0, 4) : [];
+  var g = document.getElementById("picks"); if (g && window.FP && FP.storyCard) g.innerHTML = ids.map(function (id) { return FP.storyCard(id, { noQ: true }); }).join("");
+})();
+</script>
+</body>
+</html>

@@ -1294,6 +1294,1618 @@ var STORIES = {
     calmNote:"Our shortest and gentlest story, made for the youngest players (ages 4–7). It combines two of Jesus’ seed parables: the seed that grows by itself (Mark 4:26–29) and the mustard seed (Matthew 13:31–32)."
   },
 
+  /* ------------------------------------------------------------ CREATION */
+  "creation": {
+    page:"creation.html",
+    title:"In the Beginning", q:"Where did everything come from?",
+    ref:"Genesis 1–2", theme:"trust", art:IMG("globe"),
+    cover:"linear-gradient(135deg,#FFF1C2 0%,#7FB0EE 100%)", minutes:5,
+    freescripture:"https://freescripture.org/stories/creation-and-the-fall/",
+    verse:{ t:"“In the beginning God created the heavens and the earth.”", r:"Genesis 1:1" },
+    acts:[ {name:"Light", img:IMG("sunrise")}, {name:"Filling it up", img:IMG("tropicalfish")}, {name:"Very good", img:IMG("globe")}, {name:"Rest", img:IMG("moon")} ],
+    scenes:[
+      { type:"lens", act:0, bg:BG.night, speaker:PIP,
+        props:[ {img:IMG("sparkles"),x:50,y:34,s:150,name:"God speaks"}, {img:IMG("sunrise"),x:50,y:70,s:200,name:"The very first light"} ],
+        line:"In the beginning, God made the sky and the earth. Everything was dark and empty and quiet. Then God said, “Let there be light.” And there was light.",
+        ask:"The very first light! How do you want to look at it?",
+        lenses:[
+          { k:"sense",       shows:"See it: first dark, then light. Close your eyes tight. Now open them. That’s a tiny bit of what the first morning was like.", misses:"Eyes need light to see anything at all. So nobody saw the dark before. There was nobody there yet, except God." },
+          { k:"imagination", shows:"Imagine it: nothing, then everything starting. Not a bang or a crash. Just God speaking, the way you might say “good morning.”", misses:"Imagining is fun, but the Bible only gives us a few words about it. The rest we don’t know, and that’s okay." }
+        ],
+        grownAsk:"What’s your favorite kind of light: morning, a candle, a flashlight under the covers?" },
+
+      { type:"choice", act:1, bg:BG.sea, speaker:PIP, pov:"Now YOU are a brand-new fish!",
+        props:[ {img:IMG("sun"),x:14,y:16,s:80,name:"The sun"}, {img:IMG("moon"),x:30,y:14,s:56,name:"The moon"}, {img:IMG("star"),x:44,y:12,s:40,name:"The stars"}, {img:IMG("bird"),x:72,y:22,s:90,name:"Birds in the sky"}, {img:IMG("tropicalfish"),x:36,y:66,s:190,name:"You, a brand-new fish"}, {img:IMG("whale"),x:76,y:70,s:150,name:"A big whale"} ],
+        line:"Next God made the sky, the sea, the land and the trees, and the sun, moon and stars. Then God filled the sea with fish and the sky with birds.",
+        ask:"You’re a brand-new fish in a brand-new sea. What do you do?",
+        choices:[ {img:IMG("sleep"),label:"Stay very still"}, {img:IMG("wave"),label:"Swim everywhere!"} ],
+        taken:1, who:"The fish chose",
+        same:"The fish swam everywhere too! God told them to fill up the seas.",
+        diff:"The fish swam everywhere. God told them to fill up the seas.",
+        why:"God blessed the fish and the birds and said, “Fill the waters of the seas.” A brand-new world is for exploring.",
+        trait:"courage", grownAsk:"If you could be any sea animal for one day, which one, and where would you swim?" },
+
+      { type:"choice", act:1, bg:BG.field, speaker:PIP, pov:"Now YOU are the first man, Adam!",
+        props:[ {img:IMG("man"),x:22,y:60,s:170,name:"You, Adam"}, {img:IMG("elephant"),x:54,y:60,s:160,name:"A big grey animal with a long nose"}, {img:IMG("giraffe"),x:78,y:50,s:150,name:"A tall spotty one"}, {img:IMG("rabbit"),x:66,y:80,s:60,name:"A small soft one"} ],
+        line:"Then God made the animals, and God made a man. God brought the animals to the man, one by one, to see what he would call them.",
+        ask:"A big grey animal with a long nose walks right up to you. What do you do?",
+        choices:[ {img:IMG("run"),label:"Hide behind a tree"}, {img:IMG("speech"),label:"Give it a name"} ],
+        taken:1, who:"Adam chose",
+        same:"Adam gave it a name too! And the tall one, and the small soft one, and all the rest.",
+        diff:"Adam gave it a name. And the tall one, and the small soft one, and all the rest.",
+        why:"The Bible says whatever the man called each animal, that was its name. The first job in the world was a naming job.",
+        trait:"courage", grownAsk:"If you found a brand-new animal, what would you name it?" },
+
+      { type:"lens", act:2, bg:BG.sky, speaker:PIP,
+        props:[ {img:IMG("globe"),x:50,y:50,s:200,name:"The whole world"}, {img:IMG("man"),x:18,y:70,s:100,name:"The man"}, {img:IMG("woman"),x:82,y:70,s:100,name:"The woman"}, {img:IMG("butterfly"),x:24,y:24,s:70,name:"A butterfly"}, {img:IMG("deer"),x:78,y:28,s:80,name:"A deer"} ],
+        line:"God made a woman too, so the man wouldn’t be alone. Then God looked at everything he had made, and it was very good.",
+        ask:"God said it was very good. How do you want to look at that?",
+        lenses:[
+          { k:"emotion", shows:"Feel it: “very good” is what you say when you’re glad about something. God was glad about the world. And God was glad about people.", misses:"Feelings can’t tell us why it was good. Was it the colors? The animals? The people? The Bible just says: all of it." },
+          { k:"reason",  shows:"Think it through: first a place, then something to fill it. Sky, then birds. Sea, then fish. Land, then animals and people. Step, step, step.", misses:"The steps make it sound like a to-do list. But the Bible says God just spoke, and it was. We don’t know how that works. Nobody does." }
+        ],
+        grownAsk:"What’s one thing in the world you’re glad God made?" },
+
+      { type:"choice", act:2, bg:BG.home, speaker:PIP, pov:"Now YOU live in the garden!",
+        props:[ {img:IMG("tree"),x:22,y:50,s:200,name:"A fruit tree"}, {img:IMG("sunflower"),x:54,y:70,s:100,name:"Flowers"}, {img:IMG("droplet"),x:70,y:40,s:70,name:"A river"}, {img:IMG("woman"),x:84,y:66,s:130,name:"You, in the garden"} ],
+        line:"God planted a garden called Eden, with a river and every kind of fruit tree. God put the people there to work it and take care of it.",
+        ask:"God has given you a whole garden to look after. What do you do first?",
+        choices:[ {img:IMG("droplet"),label:"Water the plants"}, {img:IMG("apple"),label:"Taste the fruit"} ],
+        taken:null, who:"",
+        same:"The Bible doesn’t say what they did first! Both were allowed. God said they could eat from the trees, and asked them to take care of the garden.",
+        diff:"The Bible doesn’t say what they did first! Both were allowed. God said they could eat from the trees, and asked them to take care of the garden.",
+        why:"A garden is a gift and a job at the same time. You get to enjoy it, and you get to look after it.",
+        trait:"loyalty", grownAsk:"What’s one thing we take care of together: a pet, a plant, a room?" },
+
+      { type:"choice", act:3, bg:BG.dusk, speaker:PIP,
+        props:[ {img:IMG("moon"),x:20,y:22,s:90,name:"Evening"}, {img:IMG("globe"),x:50,y:60,s:170,name:"The finished world"}, {img:IMG("zzz"),x:76,y:34,s:80,name:"Rest"} ],
+        line:"Day six was done, and everything was made. Then came day seven. If it were your world, what would you do next?",
+        ask:"Everything is finished. What now?",
+        choices:[ {img:IMG("hammer"),label:"Keep making more"}, {img:IMG("sleep"),label:"Stop and rest"} ],
+        taken:1, who:"God chose",
+        same:"That’s what God did. On the seventh day, God rested.",
+        diff:"On the seventh day, God rested.",
+        why:"God blessed the seventh day and made it special. Resting isn’t what happens when you run out of things to do. It’s part of the plan.",
+        trait:"restraint", grownAsk:"What does a good rest look like in our house?" }
+    ],
+    noticed:"God made the light, and the sea, and the animals, and the people, and said it was very good. Then God rested. Making things and resting are both part of the plan. And so are you.",
+    bigIdea:{ title:"It was very good", body:"God made the whole world on purpose, and looked at it, and was glad. That includes you. And when it was done, God rested, which means rest is good too." },
+    talk:[ "What’s your favorite thing God made?", "Why do you think God rested on the seventh day?", "What could we take care of together this week?" ],
+    calmNote:"Nothing scary in this one. The story stops at the end of Genesis 2, before the snake. The man and the woman are shown dressed, as in all our pictures. God is shown as sparkles, never as a person."
+  },
+
+  /* ------------------------------------------------------------ JESUS AND THE CHILDREN */
+  "children": {
+    page:"jesus-and-the-children.html",
+    title:"Jesus and the Children", q:"Is anyone too small for Jesus?",
+    ref:"Mark 10:13–16", theme:"kind", art:IMG("child"),
+    cover:"linear-gradient(135deg,#FFE0E8 0%,#F4A3BC 100%)", minutes:4,
+    freescripture:"https://freescripture.org/stories/jesus-blesses-the-children/",
+    verse:{ t:"“Let the little children come to Me, and do not hinder them! For the kingdom of God belongs to such as these.”", r:"Mark 10:14" },
+    acts:[ {name:"Go away", img:IMG("stop")}, {name:"Come", img:IMG("glow")}, {name:"Held", img:IMG("hugging")} ],
+    scenes:[
+      { type:"choice", act:0, bg:BG.road, speaker:PIP, pov:"Now YOU are one of Jesus’ friends!",
+        props:[ {img:IMG("peter"),x:22,y:56,s:170,name:"You, one of Jesus’ friends"}, {img:IMG("glow"),x:50,y:40,s:150,name:"Jesus, teaching"}, {img:IMG("relative"),x:76,y:58,s:140,name:"Moms and dads"}, {img:IMG("child"),x:88,y:76,s:80,name:"Their children"} ],
+        line:"One day, moms and dads brought their children to Jesus. They wanted him to touch them and bless them. Jesus was busy, and the crowd was big.",
+        ask:"More kids keep coming. What do you do?",
+        choices:[ {img:IMG("stop"),label:"Tell them to go away"}, {img:IMG("openhands"),label:"Let them through"} ],
+        taken:0, who:"Jesus’ friends chose",
+        same:"That’s what Jesus’ friends did too. They told the families to go away.",
+        diff:"That’s kind. But Jesus’ friends told the families to go away.",
+        why:"Maybe they thought Jesus had bigger things to do. Jesus was upset with them. “Let the little children come to me,” he said. “Don’t stop them.”",
+        trait:"mercy", grownAsk:"Have you ever been told you were too little for something? What happened?" },
+
+      { type:"choice", act:1, bg:BG.field, speaker:PIP, pov:"Now YOU are a kid in the crowd!",
+        props:[ {img:IMG("girl"),x:24,y:62,s:160,name:"You"}, {img:IMG("boy"),x:40,y:74,s:110,name:"Another kid"}, {img:IMG("glow"),x:70,y:44,s:190,name:"Jesus"}, {img:IMG("peter"),x:88,y:68,s:110,name:"Jesus’ friends, stepping back"} ],
+        line:"The grown-ups said go away. Then Jesus said come. He said God’s kingdom belongs to people like you.",
+        ask:"Everyone is looking. What do you do?",
+        choices:[ {img:IMG("shush"),label:"Hang back, shy"}, {img:IMG("run"),label:"Go to Jesus"} ],
+        taken:1, who:"The children chose",
+        same:"The children went to him too. And Jesus took them in his arms.",
+        diff:"That’s okay. Shy is allowed. The children went to him, and Jesus took them in his arms.",
+        why:"He didn’t just let them stand nearby. He picked them up, put his hands on them, and blessed them.",
+        trait:"courage", grownAsk:"What does it feel like when someone big makes room for you?" },
+
+      { type:"lens", act:1, bg:BG.sky, speaker:PIP,
+        props:[ {img:IMG("glow"),x:34,y:44,s:170,name:"Jesus"}, {img:IMG("child"),x:62,y:60,s:140,name:"A child"}, {img:IMG("heart"),x:82,y:30,s:90,name:"God’s kingdom"} ],
+        line:"Jesus said something surprising. “Whoever doesn’t receive God’s kingdom like a little child will never enter it.” The kids weren’t in the way. They were the example.",
+        ask:"How do you want to look at that?",
+        lenses:[
+          { k:"faith",    shows:"Trust it: when someone you love says “come,” you just go. You don’t check first. Jesus said that’s the way into God’s kingdom.", misses:"Trusting like a child doesn’t mean never asking questions. Kids ask more questions than anyone. Jesus liked that too." },
+          { k:"reason",   shows:"Think it through: the grown-ups thought the kids had nothing to give. Jesus turned it around. The kids had the one thing that mattered: they came when called.", misses:"Thinking can make you feel you have to earn your way in. Jesus said it’s a gift you receive, like a child receives a hug." }
+        ],
+        grownAsk:"What do kids do easily that grown-ups find hard?" },
+
+      { type:"lens", act:2, bg:BG.home, speaker:PIP,
+        props:[ {img:IMG("hugging"),x:36,y:52,s:190,name:"Held and blessed"}, {img:IMG("boy"),x:68,y:66,s:120,name:"A happy kid"}, {img:IMG("sparkles"),x:80,y:30,s:90,name:"A blessing"} ],
+        line:"Then Jesus took the children in his arms, put his hands on them, and blessed them. That’s how the story ends. Nobody was too small.",
+        ask:"How do you want to look at the ending?",
+        lenses:[
+          { k:"emotion",  shows:"Feel it: picked up, held, and told you belong. Warm all the way through. That’s what a blessing feels like.", misses:"A feeling doesn’t last forever, and that’s okay. The blessing was still true the next day, even when the warm feeling faded." },
+          { k:"language", shows:"Name it: Jesus said the kingdom “belongs” to them. Not “they’re allowed in.” Belongs. Like your own bed belongs to you.", misses:"One word can’t hold everything. Jesus didn’t explain what the kingdom is like inside. He just said whose it is." }
+        ],
+        grownAsk:"Who makes you feel like you belong? Could we tell them?" }
+    ],
+    noticed:"The grown-ups were sure the children were in the way. Jesus was sure they weren’t. He stopped everything, picked them up, and blessed them. Nobody is too small for Jesus. Not then, not now, not you.",
+    bigIdea:{ title:"Nobody is too small", body:"Jesus’ friends tried to send the children away. Jesus called them close, held them, and said God’s kingdom belongs to people like them. You don’t have to be big to belong." },
+    talk:[ "Why do you think the grown-ups told the kids to go away?", "What did Jesus do that showed the kids mattered?", "Who could we make room for this week?" ],
+    calmNote:"Our gentlest story, for the youngest players. The only tense moment is grown-ups saying “go away,” and Jesus answers it in the same screen. Jesus is a soft light, never a person."
+  },
+
+  /* ------------------------------------------------------------ THE LORD’S PRAYER */
+  "lords-prayer": {
+    page:"the-lords-prayer.html",
+    title:"The Lord’s Prayer", q:"How do you talk to God?",
+    ref:"Matthew 6:5–15; Luke 11:1–4", theme:"trust", art:IMG("pray"),
+    cover:"linear-gradient(135deg,#ECE3FF 0%,#B7A1F2 100%)", minutes:7,
+    freescripture:"https://freescripture.org/stories/the-lords-prayer/",
+    verse:{ t:"“Our Father in heaven, hallowed be Your name. Your kingdom come, Your will be done, on earth as it is in heaven.”", r:"Matthew 6:9–10" },
+    acts:[ {name:"Teach us", img:IMG("raisehand")}, {name:"The quiet room", img:IMG("door")}, {name:"The words", img:IMG("pray")}, {name:"Every day", img:IMG("bread")} ],
+    scenes:[
+      { type:"choice", act:0, bg:BG.dusk, speaker:PIP, pov:"Now YOU are one of Jesus’ friends!",
+        props:[ {img:IMG("glow"),x:28,y:40,s:160,name:"Jesus, praying"}, {img:IMG("peter"),x:62,y:60,s:170,name:"You, watching"}, {img:IMG("think"),x:84,y:34,s:90,name:"A question"} ],
+        line:"Jesus prayed a lot. Early in the morning, late at night, on hills, by the water. His friends watched him. They wanted to pray like that too.",
+        ask:"You want to pray, but you don’t know how. What do you do?",
+        choices:[ {img:IMG("shush"),label:"Keep quiet and copy"}, {img:IMG("raisehand"),label:"Ask Jesus to teach you"} ],
+        taken:1, who:"One friend chose",
+        same:"One of them asked too! “Lord, teach us to pray.” And Jesus did.",
+        diff:"That works for a while. But one of them asked: “Lord, teach us to pray.” And Jesus did.",
+        why:"Nobody is born knowing how to pray. Jesus’ friends had to ask, and Jesus wasn’t annoyed. He was glad to teach them.",
+        trait:"humility", grownAsk:"Who taught you to pray, or who would you ask?" },
+
+      { type:"choice", act:1, bg:BG.city, speaker:PIP,
+        props:[ {img:IMG("megaphone"),x:22,y:34,s:110,name:"Praying loudly, to be seen"}, {img:IMG("lawteacher"),x:30,y:66,s:150,name:"People on the street corner"}, {img:IMG("door"),x:72,y:56,s:170,name:"A quiet room, door shut"} ],
+        line:"Jesus said: some people pray loudly on street corners, so everyone sees how holy they are. “Don’t be like them,” he said.",
+        ask:"Where do you want to pray?",
+        choices:[ {img:IMG("megaphone"),label:"Where everyone can see me"}, {img:IMG("door"),label:"Somewhere quiet"} ],
+        taken:1, who:"Jesus said",
+        same:"That’s what Jesus said: go into your room, shut the door, and pray to your Father, who is unseen.",
+        diff:"Jesus said the opposite: go into your room, shut the door, and pray to your Father, who is unseen.",
+        why:"Praying isn’t a show. God sees what happens in secret, Jesus said, and that’s where prayer is real.",
+        trait:"honesty", grownAsk:"Where’s a quiet spot in our home where you could pray?" },
+
+      { type:"lens", act:2, bg:BG.sky, speaker:PIP,
+        props:[ {img:IMG("pray"),x:30,y:56,s:180,name:"Praying"}, {img:IMG("sparkles"),x:64,y:30,s:120,name:"Our Father in heaven"}, {img:IMG("heart"),x:82,y:62,s:90,name:"Your kingdom come"} ],
+        line:"Then Jesus gave them the words. “Our Father in heaven, hallowed be your name. Your kingdom come, your will be done, on earth as it is in heaven.”",
+        ask:"People have said these words for two thousand years. How do you want to look at them?",
+        lenses:[
+          { k:"language", shows:"Name it: the first word is “our.” Not “my.” Jesus taught a prayer you can’t say alone, even when you’re by yourself.", misses:"One word can carry a lot, but “hallowed” is a strange old word. It means “holy,” or “treated as special.” Words need explaining sometimes." },
+          { k:"memory",   shows:"Remember it: your grandparents said these words, and theirs, all the way back. When you say them, you’re joining a very long line.", misses:"Jesus warned about saying words over and over without thinking. Remembering the words isn’t the same as meaning them." }
+        ],
+        grownAsk:"Which line of the prayer do you like best? Which one is confusing?" },
+
+      { type:"choice", act:3, bg:BG.home, speaker:PIP, pov:"Now YOU are asking God for something!",
+        props:[ {img:IMG("bread"),x:30,y:60,s:170,name:"Today’s bread"}, {img:IMG("moneybag"),x:66,y:58,s:130,name:"A whole year’s worth"}, {img:IMG("sun"),x:82,y:26,s:90,name:"Today"} ],
+        line:"The next line is about food. “Give us this day our daily bread.” Not a year’s worth. Today’s.",
+        ask:"What do you ask God for?",
+        choices:[ {img:IMG("moneybag"),label:"Everything I’ll ever need"}, {img:IMG("bread"),label:"What I need today"} ],
+        taken:1, who:"Jesus taught",
+        same:"That’s what Jesus taught: ask for today. Tomorrow can ask for itself.",
+        diff:"Jesus taught something smaller: ask for today. Tomorrow can ask for itself.",
+        why:"When you ask for enough for today, you have to come back tomorrow. Maybe that’s the point. Praying every day keeps you close.",
+        trait:"restraint", grownAsk:"What did we have today that we could say thank you for?" },
+
+      { type:"choice", act:3, bg:BG.field, speaker:PIP, pov:"Now YOU are saying the forgiving line!",
+        props:[ {img:IMG("hurt"),x:26,y:58,s:150,name:"Someone was unkind to you today"}, {img:IMG("pray"),x:60,y:60,s:160,name:"You, praying"}, {img:IMG("heart"),x:82,y:32,s:90,name:"Forgive us, as we forgive"} ],
+        line:"Then comes the hard line. “Forgive us our debts, as we also have forgiven our debtors.” Someone was unkind to you today. Now it’s this line’s turn.",
+        ask:"What do you do?",
+        choices:[ {img:IMG("shrug"),label:"Skip that line today"}, {img:IMG("openhands"),label:"Say it, and mean it"} ],
+        taken:1, who:"Jesus taught",
+        same:"That’s what Jesus taught. He even said it twice: if you forgive others, your Father will forgive you.",
+        diff:"That’s honest, and lots of people feel that way. But Jesus taught the line on purpose: if you forgive others, your Father will forgive you.",
+        why:"Forgiving someone doesn’t mean what they did was okay. It means you’re not going to carry it around anymore.",
+        trait:"mercy", grownAsk:"Is there someone it’s hard to forgive right now? You don’t have to say who." },
+
+      { type:"lens", act:3, bg:BG.night, speaker:PIP,
+        props:[ {img:IMG("window"),x:28,y:46,s:160,name:"A window at night"}, {img:IMG("pray"),x:62,y:62,s:150,name:"Praying before sleep"}, {img:IMG("star"),x:84,y:24,s:70,name:"Your Father knows"} ],
+        line:"Jesus said one more thing. “Your Father knows what you need before you ask him.” So you don’t have to get the words perfect.",
+        ask:"How do you want to look at that?",
+        lenses:[
+          { k:"faith",     shows:"Trust it: God already knows. So praying isn’t telling God news. It’s sitting with someone who already loves you.", misses:"If God already knows, why pray at all? Jesus didn’t say. He just kept praying, so it must matter." },
+          { k:"intuition", shows:"Gut feeling: sometimes you don’t have words at all. Just a feeling. Jesus said that’s enough to start with.", misses:"A gut feeling can be too quiet to notice when you’re upset. That’s why Jesus gave words too, for the days when the feeling is hiding." }
+        ],
+        grownAsk:"Could we say the Lord’s Prayer together tonight, one line each?" }
+    ],
+    noticed:"Jesus’ friends didn’t know how to pray, so they asked. Jesus gave them simple words, a quiet room, and a promise: your Father already knows. You don’t have to be good at it. You just have to come.",
+    bigIdea:{ title:"You just have to come", body:"Jesus gave his friends a short prayer: Our Father. Today’s bread. Forgive, as we forgive. And he said God already knows what you need. You don’t need big words. You need to show up." },
+    talk:[ "Why do you think Jesus said to pray somewhere quiet?", "Why only ask for today’s bread?", "What’s one thing you’d say to God right now?" ],
+    calmNote:"Nothing scary here. The only tense moment is deciding whether to forgive someone who was unkind. The prayer’s words follow the Berean Standard Bible and are marked “Words from the Bible.”"
+  },
+
+  /* ------------------------------------------------------------ THE BOY WHO SHARED HIS LUNCH */
+  "feeding": {
+    page:"jesus-feeds-five-thousand.html",
+    title:"The Boy Who Shared His Lunch", q:"Is a small lunch enough?",
+    ref:"John 6:1–14", theme:"kind", art:IMG("bread"),
+    cover:"linear-gradient(135deg,#FFE3C2 0%,#F7A866 100%)", minutes:7,
+    freescripture:"https://freescripture.org/stories/jesus-feeds-the-5000/",
+    verse:{ t:"“Then Jesus took the loaves and the fish, gave thanks, and distributed to those who were seated as much as they wanted.”", r:"John 6:11" },
+    acts:[ {name:"The crowd", img:IMG("clap")}, {name:"The lunch", img:IMG("fish")}, {name:"Enough", img:IMG("bread")}, {name:"Leftovers", img:IMG("basket")} ],
+    scenes:[
+      { type:"choice", act:0, bg:BG.field, speaker:PIP, pov:"Now YOU are Philip, one of Jesus’ friends!",
+        props:[ {img:IMG("glow"),x:22,y:40,s:150,name:"Jesus"}, {img:IMG("peter"),x:44,y:62,s:160,name:"You, Philip"}, {img:IMG("clap"),x:74,y:56,s:170,name:"Thousands of hungry people"}, {img:IMG("mountain"),x:88,y:28,s:90,name:"A hillside by the lake"} ],
+        line:"A huge crowd followed Jesus up a hill. Thousands of people, and it was getting late. Jesus asked Philip, “Where can we buy bread for all these people?”",
+        ask:"Jesus is asking you. What do you say?",
+        choices:[ {img:IMG("moneybag"),label:"We can’t. There are too many."}, {img:IMG("walk"),label:"Let’s go and try."} ],
+        taken:0, who:"Philip chose",
+        same:"That’s what Philip said too. Half a year’s pay wouldn’t buy everyone one bite.",
+        diff:"Philip did the math instead. Half a year’s pay wouldn’t buy everyone one bite, he said.",
+        why:"Philip was being honest, and right about the money. The Bible says Jesus already knew what he would do. He was asking to see what Philip would say.",
+        trait:"honesty", grownAsk:"When was a problem too big for you to fix on your own?" },
+
+      { type:"choice", act:1, bg:BG.field, speaker:PIP, pov:"Now YOU are the boy with the lunch!",
+        props:[ {img:IMG("boy"),x:26,y:60,s:170,name:"You, with your lunch"}, {img:IMG("bread"),x:50,y:70,s:90,name:"Five small barley loaves"}, {img:IMG("fish"),x:64,y:72,s:70,name:"Two little fish"}, {img:IMG("peter"),x:82,y:52,s:140,name:"Andrew, looking for food"} ],
+        line:"Andrew found a boy with a lunch: five small barley loaves and two little fish. That was all the food in the whole crowd.",
+        ask:"It’s your lunch. What do you do?",
+        choices:[ {img:IMG("shush"),label:"Keep it. It won’t help anyway."}, {img:IMG("openhands"),label:"Give it to Jesus"} ],
+        taken:1, who:"The boy chose",
+        same:"The boy gave it too! Andrew brought it to Jesus, and said, “But what good is that for so many?”",
+        diff:"That’s fair. It was his lunch. But the boy gave it. Andrew brought it to Jesus, and said, “But what good is that for so many?”",
+        why:"The boy didn’t know what would happen. He just handed over what he had. That’s the whole story, really, before the amazing part.",
+        trait:"mercy", grownAsk:"Have you ever shared something and it turned out bigger than you expected?" },
+
+      { type:"choice", act:2, bg:BG.field, speaker:PIP, pov:"Now YOU are one of Jesus’ friends!",
+        props:[ {img:IMG("glow"),x:24,y:40,s:150,name:"Jesus"}, {img:IMG("peter"),x:50,y:62,s:150,name:"You"}, {img:IMG("clap"),x:78,y:60,s:170,name:"The crowd, still standing"}, {img:IMG("leaf"),x:60,y:84,s:60,name:"Lots of grass"} ],
+        line:"Jesus said, “Have the people sit down.” There was lots of grass. But there was still only one lunch.",
+        ask:"Jesus hasn’t explained the plan. What do you do?",
+        choices:[ {img:IMG("think"),label:"Ask what the plan is first"}, {img:IMG("walk"),label:"Do it"} ],
+        taken:1, who:"The friends chose",
+        same:"They did it too. About five thousand men sat down, plus women and children. The hill was full.",
+        diff:"The friends just did it. About five thousand men sat down, plus women and children. The hill was full.",
+        why:"Sometimes you do the next thing before you understand the whole plan. Sitting down was the next thing.",
+        trait:"loyalty", grownAsk:"Is it hard for you to do something before you know why? When is that okay?" },
+
+      { type:"lens", act:2, bg:BG.sky, speaker:PIP,
+        props:[ {img:IMG("glow"),x:26,y:40,s:150,name:"Jesus, giving thanks"}, {img:IMG("bread"),x:52,y:64,s:140,name:"Bread, and more bread"}, {img:IMG("fish"),x:70,y:74,s:90,name:"Fish, and more fish"}, {img:IMG("clap"),x:84,y:46,s:130,name:"Everyone eating"} ],
+        line:"Jesus took the loaves, gave thanks, and handed them out. Then the fish. Everyone ate as much as they wanted. Everyone.",
+        ask:"One lunch, thousands of people. How do you want to look at it?",
+        lenses:[
+          { k:"sense",  shows:"See it: one basket of lunch going out, and bread coming back, and back, and back. Your eyes would have said: that’s impossible.", misses:"Nobody in the story saw how it happened. They saw the start and the end. The middle, where the bread grew, nobody could see." },
+          { k:"reason", shows:"Think it through: Jesus gave thanks first. Before there was enough. Thank you came before the miracle, not after.", misses:"Thinking it through gets you to “we don’t know how.” The Bible doesn’t explain it. Some things you can only tell, not explain." }
+        ],
+        grownAsk:"Why do you think Jesus said thank you before there was enough?" },
+
+      { type:"choice", act:3, bg:BG.dusk, speaker:PIP, pov:"Now YOU are cleaning up!",
+        props:[ {img:IMG("peter"),x:26,y:60,s:150,name:"You, with a basket"}, {img:IMG("basket"),x:50,y:72,s:110,name:"A basket"}, {img:IMG("bread"),x:66,y:80,s:60,name:"Leftover pieces, everywhere"}, {img:IMG("bread"),x:82,y:66,s:50,name:"More pieces"}, {img:IMG("sun"),x:84,y:24,s:80,name:"Evening"} ],
+        line:"Everyone was full. There were bits of bread all over the grass. Jesus said, “Gather the pieces that are left over, so that nothing is wasted.”",
+        ask:"There’s plenty. What do you do?",
+        choices:[ {img:IMG("shrug"),label:"Leave them. There’s plenty."}, {img:IMG("basket"),label:"Pick up every piece"} ],
+        taken:1, who:"The friends chose",
+        same:"They picked them all up. Twelve baskets full, from five little loaves.",
+        diff:"Jesus asked them to pick them all up. Twelve baskets full, from five little loaves.",
+        why:"Even when there’s plenty, Jesus didn’t waste any. Twelve baskets, one for each friend who had wondered how it could be enough.",
+        trait:"restraint", grownAsk:"What do we have plenty of that we could take better care of?" },
+
+      { type:"lens", act:3, bg:BG.dusk, speaker:PIP,
+        props:[ {img:IMG("basket"),x:24,y:62,s:150,name:"Twelve baskets"}, {img:IMG("boy"),x:54,y:60,s:140,name:"The boy"}, {img:IMG("clap"),x:80,y:50,s:150,name:"The crowd, amazed"} ],
+        line:"The people said, “This is truly the Prophet who was to come into the world.” And the boy went home with no lunch and the best story ever.",
+        ask:"How do you want to look at the ending?",
+        lenses:[
+          { k:"faith",  shows:"Trust it: what you have is never too small to hand to God. Five loaves. Two fish. One kid.", misses:"Trusting doesn’t mean every lunch turns into a feast. Most days, sharing just means less for you. That’s still good." },
+          { k:"memory", shows:"Remember it: God fed people in the desert long ago too, with bread called manna. The crowd would have remembered that story as they ate.", misses:"Memories can make you expect a repeat. But Jesus didn’t do this every day. It happened once, so people would remember who he was." }
+        ],
+        grownAsk:"What’s something small you could hand over this week: time, a snack, a turn?" }
+    ],
+    noticed:"Philip counted the money. Andrew counted the loaves. The boy didn’t count anything. He just gave what he had, and it was enough for everyone, with baskets to spare.",
+    bigIdea:{ title:"Small, given, is enough", body:"A boy’s lunch fed thousands because he handed it over. Jesus gave thanks before there was enough. What you have isn’t too small. It just has to be given." },
+    talk:[ "Why did Philip say it couldn’t be done?", "What do you think the boy was thinking when he handed over his lunch?", "Why did Jesus want the leftovers picked up?" ],
+    calmNote:"Nothing scary here. A hungry crowd and not enough food, solved by the end. Jesus is a soft light, never a person. We follow John 6, the only Gospel that mentions the boy; the other three tell the story without him."
+  },
+
+  /* ------------------------------------------------------------ THE TWO BUILDERS */
+  "builders": {
+    page:"the-two-builders.html",
+    title:"The Two Builders", q:"What is your house standing on?",
+    ref:"Matthew 7:24–27", theme:"trust", art:IMG("brick"),
+    cover:"linear-gradient(135deg,#FFE7A8 0%,#F2B266 100%)", minutes:5,
+    freescripture:"https://freescripture.org/stories/the-wise-and-foolish-builders/",
+    verse:{ t:"“Therefore everyone who hears these words of Mine and acts on them is like a wise man who built his house on the rock.”", r:"Matthew 7:24" },
+    acts:[ {name:"Two spots", img:IMG("beach")}, {name:"The storm", img:IMG("storm")}, {name:"The rock", img:IMG("rock")} ],
+    scenes:[
+      { type:"choice", act:0, bg:BG.beach, speaker:PIP, pov:"Now YOU are a builder!",
+        props:[ {img:IMG("beach"),x:24,y:60,s:170,name:"Soft sand by the water. Easy digging."}, {img:IMG("rock"),x:68,y:62,s:170,name:"Hard rock up the hill. Slow digging."}, {img:IMG("hammer"),x:88,y:34,s:80,name:"Your tools"} ],
+        line:"Jesus told a story about two builders. One spot was soft sand by the water, quick and easy. The other was hard rock. Digging rock takes all day.",
+        ask:"Where do you build your house?",
+        choices:[ {img:IMG("beach"),label:"On the sand. It’s quick!"}, {img:IMG("rock"),label:"On the rock. It’s hard."} ],
+        taken:null, who:"",
+        same:"In Jesus’ story, one builder did each! One picked the sand, and one dug down to the rock. Let’s see what happened.",
+        diff:"In Jesus’ story, one builder did each! One picked the sand, and one dug down to the rock. Let’s see what happened.",
+        why:"On a sunny day, both houses looked fine. You couldn’t tell the difference by looking. Not yet.",
+        trait:"restraint", grownAsk:"What’s something you did the slow, careful way? Was it worth it?" },
+
+      { type:"lens", act:1, bg:BG.storm, speaker:PIP,
+        props:[ {img:IMG("storm"),x:50,y:22,s:150,name:"A big storm",calmHide:true}, {img:IMG("rain"),x:50,y:24,s:120,name:"Rain"}, {img:IMG("hut"),x:24,y:66,s:150,name:"The sand house"}, {img:IMG("home"),x:76,y:62,s:150,name:"The rock house"}, {img:IMG("wind"),x:88,y:30,s:90,name:"Wind"} ],
+        line:"Then the rain came down, the rivers rose, and the wind blew hard. It hit the sand house. It hit the rock house. The very same storm.",
+        calmLine:"Then it rained and rained, and the wind blew. It blew on the sand house, and it blew on the rock house. The very same storm.",
+        ask:"The same storm on both houses. How do you want to look at that?",
+        lenses:[
+          { k:"sense",  shows:"See it: both houses got the same rain, the same wind, the same river. The storm didn’t pick a side.", misses:"Your eyes see the storm. They can’t see what’s under the houses. The important part is the part you can’t see." },
+          { k:"reason", shows:"Think it through: if the storm was the same, the difference must be underneath. Sand moves. Rock doesn’t.", misses:"You can only work that out afterwards. Before the storm, both builders could have argued all day, and nobody could prove anything." }
+        ],
+        grownAsk:"What are some things that are hard to see until something goes wrong?" },
+
+      { type:"choice", act:1, bg:BG.storm, speaker:PIP,
+        props:[ {img:IMG("collision"),x:26,y:60,s:150,name:"The sand house, falling down",calmHide:true}, {img:IMG("hut"),x:26,y:62,s:130,name:"The sand house, wobbling"}, {img:IMG("home"),x:72,y:60,s:160,name:"The rock house, standing"}, {img:IMG("rain"),x:50,y:22,s:100,name:"Rain"} ],
+        line:"The sand house fell down, with a great big crash. The rock house didn’t move. Jesus said: hearing my words and doing them is building on rock.",
+        calmLine:"The sand house slid and fell. The rock house didn’t move. Jesus said: hearing my words and doing them is building on rock.",
+        ask:"Jesus said hearing isn’t enough. You have to do. Which part is the rock?",
+        choices:[ {img:IMG("ear"),label:"Hearing the words"}, {img:IMG("walk"),label:"Doing the words"} ],
+        taken:1, who:"Jesus said",
+        same:"That’s what Jesus said! The one who hears and does is the wise builder. The one who only hears is building on sand.",
+        diff:"Hearing is the start. But Jesus said the one who hears and does is the wise builder. The one who only hears is building on sand.",
+        why:"Both builders heard the same words, maybe. Only one of them picked up a shovel.",
+        trait:"loyalty", grownAsk:"What’s one thing Jesus said that we could actually do this week?" },
+
+      { type:"choice", act:2, bg:BG.field, speaker:PIP, pov:"Now YOU are on the playground!",
+        props:[ {img:IMG("child"),x:24,y:60,s:160,name:"You"}, {img:IMG("boy"),x:54,y:58,s:150,name:"A kid who took your turn"}, {img:IMG("rock"),x:82,y:72,s:100,name:"The rock: Jesus’ words"} ],
+        line:"Jesus’ words from that same talk: “Treat others the way you want them to treat you.” At the playground, a kid takes your turn on the swing.",
+        ask:"Doing the words, not just hearing them. What do you do?",
+        choices:[ {img:IMG("steam"),label:"Grab it back"}, {img:IMG("talk"),label:"Say: can I go after you?"} ],
+        taken:null, who:"",
+        same:"Jesus’ story doesn’t have a swing in it! But doing his words in small things, that’s digging down to rock.",
+        diff:"Jesus’ story doesn’t have a swing in it! But doing his words in small things, that’s digging down to rock.",
+        why:"Building on rock isn’t one big thing. It’s lots of little digs, on ordinary days, when nobody’s watching.",
+        trait:"restraint", grownAsk:"Where could you “do the words” tomorrow: at school, at home, with a brother or sister?" },
+
+      { type:"lens", act:2, bg:BG.sky, speaker:PIP,
+        props:[ {img:IMG("home"),x:36,y:56,s:190,name:"The rock house, after the storm"}, {img:IMG("sun"),x:72,y:24,s:100,name:"Sunshine again"}, {img:IMG("rainbow"),x:82,y:52,s:110,name:"After the rain"} ],
+        line:"The storm passed. The rock house was still there, a bit wet. Jesus finished his talk, and the people were amazed at how he taught.",
+        ask:"How do you want to look at the ending?",
+        lenses:[
+          { k:"faith",    shows:"Trust it: digging to rock is slow, and you can’t see why it matters until the storm. Doing Jesus’ words is like that. You trust before you see.", misses:"Trust isn’t a magic wall. The rock house still got rained on. Doing the right thing doesn’t stop storms. It helps you stand in them." },
+          { k:"language", shows:"Name it: Jesus didn’t say “hears.” He said “hears and does.” Two words. The second one is the rock.", misses:"Words can be heard and still not understood. Sometimes you need someone to explain what “doing” looks like before you can do it." }
+        ],
+        grownAsk:"Can we build something together this week, slowly, the careful way?" }
+    ],
+    noticed:"Both houses looked fine on a sunny day. The storm showed what was underneath. Jesus said the rock is hearing his words and doing them. Not big things. Little digs, every day, until the storm finds you standing.",
+    bigIdea:{ title:"Hear it, then do it", body:"Two builders, the same storm, two very different mornings after. Jesus said the rock is doing what he says, not just hearing it. Every small kind thing you do is another shovel of digging." },
+    talk:[ "Why did the sand house look fine until the storm?", "What’s the difference between hearing and doing?", "What’s one of Jesus’ words we could do tomorrow?" ],
+    calmNote:"The sand house falls with nobody inside. Calm mode hides the storm and crash pictures and softens the wording. It’s the last story in Jesus’ Sermon on the Mount (Matthew 5–7); the playground scene is ours, built on Matthew 7:12 from the same talk."
+  },
+
+  /* ------------------------------------------------------------ A PATH THROUGH THE SEA */
+  "red-sea": {
+    page:"moses-and-the-red-sea.html",
+    title:"A Path Through the Sea", q:"What do you do when there’s no way out?",
+    ref:"Exodus 14:5–31; 15:20–21", theme:"brave", art:IMG("wave"),
+    cover:"linear-gradient(135deg,#CDEBFF 0%,#6AA6E4 100%)", minutes:8,
+    freescripture:"https://freescripture.org/stories/crossing-the-red-sea/",
+    verse:{ t:"“The LORD will fight for you; you need only to be still.”", r:"Exodus 14:14" },
+    acts:[ {name:"Leaving", img:IMG("cloud")}, {name:"Trapped", img:IMG("pharaoh")}, {name:"The path", img:IMG("wave")}, {name:"The song", img:IMG("music")} ],
+    scenes:[
+      { type:"choice", act:0, bg:BG.hot, speaker:PIP, pov:"Now YOU are a kid leaving Egypt!",
+        props:[ {img:IMG("child"),x:22,y:62,s:160,name:"You, with everything you own"}, {img:IMG("moses"),x:46,y:58,s:150,name:"Moses, leading"}, {img:IMG("cloud"),x:70,y:26,s:150,name:"A tall cloud that moves ahead of you"}, {img:IMG("desert"),x:88,y:66,s:100,name:"The desert"} ],
+        line:"After a long, hard fight, Pharaoh finally let God’s people go. They left that night, a whole nation walking. A tall cloud went ahead to show the way.",
+        ask:"The cloud is moving. Your feet are already tired. What do you do?",
+        choices:[ {img:IMG("sleep"),label:"Wait for a better road"}, {img:IMG("walk"),label:"Follow the cloud"} ],
+        taken:1, who:"The people chose",
+        same:"They followed it too, by day as a cloud and by night as a pillar of fire. It never left them.",
+        diff:"The people followed the cloud, by day as a cloud and by night as a pillar of fire. It never left them.",
+        why:"The cloud didn’t take the short road. It took the road God chose. Following doesn’t always feel like the quick way.",
+        trait:"loyalty", grownAsk:"When have you had to keep going even though you were tired?" },
+
+      { type:"choice", act:1, bg:BG.dusk, speaker:PIP, pov:"Now YOU are Moses!",
+        props:[ {img:IMG("moses"),x:30,y:58,s:180,name:"You, Moses, with your staff"}, {img:IMG("wave"),x:62,y:72,s:160,name:"The sea, right in front of you"}, {img:IMG("pharaoh"),x:84,y:36,s:120,name:"Pharaoh’s army, coming fast",calmHide:true}, {img:IMG("horse"),x:90,y:56,s:80,name:"Horses and chariots",calmHide:true}, {img:IMG("clap"),x:14,y:36,s:110,name:"The people, shouting at you"} ],
+        line:"Then Pharaoh changed his mind and sent his army. The people were trapped: sea in front, chariots behind. They shouted at Moses, “Why did you bring us here?”",
+        calmLine:"Then Pharaoh changed his mind and sent his army to bring them back. Sea in front, army behind. The people shouted, “Moses, why did you bring us here?”",
+        ask:"Everyone is scared, and they’re all shouting at you. What do you do?",
+        choices:[ {img:IMG("megaphone"),label:"Shout back"}, {img:IMG("stop"),label:"Say: Don’t be afraid. Stand still."} ],
+        taken:1, who:"Moses chose",
+        same:"That’s what Moses said. “Don’t be afraid. Stand firm, and you will see what the Lord will do today.”",
+        diff:"Moses didn’t shout back. He said, “Don’t be afraid. Stand firm, and you will see what the Lord will do today.”",
+        why:"Moses was probably scared too. He didn’t have a plan. He had a promise: “The Lord will fight for you. You need only to be still.”",
+        trait:"courage", grownAsk:"What helps you be still when you’re scared?" },
+
+      { type:"lens", act:1, bg:BG.dusk, speaker:PIP,
+        props:[ {img:IMG("sparkles"),x:30,y:30,s:130,name:"God speaks to Moses"}, {img:IMG("moses"),x:30,y:64,s:160,name:"Moses"}, {img:IMG("staff"),x:52,y:54,s:120,name:"His staff, lifted up"}, {img:IMG("wave"),x:78,y:68,s:160,name:"The sea"} ],
+        line:"God said to Moses, “Why are you crying out to me? Tell the people to go forward. Lift up your staff and stretch out your hand.”",
+        ask:"God said “go forward” before the sea had opened. How do you want to look at that?",
+        lenses:[
+          { k:"faith",     shows:"Trust it: the order was go forward, then the sea opens. Not the other way round. Trusting means taking the step while the water’s still there.", misses:"Trust isn’t the same as being sure. Nobody on that beach was sure. They were scared and they went anyway. That still counts." },
+          { k:"intuition", shows:"Gut feeling: everything inside you says run. Sometimes a gut feeling is just fear wearing a disguise.", misses:"Gut feelings keep you safe too. The trick is telling the two apart, and that’s hard when an army is coming." }
+        ],
+        grownAsk:"Have you ever had to take a step before you knew how it would turn out?" },
+
+      { type:"choice", act:2, bg:BG.sea, speaker:PIP, pov:"Now YOU are a kid on the beach!",
+        props:[ {img:IMG("wave"),x:16,y:46,s:170,name:"A wall of water on the left"}, {img:IMG("walker"),x:50,y:66,s:150,name:"You, on dry ground"}, {img:IMG("wave"),x:84,y:46,s:170,name:"A wall of water on the right"}, {img:IMG("wind"),x:50,y:22,s:100,name:"A strong wind all night"} ],
+        line:"Moses stretched out his hand. A strong wind blew all night, and the sea opened. A dry path, with water standing up like walls on both sides.",
+        ask:"A path through the sea. What do you do?",
+        choices:[ {img:IMG("think"),label:"Wait and see if it holds"}, {img:IMG("walk"),label:"Walk through"} ],
+        taken:1, who:"The people chose",
+        same:"They walked, every one of them, on dry ground, with the water standing up on their right and on their left.",
+        diff:"The people walked through, every one of them, on dry ground, with the water standing up on their right and on their left.",
+        why:"The Bible says it twice: dry ground. Not mud. Not puddles. God doesn’t do things halfway.",
+        trait:"courage", grownAsk:"What would you have been looking at: the walls of water, or the path?" },
+
+      { type:"lens", act:2, bg:BG.beach, speaker:PIP,
+        props:[ {img:IMG("clap"),x:28,y:58,s:170,name:"The people, safe on the far shore"}, {img:IMG("moses"),x:56,y:60,s:140,name:"Moses"}, {img:IMG("wave"),x:82,y:66,s:160,name:"The sea, back in its place"}, {img:IMG("sunrise"),x:76,y:22,s:110,name:"Morning"} ],
+        line:"By morning, everyone was across. The army tried to follow. Moses stretched out his hand again, and the sea went back. The army could not follow.",
+        calmLine:"By morning, everyone was across. Moses stretched out his hand again, and the sea went back. The army could not follow. Everyone on the shore was safe.",
+        ask:"Safe on the far shore. How do you want to look at it?",
+        lenses:[
+          { k:"memory",  shows:"Remember it: God’s people told this story every single year after, at a meal called Passover. They still do. Some stories are too big to forget.", misses:"A story that’s told a lot can start to sound ordinary. The people who were there were shaking. Remembering means feeling that too." },
+          { k:"emotion", shows:"Feel it: safe. Then shaking. Then laughing, maybe, the way you do after something scary ends. All of that at once.", misses:"Feelings don’t tell you what just happened or why. The people felt safe. The story says who saved them. Both parts matter." }
+        ],
+        grownAsk:"What does it feel like right after something scary is over?" },
+
+      { type:"choice", act:3, bg:BG.beach, speaker:PIP, pov:"Now YOU are Miriam, Moses’ sister!",
+        props:[ {img:IMG("dancer"),x:30,y:58,s:180,name:"You, Miriam"}, {img:IMG("music"),x:56,y:34,s:100,name:"A tambourine"}, {img:IMG("clap"),x:78,y:60,s:160,name:"All the women, ready to dance"} ],
+        line:"Everyone was safe. Moses’ sister Miriam looked around at the whole nation, standing on the sand, alive.",
+        ask:"What do you do?",
+        choices:[ {img:IMG("sleep"),label:"Sit down. What a day."}, {img:IMG("music"),label:"Grab a tambourine and sing"} ],
+        taken:1, who:"Miriam chose",
+        same:"Miriam grabbed a tambourine, and all the women followed her, dancing. “Sing to the Lord,” she sang, “for he is highly exalted.”",
+        diff:"Sitting down sounds fair! But Miriam grabbed a tambourine, and all the women followed her, dancing. “Sing to the Lord,” she sang, “for he is highly exalted.”",
+        why:"The first thing they did on the other side wasn’t rest or plan. It was say thank you, loudly, with dancing.",
+        trait:"humility", grownAsk:"How does our family say thank you when something good happens?" }
+    ],
+    noticed:"The people were trapped, and they shouted. Moses was scared, and he stood still. God said go forward before the path was there. And on the far side, the first thing anyone did was sing.",
+    bigIdea:{ title:"Be still, then go forward", body:"Sea ahead, army behind, no way out. Moses said be still. God said go forward. The path opened under their feet, and the first thing they did on the other side was sing thank you." },
+    talk:[ "Why did the people shout at Moses?", "What was the difference between “be still” and “go forward”?", "Why do you think Miriam sang first, before anything else?" ],
+    calmNote:"The scary part is an army chasing the people and the sea closing behind them. We tell it from the far shore, with the people who were safe, and never show anyone in the water. Calm mode hides the chariot pictures and softens two lines. Exodus 14:28 says the army drowned; that’s in the grown-ups note, not the story."
+  },
+
+  /* ------------------------------------------------------------ TEN GOOD RULES */
+  "commandments": {
+    page:"the-ten-commandments.html",
+    title:"Ten Good Rules", q:"Why would God give rules?",
+    ref:"Exodus 19:16–20:21", theme:"trust", art:IMG("scroll2"),
+    cover:"linear-gradient(135deg,#FFF0B3 0%,#F6B26B 100%)", minutes:8,
+    freescripture:"https://freescripture.org/stories/the-ten-commandments/",
+    verse:{ t:"“I am the LORD your God, who brought you out of the land of Egypt, out of the house of slavery.”", r:"Exodus 20:2" },
+    acts:[ {name:"The mountain", img:IMG("mountain")}, {name:"The words", img:IMG("scroll2")}, {name:"Trying them", img:IMG("home")} ],
+    scenes:[
+      { type:"choice", act:0, bg:BG.storm, speaker:PIP, pov:"Now YOU are at the foot of the mountain!",
+        props:[ {img:IMG("mountain"),x:50,y:44,s:230,name:"Mount Sinai"}, {img:IMG("cloud"),x:50,y:20,s:150,name:"Thick cloud and smoke",calmHide:true}, {img:IMG("bolt"),x:30,y:24,s:90,name:"Thunder and lightning",calmHide:true}, {img:IMG("crowd"),x:22,y:74,s:130,name:"You, with everyone"}, {img:IMG("tent"),x:82,y:76,s:100,name:"The camp"} ],
+        line:"Three months after leaving Egypt, the people camped at a mountain. On the third morning came thunder, lightning, thick cloud, and a trumpet so loud everyone shook.",
+        calmLine:"Three months after leaving Egypt, the people camped at a mountain. On the third morning a thick cloud covered it, and a trumpet sound grew louder and louder.",
+        ask:"Moses says God is coming down to the mountain. What do you do?",
+        choices:[ {img:IMG("run"),label:"Run back to the tent"}, {img:IMG("walk"),label:"Go and stand at the bottom"} ],
+        taken:1, who:"The people chose",
+        same:"They stood at the bottom too, shaking. Moses had led them out of the camp to meet God.",
+        diff:"The people went and stood at the bottom, shaking. Moses had led them out of the camp to meet God.",
+        why:"God had told them to get ready for three days. Big things don’t happen by accident. They happen when you show up.",
+        trait:"courage", grownAsk:"What’s the biggest thing you’ve ever seen? A storm, a mountain, the ocean?" },
+
+      { type:"lens", act:1, bg:BG.storm, speaker:PIP,
+        props:[ {img:IMG("sparkles"),x:50,y:28,s:160,name:"God speaks"}, {img:IMG("mountain"),x:50,y:60,s:200,name:"The mountain, smoking",calmHide:true}, {img:IMG("mountain"),x:50,y:60,s:200,name:"The mountain"}, {img:IMG("moses"),x:80,y:70,s:130,name:"Moses"} ],
+        line:"Then God spoke. The first thing he said wasn’t a rule. It was: “I am the Lord your God, who brought you out of Egypt, out of slavery.”",
+        ask:"God started with who he is, not with what to do. How do you want to look at that?",
+        lenses:[
+          { k:"memory", shows:"Remember it: before any rules, God reminded them of the sea, the path, the freedom. The rules come from someone who already rescued you.", misses:"Remembering a rescue doesn’t make rules easy. The people forgot within weeks. Memories need refreshing, which is partly what the rules were for." },
+          { k:"reason", shows:"Think it through: rules from a stranger feel like a cage. Rules from someone who saved your life feel like a map.", misses:"Thinking can’t tell you whether to trust the rule-giver. That part you have to decide with the rest of you." }
+        ],
+        grownAsk:"Who gives you rules because they love you? How can you tell?" },
+
+      { type:"choice", act:1, bg:BG.hot, speaker:PIP,
+        props:[ {img:IMG("scroll2"),x:30,y:56,s:180,name:"The ten commandments"}, {img:IMG("sparkles"),x:62,y:30,s:110,name:"God’s words"}, {img:IMG("heart"),x:80,y:66,s:100,name:"Four about God, six about people"} ],
+        line:"Ten commandments. The first four are about God: no other gods, no idols, don’t misuse his name, keep a rest day. The other six are about people.",
+        ask:"God gave ten. If you were writing them, which comes first?",
+        choices:[ {img:IMG("heart"),label:"How to treat people"}, {img:IMG("sparkles"),label:"How to treat God"} ],
+        taken:1, who:"God put",
+        same:"God put God first. Then people. Jesus later said the same thing: love God with everything, then love your neighbor as yourself.",
+        diff:"Lots of people would start with people. God put God first, then people. Jesus later said the same: love God with everything, then love your neighbor.",
+        why:"When God is first, the other six have something to stand on. Take God away and “don’t steal” is just somebody’s opinion.",
+        trait:"humility", grownAsk:"Why do you think the God rules come before the people rules?" },
+
+      { type:"choice", act:2, bg:BG.home, speaker:PIP, pov:"Now YOU are trying the rules at home!",
+        props:[ {img:IMG("child"),x:24,y:60,s:160,name:"You"}, {img:IMG("father"),x:56,y:58,s:150,name:"Your dad, asking you to help"}, {img:IMG("scroll2"),x:84,y:36,s:90,name:"Honor your father and mother"} ],
+        line:"Rule five: “Honor your father and your mother.” Your dad asks you to help bring in the shopping, right in the middle of your game.",
+        ask:"What do you do?",
+        choices:[ {img:IMG("shrug"),label:"Pretend you didn’t hear"}, {img:IMG("walk"),label:"Pause the game and help"} ],
+        taken:null, who:"",
+        same:"The Bible doesn’t have your game in it! But it has the rule, and the rule has a promise: honor them, so it may go well with you.",
+        diff:"The Bible doesn’t have your game in it! But it has the rule, and the rule has a promise: honor them, so it may go well with you.",
+        why:"Honor is a big word. It mostly means: treat them like they matter, even when you’d rather not. Especially then.",
+        trait:"loyalty", grownAsk:"What’s one way you honor your parents that they might not notice?" },
+
+      { type:"choice", act:2, bg:BG.field, speaker:PIP, pov:"Now YOU are trying another rule!",
+        props:[ {img:IMG("collision"),x:24,y:62,s:130,name:"Something got broken"}, {img:IMG("child"),x:52,y:60,s:160,name:"You"}, {img:IMG("brother"),x:78,y:62,s:140,name:"Your brother, nearby"}, {img:IMG("scroll2"),x:86,y:30,s:80,name:"Do not lie about your neighbor"} ],
+        line:"Rule nine: “Do not give false testimony against your neighbor.” That means: don’t lie about people. Something got broken, and it was you. Your brother was nearby.",
+        ask:"Mom asks what happened. What do you say?",
+        choices:[ {img:IMG("brother"),label:"“It was him!”"}, {img:IMG("talk"),label:"“It was me.”"} ],
+        taken:null, who:"",
+        same:"The Bible doesn’t say what you broke! But blaming your brother is the exact thing rule nine is about. Telling the truth costs more now, and less later.",
+        diff:"The Bible doesn’t say what you broke! But blaming your brother is the exact thing rule nine is about. Telling the truth costs more now, and less later.",
+        why:"A lie about someone else hurts two people: them, and the person you become when you tell it.",
+        trait:"honesty", grownAsk:"Is there a time you told the truth even though it was hard? What happened?" },
+
+      { type:"lens", act:2, bg:BG.sky, speaker:PIP,
+        props:[ {img:IMG("crowd"),x:26,y:60,s:150,name:"The people, standing far back"}, {img:IMG("moses"),x:54,y:56,s:160,name:"Moses, going up alone"}, {img:IMG("mountain"),x:80,y:44,s:180,name:"The mountain"} ],
+        line:"When God finished, the people were so afraid they begged Moses: “You talk to us, not God, or we’ll die.” Moses said, “Don’t be afraid.”",
+        ask:"Rules, and fear, and “don’t be afraid.” How do you want to look at it?",
+        lenses:[
+          { k:"emotion", shows:"Feel it: the people were terrified. Not of the rules. Of God’s bigness. Moses said that fear was to keep them from wrong, not to crush them.", misses:"Fear can make you run from the one who’s trying to help you. The people stood far off. Moses went closer. Same God, two feelings." },
+          { k:"faith",   shows:"Trust it: ten rules from the God who opened the sea. If he could do that, maybe his rules are for your good, even the hard ones.", misses:"Trusting the rules isn’t the same as keeping them. The people said “we will do everything the Lord has said,” and then didn’t. Trust needs practice." }
+        ],
+        grownAsk:"Which of the ten do you think is hardest? Which is easiest?" }
+    ],
+    noticed:"God started with who he is, not with what to do. Then ten rules: four about God, six about each other. The people were scared of the mountain. But the rules weren’t a cage. They were a map, from someone who had already carried them out of Egypt.",
+    bigIdea:{ title:"A map, not a cage", body:"Before a single rule, God said: I’m the one who rescued you. Then ten good rules, about God and about each other. Rules from someone who loves you aren’t a cage. They’re how you stay free." },
+    talk:[ "Why did God say who he was before giving the rules?", "Which rule did we try today? How did it go?", "Why do you think the people were so scared?" ],
+    calmNote:"The scary part is the mountain itself: thunder, lightning, smoke, a trumpet. Nobody is hurt. Calm mode hides the storm pictures and softens the first line. The two “trying the rules” scenes are ours, built on Exodus 20:12 and 20:16; the rest follows Exodus 19–20."
+  },
+
+  /* ------------------------------------------------------------ ABRAHAM COUNTS THE STARS */
+  "abraham": {
+    page:"abraham-and-the-stars.html",
+    title:"Abraham Counts the Stars", q:"Can you trust a promise you can’t see yet?",
+    ref:"Genesis 12:1–9; 15:1–6; 21:1–7", theme:"trust", art:IMG("nightstars"),
+    cover:"linear-gradient(135deg,#2A2F66 0%,#7FB0EE 100%)", minutes:7,
+    freescripture:"https://freescripture.org/stories/gods-promise-to-abraham/",
+    verse:{ t:"“Abram believed the LORD, and it was credited to him as righteousness.”", r:"Genesis 15:6" },
+    acts:[ {name:"Go", img:IMG("camel")}, {name:"The stars", img:IMG("nightstars")}, {name:"The wait", img:IMG("hourglass")}, {name:"Laughter", img:IMG("baby2")} ],
+    scenes:[
+      { type:"choice", act:0, bg:BG.far, speaker:PIP, pov:"Now YOU are Abram!",
+        props:[ {img:IMG("oldman2"),x:26,y:58,s:170,name:"You, Abram, 75 years old"}, {img:IMG("houses"),x:56,y:64,s:140,name:"Your home, your family, everything you know"}, {img:IMG("sparkles"),x:78,y:28,s:120,name:"God speaks"}, {img:IMG("camel"),x:86,y:68,s:110,name:"A long road"} ],
+        line:"Long ago, God spoke to a man named Abram. “Leave your country, your people and your father’s house, and go to the land I will show you.”",
+        ask:"Leave everything, and God hasn’t said where. What do you do?",
+        choices:[ {img:IMG("home"),label:"Ask where first"}, {img:IMG("walk"),label:"Pack up and go"} ],
+        taken:1, who:"Abram chose",
+        same:"Abram went too. He was seventy-five years old. He took his wife Sarai, his nephew Lot, and everything they owned.",
+        diff:"Asking first is fair! But Abram went. He was seventy-five years old. He took his wife Sarai, his nephew Lot, and everything they owned.",
+        why:"God made a promise with the command: “I will make you into a great nation, and I will bless you.” Abram had no children. He went anyway.",
+        trait:"courage", grownAsk:"Have you ever had to go somewhere new without knowing what it would be like?" },
+
+      { type:"choice", act:1, bg:BG.night, speaker:PIP, pov:"Now YOU are Abram, years later!",
+        props:[ {img:IMG("oldman2"),x:26,y:64,s:170,name:"You, Abram, older now"}, {img:IMG("tent"),x:54,y:72,s:120,name:"Your tent"}, {img:IMG("nightstars"),x:70,y:30,s:190,name:"The night sky, full of stars"} ],
+        line:"Years went by. Still no children. Abram said to God, “What can you give me? I have no child.” God took him outside, into the night.",
+        ask:"God says: “Look up. Count the stars, if you can. That’s how many your family will be.” What do you do?",
+        choices:[ {img:IMG("think"),label:"Say: that’s impossible"}, {img:IMG("nightstars"),label:"Look up, and believe"} ],
+        taken:1, who:"Abram chose",
+        same:"Abram looked up, and he believed God. The Bible says that one thing, believing, counted with God as being right.",
+        diff:"It did sound impossible. But Abram looked up, and he believed God. The Bible says that one thing, believing, counted with God as being right.",
+        why:"He didn’t have a baby yet. He didn’t have a plan. He had a sky full of stars and a promise, and he decided that was enough.",
+        trait:"humility", grownAsk:"Could we go outside tonight and try counting stars?" },
+
+      { type:"lens", act:1, bg:BG.night, speaker:PIP,
+        props:[ {img:IMG("milkyway"),x:50,y:36,s:230,name:"More stars than anyone can count"}, {img:IMG("oldman2"),x:24,y:74,s:120,name:"Abram, looking up"} ],
+        line:"Count the stars, if you can. Nobody can. That was the point. God’s promise was bigger than counting.",
+        ask:"How do you want to look at the stars?",
+        lenses:[
+          { k:"sense",       shows:"See it: look up on a clear night, far from streetlights. Thousands of stars. Then more behind those. Your eyes give up before the sky does.", misses:"Eyes see the stars. They can’t see a family that hasn’t been born yet. Abram had to believe something his eyes couldn’t show him." },
+          { k:"imagination", shows:"Imagine it: every star a person. Kids, grandkids, their grandkids, on and on. Abram, standing there, imagining a crowd he’d never meet.", misses:"Imagining a crowd is easy. Waiting twenty-five years for the first one is not. Imagination is quick. Promises take time." }
+        ],
+        grownAsk:"What’s something you believe is true even though you can’t see it?" },
+
+      { type:"choice", act:2, bg:BG.far, speaker:PIP, pov:"Now YOU are Sarah!",
+        props:[ {img:IMG("oldwoman"),x:28,y:60,s:170,name:"You, Sarah, ninety years old"}, {img:IMG("tent"),x:56,y:70,s:120,name:"The tent door"}, {img:IMG("glow"),x:78,y:36,s:150,name:"Three visitors, one of them the Lord"} ],
+        line:"More years passed. Abram was now Abraham, and Sarai was Sarah. She was ninety. One day, a visitor said, “This time next year, Sarah will have a son.”",
+        ask:"You’re ninety. You hear that from the tent door. What do you do?",
+        choices:[ {img:IMG("hugface"),label:"Laugh. Ninety!"}, {img:IMG("pray"),label:"Say thank you, quietly"} ],
+        taken:0, who:"Sarah chose",
+        same:"Sarah laughed too, to herself, behind the tent door. Then the Lord asked, “Why did Sarah laugh? Is anything too hard for the Lord?”",
+        diff:"Sarah laughed, to herself, behind the tent door. Then the Lord asked, “Why did Sarah laugh? Is anything too hard for the Lord?”",
+        why:"Sarah got scared and said she hadn’t laughed. “Yes, you did,” the Lord said. God wasn’t angry. It was a good question, and God had the answer.",
+        trait:"honesty", grownAsk:"Has anything ever happened that you were sure was impossible?" },
+
+      { type:"choice", act:3, bg:BG.home, speaker:PIP, pov:"Now YOU are Sarah, one year later!",
+        props:[ {img:IMG("oldwoman"),x:28,y:58,s:160,name:"You, Sarah"}, {img:IMG("baby2"),x:52,y:68,s:110,name:"A baby boy"}, {img:IMG("oldman2"),x:76,y:60,s:150,name:"Abraham, a hundred years old"} ],
+        line:"And it happened. Sarah had a baby boy, just when God said. Abraham was a hundred years old. Now the baby needed a name.",
+        ask:"What do you name him?",
+        choices:[ {img:IMG("hourglassdone"),label:"Something serious"}, {img:IMG("hugface"),label:"“Laughter”"} ],
+        taken:1, who:"They chose",
+        same:"They named him Isaac, which means “he laughs.” Sarah said, “God has made me laugh, and everyone who hears will laugh with me.”",
+        diff:"They named him Isaac, which means “he laughs.” Sarah said, “God has made me laugh, and everyone who hears will laugh with me.”",
+        why:"Sarah had laughed because it was impossible. Now she laughed because it had happened. Same laugh, turned inside out.",
+        trait:"humility", grownAsk:"What’s a good thing that made our family laugh out loud?" },
+
+      { type:"lens", act:3, bg:BG.sky, speaker:PIP,
+        props:[ {img:IMG("baby2"),x:30,y:60,s:140,name:"Isaac, the first star"}, {img:IMG("nightstars"),x:66,y:36,s:170,name:"All the stars still to come"}, {img:IMG("heart"),x:84,y:68,s:90,name:"A promise kept"} ],
+        line:"Twenty-five years from the first promise to the first baby. One star, out of a whole sky. The rest would take a very long time.",
+        ask:"How do you want to look at a promise that took so long?",
+        lenses:[
+          { k:"faith",  shows:"Trust it: Abraham didn’t trust because he could see the end. He trusted the one who promised. That’s the only kind of trust there is, really.", misses:"Trusting doesn’t mean never doubting. Abraham and Sarah both wobbled along the way. Trust that never wobbles isn’t trust. It’s just knowing." },
+          { k:"memory", shows:"Remember it: Abraham’s family became Israel. Then David. Then, two thousand years later, Jesus. The stars kept coming long after Abraham was gone.", misses:"Abraham never saw most of it. Remembering a promise is easier for us, looking back, than it was for him, looking up." }
+        ],
+        grownAsk:"What’s a promise someone kept to you, even though it took a long time?" }
+    ],
+    noticed:"Abraham left without knowing where. He believed without seeing a baby. He waited twenty-five years. And when the promise came, it came with laughter. God keeps promises on God’s own clock, and it’s slower than ours, and it never stops.",
+    bigIdea:{ title:"Trust takes time", body:"God promised Abraham a family as big as the stars when he had no children at all. Abraham believed, and waited, and waited. Then came Isaac, whose name means laughter. Promises can be slow and still be true." },
+    talk:[ "Why do you think Abram went without knowing where?", "Why did Sarah laugh?", "What’s something worth waiting a long time for?" ],
+    calmNote:"Nothing scary here. We tell the main thread of Abraham’s story: the call, the stars, Sarah’s laugh, and Isaac. We leave out Lot, Hagar and Ishmael, and the near-sacrifice of Isaac in Genesis 22, which deserves its own careful telling later."
+  },
+
+  /* ------------------------------------------------------------ SAMUEL HEARS HIS NAME */
+  "samuel": {
+    page:"samuel-hears-his-name.html",
+    title:"Samuel Hears His Name", q:"What if God called you in the night?",
+    ref:"1 Samuel 3:1–10, 19", theme:"trust", art:IMG("candle"),
+    cover:"linear-gradient(135deg,#2A2F66 0%,#8C6BB1 100%)", minutes:5,
+    freescripture:"https://freescripture.org/stories/god-calls-samuel/",
+    verse:{ t:"“Speak, for Your servant is listening.”", r:"1 Samuel 3:10" },
+    acts:[ {name:"Night", img:IMG("candle")}, {name:"The voice", img:IMG("ear2")}, {name:"Listening", img:IMG("boy")} ],
+    scenes:[
+      { type:"choice", act:0, bg:BG.night, speaker:PIP, pov:"Now YOU are Samuel!",
+        props:[ {img:IMG("inbed"),x:30,y:64,s:170,name:"You, Samuel, asleep near God’s house"}, {img:IMG("candle"),x:58,y:40,s:100,name:"The lamp of God, still burning"}, {img:IMG("oldman"),x:82,y:66,s:130,name:"Old Eli, asleep in his room"} ],
+        line:"Samuel was a boy who lived at God’s house and helped old Eli the priest. One night, while the lamp was still burning, a voice called: “Samuel!”",
+        ask:"Someone called your name in the dark. What do you do?",
+        choices:[ {img:IMG("sleep"),label:"Roll over. Probably a dream."}, {img:IMG("run"),label:"Run to Eli: “Here I am!”"} ],
+        taken:1, who:"Samuel chose",
+        same:"Samuel ran to Eli too. “Here I am. You called me.” But Eli said, “I didn’t call you. Go back and lie down.”",
+        diff:"Samuel didn’t roll over. He ran to Eli: “Here I am. You called me.” But Eli said, “I didn’t call you. Go back and lie down.”",
+        why:"Samuel thought the only person who could be calling was Eli. He didn’t know God’s voice yet. The Bible says so: he hadn’t heard it before.",
+        trait:"loyalty", grownAsk:"Who do you run to when something wakes you in the night?" },
+
+      { type:"choice", act:1, bg:BG.night, speaker:PIP, pov:"Now YOU are old Eli!",
+        props:[ {img:IMG("oldman"),x:30,y:60,s:170,name:"You, Eli, very old and nearly blind"}, {img:IMG("boy"),x:62,y:66,s:140,name:"Samuel, at your door again"}, {img:IMG("moon"),x:82,y:24,s:80,name:"Still the middle of the night"} ],
+        line:"It happened again. “Samuel!” He ran to Eli. “I didn’t call you,” Eli said. Then a third time. Now the boy was at Eli’s door again.",
+        ask:"Three times in one night. What do you say to him?",
+        choices:[ {img:IMG("steam"),label:"“Stop waking me up!”"}, {img:IMG("think"),label:"Stop and think: who else could it be?"} ],
+        taken:1, who:"Eli chose",
+        same:"Eli stopped and thought. Then he understood: it was the Lord calling the boy.",
+        diff:"Eli didn’t get cross. He stopped and thought. Then he understood: it was the Lord calling the boy.",
+        why:"Eli had made plenty of mistakes in his life. But this time he got it right, and he gave Samuel the words to say.",
+        trait:"restraint", grownAsk:"Has a grown-up ever helped you understand something you couldn’t work out alone?" },
+
+      { type:"lens", act:1, bg:BG.night, speaker:PIP,
+        props:[ {img:IMG("oldman"),x:28,y:60,s:150,name:"Eli, explaining"}, {img:IMG("boy"),x:58,y:64,s:140,name:"Samuel, listening"}, {img:IMG("speech"),x:80,y:32,s:100,name:"The words to say"} ],
+        line:"Eli said, “Go and lie down. If he calls you again, say: Speak, Lord, for your servant is listening.” So Samuel went back and lay down.",
+        ask:"Eli gave Samuel words to say. How do you want to look at that?",
+        lenses:[
+          { k:"language",  shows:"Name it: “Speak, Lord.” Two words, and the whole thing changes. Samuel was answering the right person for the first time.", misses:"Having the right words isn’t the same as understanding them. Samuel said them. He didn’t know yet what God would say back." },
+          { k:"intuition", shows:"Gut feeling: Samuel knew someone was calling. He didn’t know who. The feeling was right, even when the guess was wrong.", misses:"Three times the gut feeling sent him to the wrong room. Gut feelings need a wise old Eli sometimes, to point them the right way." }
+        ],
+        grownAsk:"What would you say if you thought God was speaking to you?" },
+
+      { type:"choice", act:2, bg:BG.night, speaker:PIP, pov:"Now YOU are Samuel, back in bed!",
+        props:[ {img:IMG("inbed"),x:30,y:64,s:170,name:"You, Samuel, lying very still"}, {img:IMG("sparkles"),x:64,y:34,s:150,name:"The Lord, standing there, calling"}, {img:IMG("ear2"),x:84,y:68,s:80,name:"Listening"} ],
+        line:"Then the Lord came and stood there, and called like before: “Samuel! Samuel!” This time, Samuel knew.",
+        ask:"God is calling your name. What do you say?",
+        choices:[ {img:IMG("shush"),label:"Stay quiet. Too scared."}, {img:IMG("talk"),label:"“Speak, Lord. I’m listening.”"} ],
+        taken:1, who:"Samuel chose",
+        same:"Samuel said it: “Speak, for your servant is listening.” And God spoke to him.",
+        diff:"Being scared makes sense. But Samuel said it: “Speak, for your servant is listening.” And God spoke to him.",
+        why:"God didn’t need Samuel to be grown up, or important, or brave. God needed him to listen. That’s the whole job.",
+        trait:"courage", grownAsk:"What does good listening look like? What does it feel like when someone really listens to you?" },
+
+      { type:"lens", act:2, bg:BG.sky, speaker:PIP,
+        props:[ {img:IMG("boy"),x:30,y:60,s:160,name:"Samuel, growing up"}, {img:IMG("temple"),x:66,y:58,s:160,name:"God’s house"}, {img:IMG("sunrise"),x:82,y:24,s:100,name:"Morning"} ],
+        line:"Samuel grew up, and the Lord was with him. Not one of his words fell to the ground, the Bible says. All Israel knew: God talks to him.",
+        ask:"A boy who listened became someone everyone listened to. How do you want to look at that?",
+        lenses:[
+          { k:"faith",   shows:"Trust it: God calls kids. Not someday, when they’re grown. Now, at night, by name. Samuel is proof.", misses:"God’s voice isn’t usually out loud. For most people it’s quieter: a Bible verse, a nudge, a grown-up like Eli. Trusting means listening for the quiet kind too." },
+          { k:"memory",  shows:"Remember it: Samuel’s first answer was “here I am,” before he knew who was calling. He remembered that answer his whole life.", misses:"Memory can make it sound like Samuel got it right first time. He didn’t. He got it wrong three times, and then right once. That was enough." }
+        ],
+        grownAsk:"Could we try a quiet minute tonight, just listening, before sleep?" }
+    ],
+    noticed:"Samuel got it wrong three times. He ran to the wrong room. But he kept getting up, and he kept saying “here I am.” And when he finally knew who was calling, he said the best thing anyone can say to God: I’m listening.",
+    bigIdea:{ title:"Here I am. I’m listening.", body:"God called a boy by name in the middle of the night. Samuel didn’t know the voice at first, and that was okay. Old Eli helped. The answer God wanted was simple: speak, I’m listening. It still is." },
+    talk:[ "Why did Samuel keep running to Eli?", "How did Eli figure out who was calling?", "What might God’s voice sound like for us?" ],
+    calmNote:"Nothing scary here: a boy waking in the dark and a kind old priest. We stop at verse 10 and skip to verse 19. What God actually told Samuel that night (a hard message about Eli’s sons, verses 11–18) is in the grown-ups note."
+  },
+
+  /* ------------------------------------------------------------ BARTIMAEUS SHOUTS */
+  "bartimaeus": {
+    page:"bartimaeus-shouts.html",
+    title:"Bartimaeus Shouts", q:"What do you do when everyone says be quiet?",
+    ref:"Mark 10:46–52", theme:"brave", art:IMG("megaphone"),
+    cover:"linear-gradient(135deg,#FFE7A8 0%,#F2B266 100%)", minutes:5,
+    freescripture:"https://freescripture.org/stories/blind-bartimaeus/",
+    verse:{ t:"“What do you want Me to do for you?” Jesus asked. “Rabboni,” said the blind man, “let me see again.”", r:"Mark 10:51" },
+    acts:[ {name:"The road", img:IMG("blindman")}, {name:"Shouting", img:IMG("megaphone")}, {name:"Seeing", img:IMG("eyes")} ],
+    scenes:[
+      { type:"choice", act:0, bg:BG.road, speaker:PIP, pov:"Now YOU are Bartimaeus!",
+        props:[ {img:IMG("blindman"),x:26,y:62,s:170,name:"You, Bartimaeus, by the road"}, {img:IMG("coin"),x:42,y:80,s:50,name:"Your begging bowl"}, {img:IMG("crowd"),x:68,y:56,s:160,name:"A big, noisy crowd going past"}, {img:IMG("glow"),x:88,y:40,s:120,name:"Jesus, somewhere in the middle"} ],
+        line:"Bartimaeus was blind. He sat by the road outside Jericho, asking people for coins. One day a big crowd came past, and someone said, “It’s Jesus.”",
+        ask:"You can’t see him. You can’t get to him. What do you do?",
+        choices:[ {img:IMG("shush"),label:"Stay quiet. He’s busy."}, {img:IMG("megaphone"),label:"Shout: “Jesus, help me!”"} ],
+        taken:1, who:"Bartimaeus chose",
+        same:"He shouted too! “Jesus, Son of David, have mercy on me!” As loud as he could.",
+        diff:"Bartimaeus shouted. “Jesus, Son of David, have mercy on me!” As loud as he could.",
+        why:"He couldn’t see Jesus. He couldn’t walk up to him. The only thing he had was his voice, so he used it.",
+        trait:"courage", grownAsk:"When have you had to speak up loudly to get help?" },
+
+      { type:"choice", act:1, bg:BG.road, speaker:PIP, pov:"Now YOU are someone in the crowd!",
+        props:[ {img:IMG("crowd"),x:30,y:58,s:170,name:"You, in the crowd"}, {img:IMG("blindman"),x:66,y:66,s:150,name:"Bartimaeus, shouting"}, {img:IMG("megaphone"),x:84,y:36,s:90,name:"Louder!"} ],
+        line:"People in the crowd turned around. “Be quiet!” they told him. “Hush!” Bartimaeus shouted even louder. “Son of David, have mercy on me!”",
+        ask:"He won’t stop shouting. What do you do?",
+        choices:[ {img:IMG("stop"),label:"Tell him to hush"}, {img:IMG("openhands"),label:"Let him shout"} ],
+        taken:0, who:"The crowd chose",
+        same:"That’s what lots of them did. They told him to be quiet. But Jesus stopped and said, “Call him.”",
+        diff:"Most of the crowd told him to hush. But Jesus stopped and said, “Call him.”",
+        why:"The crowd thought he was in the way. Jesus thought he was the reason to stop. Then the same people said, “Cheer up! Get up, he’s calling you.”",
+        trait:"mercy", grownAsk:"Have you ever been told to be quiet when you really needed something?" },
+
+      { type:"choice", act:1, bg:BG.road, speaker:PIP, pov:"Now YOU are Bartimaeus again!",
+        props:[ {img:IMG("blindman"),x:30,y:62,s:170,name:"You, hearing “he’s calling you”"}, {img:IMG("coat"),x:52,y:78,s:90,name:"Your cloak, the only thing you own"}, {img:IMG("glow"),x:78,y:40,s:150,name:"Jesus, waiting"} ],
+        line:"“He’s calling you!” Bartimaeus’ cloak was his coat, his blanket and his bed, all in one. It was the only thing he owned.",
+        ask:"Jesus is calling. What do you do with your cloak?",
+        choices:[ {img:IMG("coat"),label:"Fold it up carefully and bring it"}, {img:IMG("dash"),label:"Throw it off and jump up"} ],
+        taken:1, who:"Bartimaeus chose",
+        same:"He threw it off, jumped up, and came to Jesus. Blind, running toward a voice.",
+        diff:"Bartimaeus threw it off, jumped up, and came to Jesus. Blind, running toward a voice.",
+        why:"He left the only thing he owned on the ground. He wasn’t thinking about the cloak. He was thinking about who was calling.",
+        trait:"loyalty", grownAsk:"What would you drop everything for?" },
+
+      { type:"lens", act:2, bg:BG.sky, speaker:PIP,
+        props:[ {img:IMG("glow"),x:30,y:42,s:160,name:"Jesus"}, {img:IMG("blindman"),x:62,y:64,s:150,name:"Bartimaeus, standing in front of him"}, {img:IMG("speech"),x:84,y:30,s:90,name:"A question"} ],
+        line:"Jesus asked him, “What do you want me to do for you?” Bartimaeus said, “Teacher, I want to see.”",
+        ask:"Jesus asked instead of guessing. How do you want to look at that?",
+        lenses:[
+          { k:"language", shows:"Name it: Jesus asked what he wanted. He didn’t decide for him. Bartimaeus got to say it in his own words: I want to see.", misses:"Words can be hard to find when someone finally asks. Bartimaeus had been shouting for ages, but saying what you want, out loud, to someone listening, is different." },
+          { k:"reason",   shows:"Think it through: everyone could see he was blind. Jesus asked anyway. Being asked is part of being treated like a person.", misses:"Reason might say the question was pointless. It wasn’t. The answer mattered because Bartimaeus got to give it." }
+        ],
+        grownAsk:"How does it feel when someone asks what you need instead of guessing?" },
+
+      { type:"lens", act:2, bg:BG.sky, speaker:PIP,
+        props:[ {img:IMG("eyes"),x:30,y:50,s:140,name:"Seeing!"}, {img:IMG("walk"),x:58,y:64,s:140,name:"Bartimaeus, following Jesus down the road"}, {img:IMG("glow"),x:82,y:40,s:140,name:"Jesus, walking on"} ],
+        line:"Jesus said, “Go. Your faith has healed you.” Right away, Bartimaeus could see. And he didn’t go. He followed Jesus down the road.",
+        ask:"Jesus said go, and Bartimaeus followed. How do you want to look at the ending?",
+        lenses:[
+          { k:"emotion", shows:"Feel it: dark, then faces. Then the face of the one who stopped for you. Then not wanting to go anywhere he isn’t going.", misses:"The story doesn’t say what seeing felt like, just that he followed. Some feelings are too big to write down, and the Bible leaves them for us." },
+          { k:"faith",   shows:"Trust it: Jesus said “your faith has healed you.” Bartimaeus’ faith was shouting when told to hush, and running toward a voice.", misses:"Faith isn’t a magic word. Most people who shout for help don’t get their eyes back. Jesus praised the shouting, not the result. That part everyone can do." }
+        ],
+        grownAsk:"Why do you think Bartimaeus followed Jesus instead of going home?" }
+    ],
+    noticed:"Everyone told Bartimaeus to be quiet. He shouted louder. Jesus stopped the whole crowd for one blind beggar, asked him what he wanted, and let him answer. Then Bartimaeus left his cloak in the dust and followed the voice.",
+    bigIdea:{ title:"Shout anyway", body:"The crowd said hush. Bartimaeus shouted louder, and Jesus stopped for him. Jesus asked what he wanted instead of guessing. Your voice matters, even when people tell you it doesn’t. Especially then." },
+    talk:[ "Why did the crowd tell him to be quiet?", "Why do you think Jesus asked what he wanted?", "What’s something you need help with that you could ask for out loud?" ],
+    calmNote:"Nothing scary here. For kids who are blind or have low vision: Bartimaeus is the hero of this story because of what he does, not because of what changes. He shouts, he runs toward a voice, he answers for himself. The healing is in the Bible and we tell it plainly; the grown-ups note has words for a child who asks why they weren’t healed too."
+  },
+
+  /* ------------------------------------------------------------ WIND AND FIRE */
+  "pentecost": {
+    page:"pentecost.html",
+    title:"Wind and Fire", q:"What happened when Jesus’ friends stopped hiding?",
+    ref:"Acts 1:8; 2:1–41", theme:"brave", art:IMG("fire2"),
+    cover:"linear-gradient(135deg,#FFE3C2 0%,#F4845F 100%)", minutes:7,
+    freescripture:"https://freescripture.org/stories/pentecost/",
+    verse:{ t:"“And they were all filled with the Holy Spirit and began to speak in other tongues as the Spirit enabled them.”", r:"Acts 2:4" },
+    acts:[ {name:"Waiting", img:IMG("hourglass")}, {name:"Wind and fire", img:IMG("fire2")}, {name:"Every language", img:IMG("globe2")}, {name:"Peter stands up", img:IMG("peter")} ],
+    scenes:[
+      { type:"choice", act:0, bg:BG.home, speaker:PIP, pov:"Now YOU are one of Jesus’ friends!",
+        props:[ {img:IMG("peter"),x:26,y:60,s:160,name:"You, waiting"}, {img:IMG("crowd"),x:52,y:64,s:150,name:"About 120 of Jesus’ followers, together"}, {img:IMG("window"),x:80,y:40,s:130,name:"A room in Jerusalem"}, {img:IMG("pray"),x:84,y:74,s:80,name:"Praying"} ],
+        line:"Jesus had gone up to heaven. Before he went, he said, “Wait in Jerusalem. You will receive power when the Holy Spirit comes.” So his friends waited.",
+        ask:"Ten days of waiting. Nothing has happened yet. What do you do?",
+        choices:[ {img:IMG("walk"),label:"Go home. Maybe later."}, {img:IMG("pray"),label:"Keep waiting, together"} ],
+        taken:1, who:"The friends chose",
+        same:"They kept waiting, all together, in one place. About a hundred and twenty of them, praying.",
+        diff:"The friends kept waiting, all together, in one place. About a hundred and twenty of them, praying.",
+        why:"Jesus hadn’t said how long. Waiting with no end date is hard. They did it together, which is the only way anyone does.",
+        trait:"loyalty", grownAsk:"What’s the longest you’ve had to wait for something good?" },
+
+      { type:"lens", act:1, bg:BG.sky, speaker:PIP,
+        props:[ {img:IMG("windface"),x:22,y:28,s:130,name:"A sound like a rushing wind"}, {img:IMG("fire2"),x:50,y:36,s:120,name:"Little flames, like fire"}, {img:IMG("peter"),x:40,y:70,s:140,name:"One friend"}, {img:IMG("crowd"),x:72,y:68,s:160,name:"All of them, a flame on each"} ],
+        line:"Suddenly a sound like a rushing wind filled the whole house. Little flames, like fire, came and rested on each of them. Nobody was burned. Everyone was changed.",
+        ask:"Wind and fire, on the day of Pentecost. How do you want to look at it?",
+        lenses:[
+          { k:"sense",       shows:"See it: a sound like wind, but the air didn’t move. Something like fire, but nothing burned. Luke, who wrote it down, kept saying “like.” On purpose.", misses:"Eyes and ears got the “like.” They couldn’t get the thing itself. The Holy Spirit isn’t wind or fire. Those were the closest words anyone had." },
+          { k:"imagination", shows:"Imagine it: everyone in the room, a small flame over each head, like each person was a candle just lit.", misses:"Imagination can make it a light show. It wasn’t for watching. It was for what came next: a room full of people who weren’t afraid anymore." }
+        ],
+        grownAsk:"Why do you think God came as wind and fire, not as a person this time?" },
+
+      { type:"choice", act:2, bg:BG.city, speaker:PIP, pov:"Now YOU are a visitor from far away!",
+        props:[ {img:IMG("traveler"),x:26,y:60,s:160,name:"You, visiting Jerusalem for the festival"}, {img:IMG("globe2"),x:52,y:32,s:110,name:"People from every country"}, {img:IMG("crowd"),x:76,y:62,s:160,name:"A crowd gathering"}, {img:IMG("speakhead"),x:88,y:34,s:80,name:"Jesus’ friends, speaking"} ],
+        line:"Jerusalem was full of visitors from every country. They heard the noise and came running. Then they heard Jesus’ friends speaking, and each one heard their own language.",
+        ask:"You hear your home language, from people who’ve never learned it. What do you do?",
+        choices:[ {img:IMG("eyebrow"),label:"Laugh. They must be drunk."}, {img:IMG("think"),label:"Ask: what does this mean?"} ],
+        taken:null, who:"",
+        same:"The crowd did both! Some laughed and said, “They’ve had too much wine.” Others asked, “What does this mean?”",
+        diff:"The crowd did both! Some laughed and said, “They’ve had too much wine.” Others asked, “What does this mean?”",
+        why:"Fifteen countries are listed, one after another. Every one of them heard about God’s wonders in the words they learned as babies.",
+        trait:"humility", grownAsk:"What language does our family speak at home? Do we know anyone who speaks another one?" },
+
+      { type:"choice", act:3, bg:BG.city, speaker:PIP, pov:"Now YOU are Peter!",
+        props:[ {img:IMG("peter"),x:30,y:58,s:180,name:"You, Peter"}, {img:IMG("crowd"),x:66,y:62,s:170,name:"Thousands of people, some laughing"}, {img:IMG("megaphone"),x:86,y:32,s:80,name:"Time to speak"} ],
+        line:"Peter had hidden once. The night Jesus was arrested, he said three times that he didn’t know him. Now thousands were staring, and some were laughing.",
+        ask:"What do you do?",
+        choices:[ {img:IMG("shush"),label:"Stay in the back"}, {img:IMG("megaphone"),label:"Stand up and tell them about Jesus"} ],
+        taken:1, who:"Peter chose",
+        same:"Peter stood up, with the other eleven, and raised his voice. “It’s only nine in the morning,” he said. “Nobody’s drunk. Listen.”",
+        diff:"Peter stood up this time, with the other eleven, and raised his voice. “It’s only nine in the morning,” he said. “Nobody’s drunk. Listen.”",
+        why:"Same Peter. Different Peter. The one who hid was now the one who stood up first. That’s what the Holy Spirit did.",
+        trait:"courage", grownAsk:"Has there been a time you were brave about something you’d been scared of before?" },
+
+      { type:"choice", act:3, bg:BG.city, speaker:PIP, pov:"Now YOU are in the crowd, listening!",
+        props:[ {img:IMG("crowd"),x:30,y:60,s:170,name:"You, and thousands of others"}, {img:IMG("peter"),x:62,y:56,s:150,name:"Peter, telling them about Jesus"}, {img:IMG("heart"),x:84,y:34,s:90,name:"Cut to the heart"} ],
+        line:"Peter told them about Jesus: how he lived, how he was killed, how God raised him. It cut them to the heart. “What should we do?” they asked.",
+        ask:"Peter says: turn around, and be baptized, and you’ll receive the Holy Spirit too. What do you do?",
+        choices:[ {img:IMG("walk"),label:"Think about it and go home"}, {img:IMG("droplet"),label:"Say yes, and be baptized"} ],
+        taken:1, who:"Three thousand chose",
+        same:"About three thousand people said yes that day, and were baptized. The church had begun.",
+        diff:"Lots of people need time, and that’s fine. But about three thousand said yes that day, and were baptized. The church had begun.",
+        why:"In the morning, a hundred and twenty. By night, three thousand. Not because of a plan. Because of wind, fire, and one scared man who stood up.",
+        trait:"courage", grownAsk:"What do you know about your own baptism, or someone’s you’ve seen?" },
+
+      { type:"lens", act:3, bg:BG.sky, speaker:PIP,
+        props:[ {img:IMG("crowd"),x:30,y:60,s:170,name:"The new church, sharing everything"}, {img:IMG("bread"),x:58,y:72,s:90,name:"Breaking bread together"}, {img:IMG("fire2"),x:80,y:30,s:110,name:"The Spirit, still with them"} ],
+        line:"They met every day, ate together, prayed, and shared what they had with anyone in need. The Bible says they were glad, and more people joined every day.",
+        ask:"How do you want to look at the ending?",
+        lenses:[
+          { k:"faith",   shows:"Trust it: Jesus said wait, and power would come. It came. Not power to boss people, but power to speak up and share. That promise is still open.", misses:"Trusting the promise doesn’t mean expecting wind and fire every time. Most days the Spirit works quietly: a kind word, courage you didn’t have yesterday." },
+          { k:"memory",  shows:"Remember it: Pentecost was already a festival, fifty days after Passover, remembering God giving the law at Sinai. Now it remembers God giving the Spirit.", misses:"Memory can turn Pentecost into a birthday party for the church. It was that. It was also the day scared people stopped hiding. Don’t let cake hide courage." }
+        ],
+        grownAsk:"Where do we see people sharing what they have, like the first church did?" }
+    ],
+    noticed:"They waited. The wind came, and the fire, and the words. Everyone heard in their own language. And Peter, who had hidden, stood up first. The Holy Spirit doesn’t make you someone else. It makes you brave enough to be who you were meant to be.",
+    bigIdea:{ title:"From hiding to speaking", body:"Jesus’ friends waited, scared and together. Then wind, fire, and words everyone could understand. Peter stood up. Three thousand said yes. The Spirit who came that day is the same one who makes people brave now." },
+    talk:[ "Why do you think they had to wait first?", "What changed in Peter?", "Why did everyone hear their own language?" ],
+    calmNote:"The wind and flames are loud and surprising but harm no one; Luke says “like” wind and “like” fire, and we keep his wording. Peter’s denial is mentioned in one line. The sermon in Acts 2:14–36 is summarized, not quoted; its key points are in the grown-ups note."
+  },
+
+  /* ------------------------------------------------------------ SINGING IN THE DARK */
+  "paul-silas": {
+    page:"paul-and-silas-sing.html",
+    title:"Singing in the Dark", q:"Can you sing when everything’s gone wrong?",
+    ref:"Acts 16:16–34", theme:"brave", art:IMG("music"),
+    cover:"linear-gradient(135deg,#2A2F66 0%,#4C5A8F 100%)", minutes:7,
+    freescripture:"https://freescripture.org/stories/paul-and-silas-in-prison/",
+    verse:{ t:"“About midnight Paul and Silas were praying and singing hymns to God, and the other prisoners were listening to them.”", r:"Acts 16:25" },
+    acts:[ {name:"The jail", img:IMG("chains")}, {name:"Midnight", img:IMG("music")}, {name:"The shaking", img:IMG("collision")}, {name:"The jailer", img:IMG("key")} ],
+    scenes:[
+      { type:"choice", act:0, bg:BG.night, speaker:PIP, pov:"Now YOU are Silas!",
+        props:[ {img:IMG("traveler"),x:26,y:62,s:160,name:"You, Silas, hurt and tired"}, {img:IMG("peter"),x:50,y:64,s:150,name:"Paul, next to you"}, {img:IMG("chains"),x:74,y:76,s:100,name:"Your feet, locked in wooden stocks"}, {img:IMG("lock"),x:86,y:36,s:90,name:"The inner jail, locked tight"} ],
+        line:"Paul and Silas were telling people about Jesus in Philippi. Some men got angry, had them beaten, and threw them in the deepest cell, feet locked in wood.",
+        calmLine:"Paul and Silas were telling people about Jesus in Philippi. Some men got angry and had them thrown in the deepest cell, feet locked in wood.",
+        ask:"It’s dark, you’re hurt, and you can’t move your feet. What do you do?",
+        choices:[ {img:IMG("tears"),label:"Cry. It’s not fair."}, {img:IMG("music"),label:"Pray, and sing"} ],
+        taken:1, who:"Paul and Silas chose",
+        same:"They sang too. About midnight, they were praying and singing hymns to God, in the dark, in the stocks.",
+        diff:"Crying would make sense. But about midnight, Paul and Silas were praying and singing hymns to God, in the dark, in the stocks.",
+        why:"Singing didn’t mean they weren’t hurting. It meant the hurt wasn’t the only thing in the room.",
+        trait:"courage", grownAsk:"What’s a song that helps you when you’re sad?" },
+
+      { type:"choice", act:1, bg:BG.night, speaker:PIP, pov:"Now YOU are another prisoner!",
+        props:[ {img:IMG("oldman"),x:26,y:62,s:150,name:"You, a prisoner in the next cell"}, {img:IMG("music"),x:54,y:34,s:110,name:"Singing, coming through the wall"}, {img:IMG("moon"),x:82,y:22,s:70,name:"Midnight"} ],
+        line:"The other prisoners heard it. Singing, at midnight, from the two men who had been beaten that day. Nobody in that jail had ever heard anything like it.",
+        ask:"What do you do?",
+        choices:[ {img:IMG("steam"),label:"Shout at them to be quiet"}, {img:IMG("ear2"),label:"Listen"} ],
+        taken:1, who:"The prisoners chose",
+        same:"They listened. The Bible says it just like that: the other prisoners were listening to them.",
+        diff:"The prisoners didn’t shout. They listened. The Bible says it just like that: the other prisoners were listening to them.",
+        why:"Nobody told them to listen. A song in a dark place makes people go quiet.",
+        trait:"restraint", grownAsk:"Have you ever heard someone being brave and it made you braver?" },
+
+      { type:"lens", act:2, bg:BG.night, speaker:PIP,
+        props:[ {img:IMG("collision"),x:50,y:40,s:150,name:"The ground shakes!"}, {img:IMG("door"),x:24,y:68,s:130,name:"Every door, flung open"}, {img:IMG("chains"),x:76,y:72,s:110,name:"Every chain, falling loose"} ],
+        line:"Suddenly the ground shook, hard. The jail’s foundations rattled. Every door flew open, and everyone’s chains fell off. And then, silence.",
+        ask:"Open doors, loose chains, and nobody moving. How do you want to look at that?",
+        lenses:[
+          { k:"sense",  shows:"See it: doors swinging open, chains on the floor, dust in the air. Everything your eyes see says: run.", misses:"Eyes see the open door. They can’t see what Paul saw next: a frightened man with the keys who was about to do something terrible." },
+          { k:"reason", shows:"Think it through: if everyone ran, the jailer would be punished for losing them. Paul worked that out in the dark, fast.", misses:"Reason can tell you the jailer would suffer. It can’t make you stay for someone who locked you up. That took something more than thinking." }
+        ],
+        grownAsk:"Why do you think nobody ran?" },
+
+      { type:"choice", act:3, bg:BG.night, speaker:PIP, pov:"Now YOU are the jailer!",
+        props:[ {img:IMG("guard"),x:30,y:60,s:170,name:"You, the jailer, just woken up"}, {img:IMG("key"),x:52,y:78,s:70,name:"Your keys"}, {img:IMG("door"),x:72,y:60,s:130,name:"Doors wide open"} ],
+        line:"The jailer woke and saw the doors open. He thought every prisoner had escaped, and he’d be punished. He was more frightened than he had ever been.",
+        ask:"Then a voice shouts from the dark: “Wait! Don’t be afraid! We’re all here!” What do you do?",
+        choices:[ {img:IMG("run"),label:"Run away before anyone sees"}, {img:IMG("candle"),label:"Call for a light and go in"} ],
+        taken:1, who:"The jailer chose",
+        same:"He called for lights and rushed in, shaking, and fell down in front of Paul and Silas.",
+        diff:"The jailer called for lights and rushed in, shaking, and fell down in front of Paul and Silas.",
+        why:"The men he had locked up had just saved his life. He asked the only question that made sense: “What must I do to be saved?”",
+        trait:"humility", grownAsk:"Has someone ever been kind to you when you didn’t deserve it?" },
+
+      { type:"choice", act:3, bg:BG.home, speaker:PIP, pov:"Now YOU are the jailer, at home!",
+        props:[ {img:IMG("guard"),x:26,y:60,s:150,name:"You"}, {img:IMG("peter"),x:50,y:62,s:130,name:"Paul and Silas, in your house"}, {img:IMG("crowd"),x:74,y:62,s:140,name:"Your whole family"}, {img:IMG("bread"),x:88,y:78,s:70,name:"A meal"} ],
+        line:"Paul said, “Believe in the Lord Jesus, and you will be saved, you and your household.” It was still the middle of the night.",
+        ask:"What do you do first?",
+        choices:[ {img:IMG("sleep"),label:"Go back to bed. It’s late."}, {img:IMG("droplet"),label:"Wash their wounds, and be baptized"} ],
+        taken:1, who:"The jailer chose",
+        same:"He washed their wounds that same hour. Then he and his whole family were baptized, and he set a meal in front of them, full of joy.",
+        diff:"The jailer didn’t wait. He washed their wounds that hour. Then he and his family were baptized, and he set a meal before them, full of joy.",
+        why:"A few hours earlier, he’d locked their feet in wood. Now he was washing their backs and feeding them. That’s what believing looked like for him.",
+        trait:"mercy", grownAsk:"What would it look like in our house to say sorry with actions, not just words?" },
+
+      { type:"lens", act:3, bg:BG.sky, speaker:PIP,
+        props:[ {img:IMG("sunrise"),x:24,y:28,s:120,name:"Morning"}, {img:IMG("guard"),x:40,y:66,s:130,name:"The jailer"}, {img:IMG("peter"),x:62,y:66,s:130,name:"Paul"}, {img:IMG("traveler"),x:82,y:68,s:130,name:"Silas"}, {img:IMG("party"),x:70,y:30,s:90,name:"Joy"} ],
+        line:"The story that started with a beating ended with a family party at two in the morning. The jailer’s house had become a church.",
+        ask:"How do you want to look at the ending?",
+        lenses:[
+          { k:"faith",   shows:"Trust it: Paul and Silas sang before the earthquake, not after. They didn’t know help was coming. They sang anyway.", misses:"Trusting God doesn’t mean an earthquake is coming to fix things. Most nights in jail, there isn’t one. Singing anyway is the point, not the rescue." },
+          { k:"emotion", shows:"Feel it: pain, then singing, then shaking, then fear, then joy, all in one night. The jailer went from the worst moment of his life to the best.", misses:"Feelings swing fast in this story. If you only follow the feelings, you miss what held steady underneath: two men who kept choosing to stay." }
+        ],
+        grownAsk:"When did something that started badly end up good?" }
+    ],
+    noticed:"Beaten, locked up, feet in wood, and at midnight they sang. The other prisoners listened. The doors flew open and nobody ran. And the man who locked them up ended the night washing their wounds and feeding them. Singing in the dark changes who’s listening.",
+    bigIdea:{ title:"Sing anyway", body:"Paul and Silas sang at midnight in the stocks, before any rescue came. The earthquake opened the doors; staying put saved the jailer. A bad night became a baptism and a feast. You can sing in the dark. People are listening." },
+    talk:[ "Why do you think Paul and Silas sang instead of crying?", "Why didn’t anyone run when the doors opened?", "What did the jailer do to show he’d changed?" ],
+    calmNote:"The hard parts: Paul and Silas are beaten (one line; calm mode removes it), and the jailer, thinking his prisoners have escaped, is “more frightened than he had ever been” until Paul’s shout reaches him. We don’t show or name what he reached for; the grown-ups note has the text and words for a child who asks. The earthquake hurts no one. The story ends with a family meal."
+  },
+
+  /* ------------------------------------------------------------ THE VOICE AT THE RIVER */
+  "baptism": {
+    page:"the-baptism-of-jesus.html",
+    title:"The Voice at the River", q:"What did God say about Jesus?",
+    ref:"Matthew 3:1–17; Mark 1:9–11", theme:"trust", art:IMG("dove2"),
+    cover:"linear-gradient(135deg,#CDEBFF 0%,#9FD9E6 100%)", minutes:5,
+    freescripture:"https://freescripture.org/stories/the-baptism-of-jesus/",
+    verse:{ t:"“This is My beloved Son, in whom I am well pleased!”", r:"Matthew 3:17" },
+    acts:[ {name:"The river", img:IMG("wave")}, {name:"John", img:IMG("oldman")}, {name:"The voice", img:IMG("dove2")} ],
+    scenes:[
+      { type:"choice", act:0, bg:BG.beach, speaker:PIP, pov:"Now YOU are in the crowd at the river!",
+        props:[ {img:IMG("oldman"),x:30,y:60,s:170,name:"John, standing in the river"}, {img:IMG("wave"),x:50,y:80,s:160,name:"The Jordan River"}, {img:IMG("crowd"),x:76,y:56,s:160,name:"People from everywhere, including you"} ],
+        line:"John lived in the desert and ate locusts and honey. He stood in the river and said, “Turn your lives around. God’s kingdom is near.” Crowds came.",
+        ask:"John says: come into the river, and start again. What do you do?",
+        choices:[ {img:IMG("shrug"),label:"Watch from the bank"}, {img:IMG("droplet"),label:"Step into the water"} ],
+        taken:1, who:"The people chose",
+        same:"Lots of people stepped in. They said sorry for what they’d done wrong, and John baptized them in the river.",
+        diff:"Lots of people stepped in. They said sorry for what they’d done wrong, and John baptized them in the river.",
+        why:"Going under the water and coming up again was a way of saying: the old me is washed off. I want to start clean.",
+        trait:"honesty", grownAsk:"What does it feel like to start again after you’ve messed up?" },
+
+      { type:"choice", act:1, bg:BG.beach, speaker:PIP, pov:"Now YOU are John!",
+        props:[ {img:IMG("oldman"),x:30,y:60,s:170,name:"You, John, in the river"}, {img:IMG("glow"),x:64,y:50,s:170,name:"Jesus, walking toward you"}, {img:IMG("wave"),x:50,y:82,s:150,name:"The river"} ],
+        line:"Then Jesus came, walking into the water, and asked John to baptize him. John stopped. “I need to be baptized by you,” he said. “Why come to me?”",
+        ask:"Jesus hasn’t done anything wrong. He doesn’t need washing. What do you do?",
+        choices:[ {img:IMG("stop"),label:"Say no. It’s backwards."}, {img:IMG("droplet"),label:"Do what Jesus asks"} ],
+        taken:1, who:"John chose",
+        same:"John did it. Jesus had said, “Let it be so for now. This is the right thing to do.” So John baptized him.",
+        diff:"John nearly said no. But Jesus said, “Let it be so for now. This is the right thing to do.” So John baptized him.",
+        why:"Jesus didn’t need washing. He went into the water anyway, to stand where everyone else was standing. That’s the kind of king he was going to be.",
+        trait:"humility", grownAsk:"Why do you think Jesus wanted to be baptized like everyone else?" },
+
+      { type:"lens", act:2, bg:BG.sky, speaker:PIP,
+        props:[ {img:IMG("glow"),x:36,y:62,s:170,name:"Jesus, coming up out of the water"}, {img:IMG("cloud"),x:66,y:20,s:130,name:"The sky, opened"}, {img:IMG("dove2"),x:66,y:40,s:110,name:"The Spirit, coming down like a dove"} ],
+        line:"As Jesus came up out of the water, the sky opened. The Spirit of God came down on him, gently, like a dove landing.",
+        ask:"The sky opened. How do you want to look at it?",
+        lenses:[
+          { k:"sense",       shows:"See it: water running off him, the sky split open, something coming down soft and white. Everyone on the bank looking up.", misses:"Eyes saw a dove, or something like one. The Bible says “like a dove.” The Spirit isn’t a bird. That was the closest picture anyone had." },
+          { k:"imagination", shows:"Imagine it: not a crash or a lightning bolt. A dove. The quietest, gentlest way God could have come down.", misses:"Imagination can make it a cartoon. It wasn’t for show. It was for Jesus: a sign that the work he was about to start had God behind it." }
+        ],
+        grownAsk:"Why do you think the Spirit came like a dove and not like fire or thunder?" },
+
+      { type:"choice", act:2, bg:BG.sky, speaker:PIP, pov:"Now YOU are a kid on the riverbank!",
+        props:[ {img:IMG("child"),x:24,y:64,s:150,name:"You, on the bank"}, {img:IMG("glow"),x:54,y:60,s:160,name:"Jesus, in the river"}, {img:IMG("sparkles"),x:76,y:22,s:140,name:"A voice from heaven"}, {img:IMG("dove2"),x:84,y:46,s:80,name:"The dove"} ],
+        line:"Then a voice came from heaven: “This is my Son, whom I love. With him I am well pleased.” Everyone heard it.",
+        ask:"You just heard God speak. What do you do?",
+        choices:[ {img:IMG("shush"),label:"Keep very quiet and remember it"}, {img:IMG("run"),label:"Run and tell someone"} ],
+        taken:null, who:"",
+        same:"The Bible doesn’t say what the people on the bank did! Some must have told the story, though, because here we are, hearing it.",
+        diff:"The Bible doesn’t say what the people on the bank did! Some must have told the story, though, because here we are, hearing it.",
+        why:"Jesus hadn’t done any miracles yet. No teaching, no healing. And God said “I love him, and I’m pleased with him” before any of it.",
+        trait:"loyalty", grownAsk:"Who tells you they love you before you’ve done anything to earn it?" },
+
+      { type:"lens", act:2, bg:BG.sky, speaker:PIP,
+        props:[ {img:IMG("heart"),x:30,y:40,s:120,name:"My Son, whom I love"}, {img:IMG("glow"),x:56,y:62,s:150,name:"Jesus"}, {img:IMG("droplet"),x:82,y:70,s:90,name:"Water, and a promise"} ],
+        line:"That was the beginning. Right after this, Jesus started teaching and healing. He began with those words in his ears: my Son, whom I love.",
+        ask:"How do you want to look at the ending?",
+        lenses:[
+          { k:"language", shows:"Name it: “whom I love” and “well pleased” came first, before Jesus did anything. Loved first. Pleased first. Then the work.", misses:"Words from heaven are easy to remember and hard to believe about yourself. Jesus heard them out loud. Most of us have to hear them from someone else." },
+          { k:"faith",    shows:"Trust it: when you’re baptized, Christians believe God says something like this over you too. Mine. Loved. Before you’ve done anything.", misses:"Trusting it doesn’t mean feeling it every day. Jesus went straight from the river into the desert, hungry and tested. The words held when the feeling didn’t." }
+        ],
+        grownAsk:"Were you baptized? What do we know about that day?" }
+    ],
+    noticed:"John said turn around and start again, and crowds came. Jesus, who didn’t need to, stepped into the same water. And before he had done one single thing, God said: my Son, whom I love. That’s where everything else started.",
+    bigIdea:{ title:"Loved before anything", body:"Jesus went into the river with everyone else. The sky opened, the Spirit came down like a dove, and God said: my Son, whom I love. Before any miracle. Baptism is where that kind of love gets said out loud." },
+    talk:[ "Why did John say it was backwards?", "What did the voice say?", "What do you think it felt like to hear that?" ],
+    calmNote:"Nothing scary here. We don’t picture Jesus; a soft light marks him in the river. John’s warnings to the religious leaders (Matthew 3:7–12) are left out; the grown-ups note mentions them. This is the story read at Epiphany, and a good one before a baptism in the family."
+  },
+
+  /* ------------------------------------------------------------ THE FARMER AND THE FOUR SOILS */
+  "sower": {
+    page:"the-sower.html",
+    title:"The Farmer and the Four Soils", q:"What kind of ground are you?",
+    ref:"Mark 4:1–20", theme:"trust", art:IMG("herb"),
+    cover:"linear-gradient(135deg,#E0F5D6 0%,#7CC46E 100%)", minutes:6,
+    freescripture:"https://freescripture.org/stories/the-sower/",
+    verse:{ t:"“Still other seed fell on good soil, where it sprouted, grew up, and produced a crop—thirtyfold, sixtyfold, or even a hundredfold.”", r:"Mark 4:8" },
+    acts:[ {name:"The farmer", img:IMG("boaz")}, {name:"Four soils", img:IMG("seed")}, {name:"The harvest", img:IMG("herb")} ],
+    scenes:[
+      { type:"choice", act:0, bg:BG.field, speaker:PIP, pov:"Now YOU are the farmer!",
+        props:[ {img:IMG("boaz"),x:28,y:58,s:180,name:"You, the farmer, with a bag of seed"}, {img:IMG("seed"),x:50,y:72,s:40,name:"Seed"}, {img:IMG("rock"),x:70,y:74,s:70,name:"Rocky ground"}, {img:IMG("cactus"),x:84,y:60,s:90,name:"Thorns"}, {img:IMG("leaf"),x:56,y:52,s:70,name:"Good dark soil"} ],
+        line:"Jesus sat in a boat and told a story. A farmer went out to sow. His field had a path across it, rocky bits, thorns, and good soil.",
+        ask:"You’ve got one bag of seed. Where do you throw it?",
+        choices:[ {img:IMG("leaf"),label:"Only on the good soil"}, {img:IMG("openhands"),label:"Everywhere, big handfuls"} ],
+        taken:1, who:"The farmer chose",
+        same:"The farmer threw it everywhere too! On the path, on the rocks, in the thorns, on the good soil. Big, generous handfuls.",
+        diff:"That’s careful. But the farmer threw it everywhere: on the path, on the rocks, in the thorns, on the good soil. Big, generous handfuls.",
+        why:"He didn’t check the ground first. He didn’t save seed for the best spots. Jesus said that’s how God gives his word: to everyone, all over the place.",
+        trait:"mercy", grownAsk:"Who do you know who gives generously, without checking first whether it’s worth it?" },
+
+      { type:"choice", act:1, bg:BG.road, speaker:PIP, pov:"Now YOU are the hard path!",
+        props:[ {img:IMG("seed"),x:40,y:70,s:50,name:"A seed, lying on top of you"}, {img:IMG("bird"),x:68,y:34,s:120,name:"A bird, swooping"}, {img:IMG("footprints"),x:24,y:78,s:80,name:"The hard-packed path"} ],
+        line:"Some seed fell on the path, where everyone walks and the ground is hard as a floor. The seed just sat there on top.",
+        ask:"You’re the path. A seed lands on you. What happens?",
+        choices:[ {img:IMG("seedling"),label:"I let it sink in"}, {img:IMG("bird"),label:"I’m too hard. The birds get it."} ],
+        taken:1, who:"The path",
+        same:"Birds came and ate it. Jesus said: that’s someone who hears God’s word and it never gets in. It’s snatched away before it can start.",
+        diff:"The path can’t let anything in. Birds came and ate the seed. Jesus said: that’s someone who hears God’s word and it never gets in.",
+        why:"The path isn’t bad ground. It’s just packed down from being walked on. Hard ground usually got that way for a reason.",
+        trait:"honesty", grownAsk:"What makes it hard to really hear something, even when someone’s telling you?" },
+
+      { type:"choice", act:1, bg:BG.hot, speaker:PIP, pov:"Now YOU are the rocky ground!",
+        props:[ {img:IMG("rock"),x:30,y:72,s:130,name:"You, a thin layer of dirt over rock"}, {img:IMG("seedling"),x:50,y:56,s:100,name:"A sprout, up fast!"}, {img:IMG("sun"),x:78,y:24,s:120,name:"The hot sun"} ],
+        line:"Some seed fell on rocky ground, with just a little dirt on top. It sprang up fast, because the dirt was shallow. Then the sun came out.",
+        ask:"You’re the rocky ground. The sprout is up, and the sun is hot. What happens?",
+        choices:[ {img:IMG("hourglass"),label:"My roots go deep, and it holds"}, {img:IMG("sun"),label:"No roots. It dries up."} ],
+        taken:1, who:"The rocky ground",
+        same:"It dried up and died. Jesus said: that’s someone who hears the word and is excited right away, but when things get hard, there’s nothing underneath.",
+        diff:"Rocky ground can’t grow roots. The sprout dried up. Jesus said: that’s someone who’s excited right away, but when things get hard, there’s nothing underneath.",
+        why:"Fast isn’t the same as deep. The best-looking sprout in the field was the one with no roots.",
+        trait:"restraint", grownAsk:"Have you ever been really excited about something, and then given up when it got hard?" },
+
+      { type:"choice", act:1, bg:BG.field, speaker:PIP, pov:"Now YOU are the thorny ground!",
+        props:[ {img:IMG("cactus"),x:30,y:60,s:140,name:"Thorns, all around"}, {img:IMG("plant"),x:52,y:66,s:90,name:"A plant, trying to grow"}, {img:IMG("cactus"),x:72,y:58,s:140,name:"More thorns"}, {img:IMG("moneybag"),x:88,y:34,s:70,name:"Worries, and wanting more stuff"} ],
+        line:"Some seed fell among thorns. It grew, but the thorns grew faster and bigger, and squeezed it until it couldn’t make any grain.",
+        ask:"You’re the thorny ground. What happens?",
+        choices:[ {img:IMG("herb"),label:"I push the thorns back"}, {img:IMG("cactus"),label:"The thorns win"} ],
+        taken:1, who:"The thorny ground",
+        same:"The thorns won. Jesus said the thorns are worries, and wanting lots of things. They crowd in, and the word gets choked.",
+        diff:"Thorns don’t move on their own. They won. Jesus said the thorns are worries, and wanting lots of things. They crowd in, and the word is choked.",
+        why:"The thorny plant didn’t die. It just never made anything. Being too busy and too worried can look alive and still be empty.",
+        trait:"restraint", grownAsk:"What are the thorns in our house: the things that crowd out the important stuff?" },
+
+      { type:"lens", act:2, bg:BG.field, speaker:PIP,
+        props:[ {img:IMG("herb"),x:26,y:58,s:150,name:"Grain!"}, {img:IMG("herb"),x:50,y:54,s:170,name:"More grain!"}, {img:IMG("herb"),x:76,y:58,s:150,name:"So much grain!"}, {img:IMG("sun"),x:84,y:22,s:80,name:"A good year"} ],
+        line:"And some seed fell on good soil. It sprouted, grew, and made a crop: thirty times as much, sixty times, a hundred times. Bigger than anyone expected.",
+        ask:"A hundred times over. How do you want to look at that?",
+        lenses:[
+          { k:"reason",  shows:"Think it through: three soils failed and one worked. Sounds like bad odds. But a hundred times over from one patch pays for every seed the birds ate.", misses:"Reason wants to sort people into soils. Jesus didn’t say you’re stuck as one kind. Ground can be dug. Thorns can be pulled. Paths can be broken open." },
+          { k:"faith",   shows:"Trust it: the farmer kept throwing seed where it probably wouldn’t grow. God’s word goes out to everyone, and some of it lands on ground nobody expected.", misses:"Trusting the farmer doesn’t mean doing nothing. Good soil is soil someone worked. Hearing and holding on are things you do, not things that happen to you." }
+        ],
+        grownAsk:"Which soil do you feel like today? It can be different tomorrow." },
+
+      { type:"lens", act:2, bg:BG.sky, speaker:PIP,
+        props:[ {img:IMG("boaz"),x:30,y:60,s:160,name:"The farmer, still sowing"}, {img:IMG("seed"),x:54,y:40,s:40,name:"Seed"}, {img:IMG("seed"),x:62,y:50,s:36,name:"Seed"}, {img:IMG("seed"),x:70,y:36,s:44,name:"Seed"}, {img:IMG("ear"),x:84,y:68,s:100,name:"Whoever has ears, let them hear"} ],
+        line:"Jesus finished: “Whoever has ears to hear, let them hear.” Later, his friends asked him what it meant, and he explained it to them, patiently, every soil.",
+        ask:"How do you want to look at the whole story?",
+        lenses:[
+          { k:"language", shows:"Name it: Jesus called it a story about the sower, not the soils. The farmer is the main character: the one who keeps throwing seed, no matter what.", misses:"Names shift what you see. Call it “the four soils” and you start grading yourself. Call it “the sower” and you see how generous God is." },
+          { k:"memory",   shows:"Remember it: Jesus’ friends didn’t get it the first time either. They had to ask. Remembering that makes it okay not to understand right away.", misses:"Remembering the explanation isn’t the same as being good soil. You can know all four soils by heart and still let the birds take everything." }
+        ],
+        grownAsk:"What’s one thing we could do this week to be better ground: less busy, less worried, more listening?" }
+    ],
+    noticed:"The farmer threw seed everywhere, even where it wouldn’t grow. Birds, sun and thorns took three parts out of four. And the fourth made more than anyone could use. Jesus named it after the farmer, not the dirt. The one who keeps sowing is the point.",
+    bigIdea:{ title:"The farmer keeps sowing", body:"Jesus told about a farmer who threw seed on paths, rocks, thorns and good soil, without checking first. God’s word goes out like that, to everyone. And you’re not stuck being one kind of ground. Soil can be dug." },
+    talk:[ "Why did the farmer throw seed on bad ground too?", "Which soil did you find easiest to understand?", "What could make hard ground soft again?" ],
+    calmNote:"Nothing scary here. We follow Mark 4:1–20, including Jesus’ own explanation to his disciples. The “you are the ground” choices are ours, so kids feel each soil from the inside; the last lens makes sure nobody leaves thinking they’re stuck as one kind."
+  },
+
+  /* ------------------------------------------------------------ JESUS CRIED TOO */
+  "lazarus": {
+    page:"jesus-and-lazarus.html",
+    title:"Jesus Cried Too", q:"What does Jesus do when someone dies?",
+    ref:"John 11:1–44", theme:"feelings", art:IMG("happytear"),
+    cover:"linear-gradient(135deg,#ECE6F6 0%,#8A6CC0 100%)", minutes:8,
+    freescripture:"https://freescripture.org/stories/jesus-raises-lazarus/",
+    verse:{ t:"“Jesus wept.”", r:"John 11:35" },
+    acts:[ {name:"Too late", img:IMG("hourglass")}, {name:"Martha", img:IMG("naomi")}, {name:"Tears", img:IMG("crying")}, {name:"Come out!", img:IMG("happytear")} ],
+    scenes:[
+      { type:"choice", act:0, bg:BG.home, speaker:PIP, pov:"Now YOU are Martha!",
+        props:[ {img:IMG("naomi"),x:26,y:60,s:160,name:"You, Martha"}, {img:IMG("ruth"),x:46,y:66,s:130,name:"Your sister Mary"}, {img:IMG("inbed"),x:72,y:70,s:140,name:"Your brother Lazarus, very sick"}, {img:IMG("glow"),x:88,y:30,s:90,name:"Jesus, far away"} ],
+        line:"Lazarus was Jesus’ friend. He lived with his sisters, Martha and Mary, in a village called Bethany. One day he got very sick.",
+        ask:"Jesus is far away. What do you do?",
+        choices:[ {img:IMG("shrug"),label:"Don’t bother him. He’s busy."}, {img:IMG("scroll"),label:"Send a message: your friend is sick"} ],
+        taken:1, who:"The sisters chose",
+        same:"They sent the message too: “Lord, the one you love is sick.” And then they waited.",
+        diff:"The sisters sent a message: “Lord, the one you love is sick.” And then they waited.",
+        why:"When Jesus got the message, he stayed where he was for two more days. The Bible says plainly that he loved them. And he waited anyway.",
+        trait:"honesty", grownAsk:"Have you ever asked for help and had to wait a long time for it?" },
+
+      { type:"choice", act:1, bg:BG.road, speaker:PIP, pov:"Now YOU are Martha, on the road!",
+        props:[ {img:IMG("naomi"),x:30,y:60,s:170,name:"You, Martha, running to meet him"}, {img:IMG("glow"),x:66,y:46,s:160,name:"Jesus, finally here"}, {img:IMG("tomb"),x:88,y:72,s:80,name:"The tomb, four days closed",calmHide:true} ],
+        line:"By the time Jesus came, Lazarus had died. He had been in the tomb four days. Martha heard Jesus was coming and ran out to meet him.",
+        calmLine:"By the time Jesus came, Lazarus had died. It had been four days. Martha heard Jesus was coming and ran out to meet him.",
+        ask:"You’re so sad, and a little bit angry. He could have come sooner. What do you say?",
+        choices:[ {img:IMG("shush"),label:"Nothing. Just cry."}, {img:IMG("talk"),label:"“If you’d been here, he wouldn’t have died.”"} ],
+        taken:1, who:"Martha chose",
+        same:"Martha said it to his face: “Lord, if you had been here, my brother would not have died.” Then: “But I know God gives you whatever you ask.”",
+        diff:"Martha said it to his face: “Lord, if you had been here, my brother would not have died.” Then: “But I know God gives you whatever you ask.”",
+        why:"Martha told Jesus how she felt, and he didn’t tell her off. He said, “Your brother will rise again.” You can be upset with Jesus and trust him.",
+        trait:"honesty", grownAsk:"Is it okay to tell God when you’re upset with him? What would you say?" },
+
+      { type:"lens", act:2, bg:BG.dusk, speaker:PIP,
+        props:[ {img:IMG("glow"),x:34,y:46,s:160,name:"Jesus, crying"}, {img:IMG("ruth"),x:62,y:66,s:130,name:"Mary, at his feet, crying"}, {img:IMG("tears"),x:82,y:60,s:100,name:"Everyone, crying"} ],
+        line:"Then Mary came, and fell at his feet, crying. Everyone was crying. When Jesus saw it, he was deeply troubled. And Jesus wept.",
+        ask:"Jesus cried. How do you want to look at that?",
+        lenses:[
+          { k:"emotion", shows:"Feel it: Jesus knew what he was about to do. He cried anyway. Sad is sad, even when you know it will be okay later.", misses:"Feelings can make you think crying means giving up. Jesus cried and then got up and went to the tomb. Both things." },
+          { k:"reason",  shows:"Think it through: why cry if you’re about to fix it? Because the people he loved were hurting right now. Their hurt was real, so his tears were.", misses:"Reason can’t explain tears all the way down. “Jesus wept” is the shortest verse in the Bible. Sometimes two words are all there is." }
+        ],
+        grownAsk:"Has a grown-up ever cried with you? What was that like?" },
+
+      { type:"choice", act:3, bg:BG.dusk, speaker:PIP, pov:"Now YOU are one of Jesus’ friends!",
+        props:[ {img:IMG("peter"),x:24,y:62,s:150,name:"You"}, {img:IMG("glow"),x:50,y:46,s:150,name:"Jesus"}, {img:IMG("rock"),x:76,y:62,s:150,name:"A big stone across the tomb"}, {img:IMG("tomb"),x:88,y:76,s:70,name:"The tomb",calmHide:true} ],
+        line:"Jesus went to the tomb, a cave with a stone across it. “Take away the stone,” he said. Martha said, “Lord, it’s been four days. It will smell.”",
+        calmLine:"Jesus went to the tomb. It was a cave with a stone across it. “Take away the stone,” he said. Martha said, “Lord, it’s been four days.”",
+        ask:"Jesus says move the stone. What do you do?",
+        choices:[ {img:IMG("think"),label:"Ask why first"}, {img:IMG("strong"),label:"Roll it away"} ],
+        taken:1, who:"They chose",
+        same:"They rolled it away. Jesus looked up and said, “Father, thank you that you have heard me.”",
+        diff:"They rolled the stone away. Jesus looked up and said, “Father, thank you that you have heard me.”",
+        why:"Jesus said thank you before anything had happened. He was sure. The people rolling the stone weren’t, and they rolled it anyway.",
+        trait:"loyalty", grownAsk:"Have you ever done something hard just because someone you trusted asked?" },
+
+      { type:"choice", act:3, bg:BG.dusk, speaker:PIP, pov:"Now YOU are Lazarus!",
+        props:[ {img:IMG("robe"),x:30,y:62,s:150,name:"You, wrapped up, in the dark"}, {img:IMG("door"),x:60,y:56,s:140,name:"The way out, open now"}, {img:IMG("glow"),x:84,y:40,s:140,name:"A voice outside: your name"} ],
+        line:"Then Jesus shouted, as loud as he could: “Lazarus, come out!”",
+        ask:"You hear your name. What do you do?",
+        choices:[ {img:IMG("sleep"),label:"Stay where you are"}, {img:IMG("walk"),label:"Get up and walk out"} ],
+        taken:1, who:"Lazarus chose",
+        same:"Lazarus came out, still wrapped in grave cloths. Jesus said, “Unwrap him, and let him go.”",
+        diff:"Lazarus came out, still wrapped in grave cloths. Jesus said, “Unwrap him, and let him go.”",
+        why:"Jesus called him by name. Not “everyone, come out.” Just Lazarus. He knows your name too.",
+        trait:"courage", grownAsk:"What would you do first if you were Lazarus, walking out into the light?" },
+
+      { type:"lens", act:3, bg:BG.sky, speaker:PIP,
+        props:[ {img:IMG("happytear"),x:28,y:50,s:140,name:"Laughing and crying at once"}, {img:IMG("naomi"),x:52,y:66,s:120,name:"Martha"}, {img:IMG("ruth"),x:66,y:68,s:110,name:"Mary"}, {img:IMG("oldman"),x:82,y:62,s:130,name:"Lazarus, alive"} ],
+        line:"Lazarus was alive. His sisters had him back. Jesus had said, before any of it: “I am the resurrection and the life. Whoever believes in me will live.”",
+        ask:"How do you want to look at the ending?",
+        lenses:[
+          { k:"faith",  shows:"Trust it: Jesus didn’t just fix Lazarus. He said who he is: the resurrection. Dying isn’t the end of the story for people who belong to him.", misses:"Trusting that doesn’t mean everyone we love gets up again now. Lazarus did, once, as a sign. The promise is for later. The tears, Jesus shares now." },
+          { k:"memory", shows:"Remember it: a few weeks later, Jesus himself died, and got up on the third day. Lazarus was a preview. The friends who saw it would remember.", misses:"Remembering Lazarus can make death sound small. It isn’t. Jesus cried. The story lets us cry too, and then it lets us hope." }
+        ],
+        grownAsk:"Who do we miss? Could we tell a story about them tonight?" }
+    ],
+    noticed:"Jesus came late, on purpose, and let his friends be sad. Martha told him off, and he let her. Then he cried. Then he called a dead man by name, and the dead man came. Jesus takes sad seriously. He just doesn’t let it have the last word.",
+    bigIdea:{ title:"Jesus cried too", body:"When his friend died, Jesus didn’t rush past the sadness. He cried with the sisters. Then he called Lazarus out of the tomb and said: I am the resurrection. Sad is real, and it isn’t the end." },
+    talk:[ "Why do you think Jesus waited two days?", "Why did Jesus cry if he knew what he was going to do?", "What did Jesus mean by ‘I am the resurrection and the life’?" ],
+    calmNote:"This story is about death, and we don’t pretend otherwise: Lazarus dies, his sisters grieve, Jesus weeps. We never show the body; Lazarus in the tomb is a wrapped robe in the dark. Calm mode hides the tomb pictures and removes Martha’s line about the smell. If your child has lost someone recently, play it together; the grown-ups note has words to use."
+  },
+
+  /* ------------------------------------------------------------ HANNAH’S QUIET PRAYER */
+  "hannah": {
+    page:"hannahs-prayer.html",
+    title:"Hannah’s Quiet Prayer", q:"Can God hear a prayer with no sound?",
+    ref:"1 Samuel 1:1–28; 2:1–2", theme:"feelings", art:IMG("pray"),
+    cover:"linear-gradient(135deg,#F7E2E0 0%,#C8564F 100%)", minutes:6,
+    freescripture:"https://freescripture.org/stories/hannahs-prayer/",
+    verse:{ t:"“I prayed for this boy, and since the LORD has granted me what I asked of Him, I now dedicate the boy to the LORD.”", r:"1 Samuel 1:27–28" },
+    acts:[ {name:"No child", img:IMG("tears")}, {name:"The prayer", img:IMG("pray")}, {name:"Eli", img:IMG("oldman")}, {name:"Samuel", img:IMG("baby2")} ],
+    scenes:[
+      { type:"choice", act:0, bg:BG.home, speaker:PIP, pov:"Now YOU are Hannah!",
+        props:[ {img:IMG("woman"),x:26,y:60,s:170,name:"You, Hannah"}, {img:IMG("father"),x:52,y:62,s:140,name:"Your husband, Elkanah, who loves you"}, {img:IMG("hamanangry"),x:78,y:58,s:140,name:"Peninnah, who has children and teases you"}, {img:IMG("child"),x:90,y:76,s:70,name:"Her kids"} ],
+        line:"Hannah wanted a baby more than anything, and year after year, none came. Another woman in the house had lots of children, and teased Hannah until she cried.",
+        ask:"She’s teasing you again. What do you do?",
+        choices:[ {img:IMG("steam"),label:"Tease her back"}, {img:IMG("tears"),label:"Cry, and go to God’s house"} ],
+        taken:1, who:"Hannah chose",
+        same:"Hannah cried, and wouldn’t eat. Then she got up and went to God’s house to pray.",
+        diff:"Hannah didn’t fight back. She cried, and wouldn’t eat. Then she got up and went to God’s house to pray.",
+        why:"Her husband asked, “Why are you crying? Aren’t I better than ten sons?” He meant well. It didn’t help. Some sadness has only one place to go.",
+        trait:"restraint", grownAsk:"When someone is unkind to you, where do you take the hurt?" },
+
+      { type:"choice", act:1, bg:BG.dusk, speaker:PIP, pov:"Now YOU are Hannah, praying!",
+        props:[ {img:IMG("woman"),x:30,y:60,s:170,name:"You, praying, lips moving, no sound"}, {img:IMG("temple"),x:62,y:52,s:160,name:"God’s house at Shiloh"}, {img:IMG("oldman"),x:86,y:68,s:110,name:"Eli the priest, watching from his seat"} ],
+        line:"Hannah prayed and cried. Her lips moved, but no sound came out. She promised God: “If you give me a son, I will give him back to you.”",
+        ask:"How do you pray?",
+        choices:[ {img:IMG("megaphone"),label:"Out loud, so God hears"}, {img:IMG("shush"),label:"Silently, in your heart"} ],
+        taken:1, who:"Hannah chose",
+        same:"Hannah prayed silently, in her heart. God heard every word. Eli, watching her lips move, did not.",
+        diff:"Hannah prayed silently, in her heart. God heard every word. Eli, watching her lips move, did not.",
+        why:"This is the first time in the Bible anyone prays silently. Hannah was pouring out her whole heart, and only God could hear it.",
+        trait:"honesty", grownAsk:"Do you ever pray without words? What do you think God hears?" },
+
+      { type:"choice", act:2, bg:BG.dusk, speaker:PIP, pov:"Now YOU are Eli!",
+        props:[ {img:IMG("oldman"),x:30,y:60,s:170,name:"You, Eli, old and tired"}, {img:IMG("woman"),x:66,y:62,s:150,name:"A woman, swaying, lips moving, no sound"}, {img:IMG("cup"),x:86,y:78,s:60,name:"Too much wine? That’s what it looks like."} ],
+        line:"Eli watched her lips moving with no sound, and he got it wrong. “How long will you be drunk?” he said. “Put away your wine!”",
+        ask:"She says: “No, sir. I haven’t been drinking. I’m pouring out my soul to the Lord.” What do you do?",
+        choices:[ {img:IMG("stop"),label:"Send her away anyway"}, {img:IMG("openhands"),label:"Say sorry, and bless her"} ],
+        taken:1, who:"Eli chose",
+        same:"Eli blessed her: “Go in peace, and may the God of Israel give you what you asked.” Hannah went away, ate, and wasn’t sad anymore.",
+        diff:"Eli changed his mind and blessed her: “Go in peace, and may God give you what you asked.” Hannah went away, ate, and wasn’t sad anymore.",
+        why:"Eli got it wrong, then got it right. Hannah didn’t have her baby yet. She just had a blessing. And that was enough to make her eat again.",
+        trait:"humility", grownAsk:"Has someone ever misunderstood you? How did it get fixed?" },
+
+      { type:"lens", act:2, bg:BG.sky, speaker:PIP,
+        props:[ {img:IMG("woman"),x:30,y:58,s:160,name:"Hannah, not sad anymore"}, {img:IMG("bread"),x:54,y:74,s:80,name:"Eating again"}, {img:IMG("hourglass"),x:78,y:40,s:110,name:"Still waiting"} ],
+        line:"Hannah went home. Nothing had changed yet. No baby, not even a promise from God. Just an old priest’s blessing. And she wasn’t sad anymore.",
+        ask:"Nothing changed, and everything changed. How do you want to look at that?",
+        lenses:[
+          { k:"emotion",   shows:"Feel it: Hannah had carried that sadness for years. She set it down in God’s house and walked home lighter. Before anything was fixed.", misses:"Feeling better isn’t the same as being answered. Hannah still had to wait. Her face changed first. The baby came later." },
+          { k:"intuition", shows:"Gut feeling: Hannah somehow knew she’d been heard. Not from a sign. From the quiet after pouring everything out.", misses:"Gut feelings can be wrong. Hannah’s wasn’t, but she couldn’t have proved it that night. She just trusted it enough to eat." }
+        ],
+        grownAsk:"Have you ever felt better after telling someone everything, even before anything was fixed?" },
+
+      { type:"choice", act:3, bg:BG.home, speaker:PIP, pov:"Now YOU are Hannah, a few years later!",
+        props:[ {img:IMG("woman"),x:28,y:58,s:160,name:"You, Hannah"}, {img:IMG("child"),x:50,y:70,s:110,name:"Samuel, your little boy"}, {img:IMG("temple"),x:80,y:50,s:160,name:"God’s house, far away"} ],
+        line:"God remembered Hannah. She had a baby boy and named him Samuel, which sounds like “heard by God.” She loved him. And she had made a promise.",
+        ask:"Samuel is old enough now. You promised to give him back to God, to live at God’s house. What do you do?",
+        choices:[ {img:IMG("hug"),label:"Keep him. God will understand."}, {img:IMG("walk"),label:"Keep the promise"} ],
+        taken:1, who:"Hannah chose",
+        same:"Hannah kept her promise. She took Samuel to Eli: “I prayed for this boy, and the Lord gave him to me. Now I give him back.”",
+        diff:"Keeping him makes sense. But Hannah kept her promise. She took Samuel to Eli: “I prayed for this boy, and God gave him. Now I give him back.”",
+        why:"She visited every year with a new little coat she’d made. God gave her five more children. And Samuel grew up to hear God’s voice in the night.",
+        trait:"loyalty", grownAsk:"What’s the hardest promise you’ve ever kept?" },
+
+      { type:"lens", act:3, bg:BG.sky, speaker:PIP,
+        props:[ {img:IMG("woman"),x:30,y:56,s:160,name:"Hannah, singing"}, {img:IMG("music"),x:56,y:30,s:100,name:"Her song"}, {img:IMG("child"),x:78,y:66,s:120,name:"Samuel, at God’s house"} ],
+        line:"Then Hannah sang. “My heart rejoices in the Lord. There is no one holy like the Lord. There is no rock like our God.” Mary sang it later.",
+        ask:"How do you want to look at the ending?",
+        lenses:[
+          { k:"faith",  shows:"Trust it: Hannah gave back the thing she’d prayed hardest for. She trusted that what God gives is still God’s, and that God is good at keeping things.", misses:"Trusting doesn’t make giving something up easy. Hannah cried the first time. She probably cried every year, sewing the coat. Trust and tears go together." },
+          { k:"memory", shows:"Remember it: Hannah’s silent prayer, Eli’s mistake, the little coat each year. Samuel heard this story all his life. It said he was wanted before he was born.", misses:"Memory can make Hannah sound like she had it all planned. She didn’t. She was a sad woman who prayed with no sound. The plan was God’s." }
+        ],
+        grownAsk:"What’s a story about when you were born, or when you came to our family?" }
+    ],
+    noticed:"Hannah was teased until she cried, and she took the crying to God. She prayed with no sound, and God heard all of it. The priest got her wrong, then blessed her. And when the baby came, she kept her hard promise. Quiet prayers count. So do kept promises.",
+    bigIdea:{ title:"God hears the quiet ones", body:"Hannah prayed with her lips moving and no sound, and God heard every word. She walked home lighter before anything had changed. Then she kept her promise, which was the hardest part. Quiet prayers reach all the way." },
+    talk:[ "Why do you think Hannah prayed without sound?", "Why did Eli think she was drunk, and what did he do about it?", "Why did Hannah give Samuel back?" ],
+    calmNote:"The hard parts: Hannah is teased for having no children, and she gives her young son to live at God’s house. We tell both plainly and gently. Peninnah’s teasing is one line; Hannah’s yearly visits and the little coat (1 Samuel 2:19) soften the goodbye. This story leads into Samuel Hears His Name."
+  },
+
+  /* ------------------------------------------------------------ PETER STEPS OUT */
+  "peter-water": {
+    page:"peter-walks-on-water.html",
+    title:"Peter Steps Out", q:"What happens when you look down?",
+    ref:"Matthew 14:22–33", theme:"brave", art:IMG("wave"),
+    cover:"linear-gradient(135deg,#4E6299 0%,#8FB3D9 100%)", minutes:6,
+    freescripture:"https://freescripture.org/stories/jesus-walks-on-water/",
+    verse:{ t:"“Take courage! It is I. Do not be afraid.”", r:"Matthew 14:27" },
+    acts:[ {name:"Night", img:IMG("moon")}, {name:"A ghost?", img:IMG("glow")}, {name:"Come", img:IMG("wave")}, {name:"Caught", img:IMG("hug")} ],
+    scenes:[
+      { type:"choice", act:0, bg:BG.storm, speaker:PIP, pov:"Now YOU are in the boat!",
+        props:[ {img:IMG("boat"),x:40,y:66,s:170,name:"The boat, far from shore"}, {img:IMG("peter"),x:40,y:56,s:90,name:"You and the other friends, rowing"}, {img:IMG("wind"),x:76,y:28,s:120,name:"Wind against you",calmHide:true}, {img:IMG("storm"),x:20,y:24,s:100,name:"Wild waves",calmHide:true}, {img:IMG("moon"),x:86,y:16,s:60,name:"The middle of the night"} ],
+        line:"Jesus sent his friends across the lake while he went up a hill to pray. In the night the wind turned against them. They rowed and barely moved.",
+        calmLine:"Jesus sent his friends across the lake while he went up a hill to pray. In the night the wind came up, and they rowed and barely moved.",
+        ask:"It’s late, your arms ache, and Jesus is miles away. What do you do?",
+        choices:[ {img:IMG("sleep"),label:"Stop rowing. Drift."}, {img:IMG("rower"),label:"Keep rowing"} ],
+        taken:1, who:"The friends chose",
+        same:"They kept rowing too, all night, getting nowhere.",
+        diff:"The friends kept rowing, all night, getting nowhere.",
+        why:"Jesus had sent them. They didn’t know he could see them from the hill, but he could. Keeping on when it feels pointless is sometimes all there is.",
+        trait:"loyalty", grownAsk:"When have you kept going even though it felt like it wasn’t working?" },
+
+      { type:"choice", act:1, bg:BG.storm, speaker:PIP, pov:"Now YOU are still in the boat!",
+        props:[ {img:IMG("boat"),x:30,y:68,s:160,name:"The boat"}, {img:IMG("glow"),x:70,y:50,s:170,name:"A figure, walking on the water"}, {img:IMG("wave"),x:70,y:74,s:130,name:"Waves"} ],
+        line:"Just before dawn, they saw something coming across the water. Someone walking on the waves, toward the boat. They screamed. “It’s a ghost!”",
+        ask:"A voice calls over the wind: “Take courage! It’s me. Don’t be afraid.” What do you do?",
+        choices:[ {img:IMG("run"),label:"Hide in the bottom of the boat"}, {img:IMG("talk"),label:"Call back: “If it’s you, tell me to come!”"} ],
+        taken:1, who:"Peter chose",
+        same:"That’s what Peter shouted. “Lord, if it’s you, tell me to come to you on the water.” And Jesus said one word: “Come.”",
+        diff:"Most of them probably did hide. But Peter shouted, “Lord, if it’s you, tell me to come to you on the water.” And Jesus said one word: “Come.”",
+        why:"Peter didn’t say “come to us.” He said “tell me to come.” He wanted to be where Jesus was, even if that was on top of a lake.",
+        trait:"courage", grownAsk:"What’s the bravest thing you’ve ever asked for?" },
+
+      { type:"choice", act:2, bg:BG.storm, speaker:PIP, pov:"Now YOU are Peter!",
+        props:[ {img:IMG("peter"),x:34,y:60,s:170,name:"You, Peter, one leg over the side"}, {img:IMG("wave"),x:34,y:82,s:120,name:"The water"}, {img:IMG("glow"),x:74,y:46,s:160,name:"Jesus, standing on the waves"} ],
+        line:"Jesus said “Come.” Peter put one leg over the side of the boat. The water was right there. The wind was still blowing.",
+        ask:"What do you do?",
+        choices:[ {img:IMG("boat"),label:"Pull your leg back in"}, {img:IMG("walker"),label:"Step out onto the water"} ],
+        taken:1, who:"Peter chose",
+        same:"Peter stepped out. And he walked. On the water. Toward Jesus.",
+        diff:"Peter stepped out. And he walked. On the water. Toward Jesus.",
+        why:"For a few steps, it worked. Peter was looking at Jesus, and his feet were on the waves, and he was walking.",
+        trait:"courage", grownAsk:"What would it feel like, that first step onto the water?" },
+
+      { type:"choice", act:2, bg:BG.storm, speaker:PIP, pov:"Now YOU are Peter, on the water!",
+        props:[ {img:IMG("walker"),x:36,y:62,s:150,name:"You, Peter, walking on the waves"}, {img:IMG("wind"),x:20,y:26,s:130,name:"The wind, loud and strong",calmHide:true}, {img:IMG("wave"),x:36,y:84,s:140,name:"Big waves under your feet"}, {img:IMG("glow"),x:76,y:46,s:150,name:"Jesus, close now"} ],
+        line:"Then Peter noticed the wind. How strong it was. How big the waves were. How deep the water must be.",
+        ask:"Where do you look?",
+        choices:[ {img:IMG("wave"),label:"Down, at the waves"}, {img:IMG("glow"),label:"At Jesus"} ],
+        taken:0, who:"Peter chose",
+        same:"Peter looked at the wind too. He got scared, and he started to sink. “Lord, save me!”",
+        diff:"Peter looked at the wind, and the waves. He got scared, and he started to sink. “Lord, save me!”",
+        why:"Right away, Jesus reached out his hand and caught him. Right away. Not after a lesson. “Why did you doubt?” he asked, holding on.",
+        trait:"honesty", grownAsk:"When you’re scared, what do you look at? What helps you look up?" },
+
+      { type:"lens", act:3, bg:BG.sky, speaker:PIP,
+        props:[ {img:IMG("hug"),x:40,y:56,s:170,name:"Caught, and held"}, {img:IMG("boat"),x:76,y:70,s:140,name:"The boat, close by"}, {img:IMG("sunrise"),x:82,y:22,s:100,name:"Dawn"} ],
+        line:"Jesus and Peter climbed into the boat together, and the wind stopped. The friends fell down and said, “You really are the Son of God.”",
+        ask:"Peter sank, and Jesus caught him. How do you want to look at that?",
+        lenses:[
+          { k:"emotion",   shows:"Feel it: wet, shaking, embarrassed, and held. All at once. Peter sank, and the first thing he felt after was a hand.", misses:"Feelings can make you remember only the sinking. Peter also walked. Both are true. The sinking was one step out of several." },
+          { k:"intuition", shows:"Gut feeling: looking down felt like common sense. Of course you check the waves. But the gut that says “look down” is the same gut that says “sink.”", misses:"Gut feelings aren’t always wrong. Peter’s gut also said “call to Jesus,” and that one saved him. The trick is which feeling you follow." }
+        ],
+        grownAsk:"Why do you think Jesus asked “why did you doubt?” while he was already holding on?" },
+
+      { type:"lens", act:3, bg:BG.sky, speaker:PIP,
+        props:[ {img:IMG("peter"),x:30,y:60,s:160,name:"Peter, drying off"}, {img:IMG("glow"),x:62,y:46,s:150,name:"Jesus"}, {img:IMG("wave"),x:84,y:74,s:110,name:"The lake, calm now"} ],
+        line:"Peter is the only person in the Bible, apart from Jesus, who ever walked on water. He also sank. Both things happened in the same minute.",
+        ask:"How do you want to look at Peter?",
+        lenses:[
+          { k:"faith",  shows:"Trust it: faith isn’t never sinking. It’s getting out of the boat, and shouting for help when you go under. Peter did both.", misses:"Trusting Jesus didn’t make the wind stop while Peter was walking. The wind stopped after. Trust is for during the wind, not instead of it." },
+          { k:"reason", shows:"Think it through: eleven friends stayed in the boat and stayed dry. One got out and got wet. Which one walked on water?", misses:"Reason can turn this into a scoreboard. Jesus didn’t scold the eleven. He caught the one. Staying in the boat wasn’t wrong. It just wasn’t the story." }
+        ],
+        grownAsk:"Is it better to try and sink, or stay safe and never try? What does this story say?" }
+    ],
+    noticed:"Peter asked to come, and Jesus said come. He walked. He looked down, got scared, and sank. And right away, Jesus caught him. Not after a speech. Right away. The hand was closer than the waves.",
+    bigIdea:{ title:"The hand is closer than the waves", body:"Peter got out of the boat, walked a few steps, looked at the wind, and sank. Jesus caught him at once. Being brave and being scared can happen in the same minute, and Jesus is close for both." },
+    talk:[ "Why did Peter want to walk on the water?", "What made him start to sink?", "What did Jesus do first: catch him, or ask the question?" ],
+    calmNote:"The scary part is a windy night and Peter sinking; he’s caught in the same breath. Calm mode hides the storm and wind pictures and softens the opening line. Jesus is a soft light on the water, never a person. Mark 6 and John 6 tell the same night without Peter’s walk; we follow Matthew."
+  },
+
+  /* ------------------------------------------------------------ THE THREE SERVANTS */
+  "talents": {
+    page:"the-three-servants.html",
+    title:"The Three Servants", q:"What do you do with what you’ve been given?",
+    ref:"Matthew 25:14–30", theme:"trust", art:IMG("moneybag2"),
+    cover:"linear-gradient(135deg,#FFF1D6 0%,#F2C47C 100%)", minutes:6,
+    freescripture:"https://freescripture.org/stories/the-talents/",
+    verse:{ t:"“Well done, good and faithful servant! You have been faithful with a few things; I will put you in charge of many things. Enter into the joy of your master!”", r:"Matthew 25:21" },
+    acts:[ {name:"Three bags", img:IMG("moneybag2")}, {name:"Put to work", img:IMG("chart")}, {name:"The hole", img:IMG("hole2")}, {name:"Well done", img:IMG("trophy")} ],
+    scenes:[
+      { type:"lens", act:0, bg:BG.city, speaker:PIP,
+        props:[ {img:IMG("king"),x:26,y:56,s:160,name:"The master, about to leave"}, {img:IMG("servant"),x:54,y:64,s:130,name:"Three servants"}, {img:IMG("moneybag2"),x:74,y:76,s:80,name:"Five bags"}, {img:IMG("moneybag2"),x:84,y:76,s:60,name:"Two bags"}, {img:IMG("coin2"),x:92,y:78,s:40,name:"One bag"} ],
+        line:"Jesus told a story. A man going on a long trip gave three servants his money to look after: five bags, two bags, one bag. Then he left.",
+        ask:"Five, two, one. How do you want to look at that?",
+        lenses:[
+          { k:"reason",  shows:"Think it through: the master gave each one what he could handle, the story says. Not the same amount. The right amount for each.", misses:"Reason might say the one-bag servant was being told he was worth less. The story never says that. One bag was still a fortune." },
+          { k:"emotion", shows:"Feel it: if you got one bag and watched someone else get five, how would that feel? The story doesn’t say. It lets you feel it.", misses:"Feelings about what others got can stop you looking at what you got. One bag of this money was twenty years’ pay. Nobody was given nothing." }
+        ],
+        grownAsk:"Has it ever felt unfair when someone else got more? What did you do with what you had?" },
+
+      { type:"choice", act:1, bg:BG.city, speaker:PIP, pov:"Now YOU are the servant with five bags!",
+        props:[ {img:IMG("servant"),x:28,y:60,s:160,name:"You, with five bags of money"}, {img:IMG("moneybag2"),x:52,y:74,s:100,name:"Five bags"}, {img:IMG("chart"),x:78,y:44,s:120,name:"Put it to work?"} ],
+        line:"The first servant looked at his five bags. The master was gone, and might not be back for years.",
+        ask:"It’s not your money. What do you do with it?",
+        choices:[ {img:IMG("lock"),label:"Lock it up safe"}, {img:IMG("chart"),label:"Put it to work"} ],
+        taken:1, who:"The first servant chose",
+        same:"He put it to work right away, and made five bags more. So did the servant with two: he made two more.",
+        diff:"The first servant put it to work right away, and made five bags more. So did the servant with two: he made two more.",
+        why:"They took a risk with something that wasn’t theirs. They could have lost it. They trusted that the master wanted it used, not just kept.",
+        trait:"courage", grownAsk:"What’s something you’re good at that you could use for someone else?" },
+
+      { type:"choice", act:2, bg:BG.night, speaker:PIP, pov:"Now YOU are the servant with one bag!",
+        props:[ {img:IMG("servant"),x:30,y:60,s:160,name:"You, with one bag"}, {img:IMG("coin2"),x:52,y:76,s:70,name:"One bag"}, {img:IMG("hole2"),x:76,y:76,s:120,name:"A hole in the ground"}, {img:IMG("moon"),x:84,y:24,s:70,name:"Night"} ],
+        line:"The third servant looked at his one bag. He thought about the master, who seemed hard and strict. What if he lost it?",
+        ask:"You’re scared of getting it wrong. What do you do?",
+        choices:[ {img:IMG("hole2"),label:"Bury it. Keep it safe."}, {img:IMG("chart"),label:"Put it to work anyway"} ],
+        taken:0, who:"The third servant chose",
+        same:"That’s what he did. He dug a hole at night and buried the master’s money. Nothing lost. Nothing gained.",
+        diff:"The third servant was too scared. He dug a hole at night and buried the master’s money. Nothing lost. Nothing gained.",
+        why:"Burying it felt safe. But the master hadn’t said “keep it safe.” He had trusted them with it. Fear made the servant hear something the master never said.",
+        trait:"honesty", grownAsk:"Have you ever not tried something because you were scared of getting it wrong?" },
+
+      { type:"choice", act:3, bg:BG.city, speaker:PIP, pov:"Now YOU are the servant with two bags!",
+        props:[ {img:IMG("king"),x:28,y:56,s:160,name:"The master, home at last"}, {img:IMG("servant"),x:58,y:64,s:140,name:"You, with your bags"}, {img:IMG("moneybag2"),x:76,y:78,s:80,name:"Four bags now"} ],
+        line:"After a long time, the master came home and called the servants to see what they had done.",
+        ask:"You started with two. You have four. What do you say?",
+        choices:[ {img:IMG("shrug"),label:"“It’s only four. He got ten.”"}, {img:IMG("openhands"),label:"“You gave me two. Here are four.”"} ],
+        taken:1, who:"The second servant chose",
+        same:"He said it plainly. And the master said what he’d said to the first: “Well done, good and faithful servant! Come and share my joy.”",
+        diff:"He didn’t compare. He said it plainly. And the master said what he’d said to the first: “Well done, good and faithful servant! Come and share my joy.”",
+        why:"Ten bags and four bags got the very same words. The master wasn’t counting bags. He was looking for faithful.",
+        trait:"humility", grownAsk:"What would it feel like to hear “well done” from someone you look up to?" },
+
+      { type:"lens", act:3, bg:BG.city, speaker:PIP,
+        props:[ {img:IMG("king"),x:28,y:56,s:160,name:"The master"}, {img:IMG("servant"),x:58,y:64,s:140,name:"The third servant"}, {img:IMG("coin2"),x:76,y:78,s:70,name:"One bag, dug up, exactly the same"} ],
+        line:"Then the third came. “I knew you were a hard man, so I was afraid. I hid your money. Here it is.” The master was angry.",
+        calmLine:"Then the third came. “I knew you were a hard man, so I was afraid. I hid your money. Here it is.” The master was upset.",
+        ask:"The master was angry. How do you want to look at that?",
+        lenses:[
+          { k:"language", shows:"Name it: the servant called the master “hard.” The other two never said that. They knew the same master. Fear gave him a different name.", misses:"Words can hide the real problem. The servant said “afraid.” The master said “lazy.” Maybe both were true. Fear and laziness can look identical from outside." },
+          { k:"faith",    shows:"Trust it: the first two trusted the master enough to risk his money. The third didn’t trust him at all. That was the whole difference.", misses:"Trusting doesn’t guarantee the money doubles. The story skips what would have happened if the first servant had lost it. We don’t know. He risked it anyway." }
+        ],
+        grownAsk:"Why do you think the master was so upset about the one bag?" },
+
+      { type:"lens", act:3, bg:BG.sky, speaker:PIP,
+        props:[ {img:IMG("trophy"),x:30,y:54,s:140,name:"Well done"}, {img:IMG("servant"),x:58,y:66,s:130,name:"Faithful with a few things"}, {img:IMG("moneybag2"),x:82,y:74,s:80,name:"Many things"} ],
+        line:"“You have been faithful with a few things,” the master said. “I will put you in charge of many things.” Jesus told this just before he died.",
+        ask:"How do you want to look at the whole story?",
+        lenses:[
+          { k:"memory",  shows:"Remember it: “talent” used to mean a bag of money. Now it means something you’re good at. This story changed the word. People have remembered it that long.", misses:"Memory can make it a story about being talented. It’s not. It’s about what you do with whatever you got, which might be one bag, and still counts." },
+          { k:"reason",  shows:"Think it through: nobody was punished for having one bag. The servant was punished for doing nothing with it. The amount never mattered.", misses:"Reason can make it a math problem. The master’s words were “well done” and “share my joy.” It was a relationship story that happened to involve money." }
+        ],
+        grownAsk:"What’s one small thing you’ve been given that you could put to work this week?" }
+    ],
+    noticed:"Five bags, two bags, one bag. Two servants took a risk and heard “well done.” One was afraid, buried it, and gave back exactly what he got. The master wasn’t counting. He was looking for people who trusted him enough to try.",
+    bigIdea:{ title:"Use what you were given", body:"Three servants, three different amounts. The two who put it to work heard the same “well done.” The one who buried his out of fear lost it. It was never about how much you have. It’s about not hiding it." },
+    talk:[ "Why did the third servant bury the money?", "Why did the four-bag servant get the same “well done” as the ten-bag one?", "What has God given you that you could use for someone?" ],
+    calmNote:"The hard part is the ending: the master is angry with the third servant and takes the money away. Matthew 25:30 adds that he is thrown outside into darkness; we leave that line to the grown-ups note. Calm mode softens “angry” to “upset.” The word “talent” was a sum of money, about twenty years’ wages."
+  },
+
+  /* ------------------------------------------------------------ THE BROTHERS WHO MADE UP */
+  "jacob-esau": {
+    page:"jacob-and-esau.html",
+    title:"The Brothers Who Made Up", q:"Can brothers come back from a big fight?",
+    ref:"Genesis 25:27–34; 27:1–45; 32:3–33:11", theme:"home", art:IMG("hugpeople"),
+    cover:"linear-gradient(135deg,#E0F5D6 0%,#92CF86 100%)", minutes:8,
+    freescripture:"https://freescripture.org/stories/jacob-and-esau/",
+    verse:{ t:"“But Esau ran to meet him and embraced him, threw his arms around his neck, and kissed him. And they wept.”", r:"Genesis 33:4" },
+    acts:[ {name:"The stew", img:IMG("stew")}, {name:"The trick", img:IMG("goat")}, {name:"Running away", img:IMG("run")}, {name:"Coming home", img:IMG("hugpeople")} ],
+    scenes:[
+      { type:"choice", act:0, bg:BG.home, speaker:PIP, pov:"Now YOU are Esau!",
+        props:[ {img:IMG("brotherangry"),x:26,y:60,s:160,name:"You, Esau, back from hunting, starving"}, {img:IMG("jacob"),x:58,y:62,s:150,name:"Jacob, your twin, cooking"}, {img:IMG("stew"),x:78,y:78,s:90,name:"Red lentil stew. It smells amazing."} ],
+        line:"Jacob and Esau were twins, and never got along. Esau was older, by a minute. He came in from hunting, starving, and Jacob was cooking stew.",
+        ask:"Jacob says: “I’ll give you some, if you give me your birthright.” That’s your whole future as the older son. What do you do?",
+        choices:[ {img:IMG("stew"),label:"Deal. I’m starving."}, {img:IMG("stop"),label:"No way. I’ll find food somewhere else."} ],
+        taken:0, who:"Esau chose",
+        same:"That’s what Esau did. “What good is a birthright if I starve?” He ate, and he swapped his whole future for a bowl of stew.",
+        diff:"That would have been wiser. But Esau said, “What good is a birthright if I starve?” He ate, and swapped his whole future for a bowl of stew.",
+        why:"The Bible says Esau didn’t care about his birthright. And Jacob cared too much, enough to trick his hungry brother. Neither of them comes out of this well.",
+        trait:"restraint", grownAsk:"Have you ever wanted something right now so badly you gave up something that mattered more?" },
+
+      { type:"choice", act:1, bg:BG.home, speaker:PIP, pov:"Now YOU are Jacob!",
+        props:[ {img:IMG("jacob"),x:28,y:60,s:160,name:"You, Jacob"}, {img:IMG("oldman"),x:62,y:62,s:150,name:"Your father Isaac, old and blind"}, {img:IMG("goat"),x:84,y:76,s:80,name:"Goat skins, to feel hairy like Esau"} ],
+        line:"Years later, blind old Isaac sent Esau to hunt, so he could bless him. But their mother wanted Jacob blessed. “Wear Esau’s clothes and goat skin,” she said.",
+        ask:"Your mom says do it. Your blind father won’t know. What do you do?",
+        choices:[ {img:IMG("talk"),label:"Say: I can’t lie to Dad"}, {img:IMG("goat"),label:"Put on the goat skins"} ],
+        taken:1, who:"Jacob chose",
+        same:"Jacob did it. “I am Esau, your firstborn,” he told his blind father. And Isaac blessed the wrong son.",
+        diff:"Jacob should have said that. Instead he put on the skins. “I am Esau, your firstborn,” he told his blind father. And Isaac blessed the wrong son.",
+        why:"When Esau came home and found out, he cried out loud, a great and bitter cry. And he said: when Dad is gone, I will kill my brother.",
+        trait:"honesty", grownAsk:"Has anyone ever asked you to lie for them? What did you do?" },
+
+      { type:"lens", act:2, bg:BG.night, speaker:PIP,
+        props:[ {img:IMG("jacob"),x:30,y:62,s:150,name:"Jacob, running, alone"}, {img:IMG("moon"),x:60,y:20,s:80,name:"Night"}, {img:IMG("desert"),x:76,y:68,s:120,name:"A long road to his uncle’s house"} ],
+        line:"Jacob ran for his life, with nothing. He walked for days to his uncle’s house, far away. He would be gone twenty years.",
+        ask:"Jacob got the blessing, and lost everything else. How do you want to look at that?",
+        lenses:[
+          { k:"reason",  shows:"Think it through: Jacob got what he wanted, the blessing. And he had to leave his home, his parents and his brother to keep it. A win?", misses:"Reason adds it up and says Jacob lost. But God met Jacob on that road, in a dream, and promised to be with him. The story outlasts math." },
+          { k:"emotion", shows:"Feel it: Esau’s cry when he found out. The Bible calls it great and bitter. Even though Esau sold the birthright, that cry is real.", misses:"If you only feel Esau’s side, you miss Jacob’s: alone on a road with a rock for a pillow, having gotten everything and nothing. Both brothers were hurting." }
+        ],
+        grownAsk:"Which brother do you feel more sorry for? Why?" },
+
+      { type:"choice", act:3, bg:BG.far, speaker:PIP, pov:"Now YOU are Jacob, twenty years later!",
+        props:[ {img:IMG("jacob"),x:26,y:60,s:160,name:"You, Jacob, older now, with a big family"}, {img:IMG("camel"),x:52,y:70,s:110,name:"Gifts: hundreds of goats, sheep, camels"}, {img:IMG("brotherangry"),x:82,y:50,s:140,name:"Esau, coming to meet you with 400 men"} ],
+        line:"Twenty years later, God told Jacob to go home. Jacob sent a message to Esau. The messengers came back: “Esau is coming. With four hundred men.”",
+        ask:"Four hundred men. The last thing Esau said was that he’d kill you. What do you do?",
+        choices:[ {img:IMG("run"),label:"Turn around and run again"}, {img:IMG("gift"),label:"Send gifts ahead, and pray all night"} ],
+        taken:1, who:"Jacob chose",
+        same:"Jacob sent gifts ahead, hundreds of animals, and prayed: “God, I am not worthy of your kindness. Save me from my brother.”",
+        diff:"Jacob didn’t run this time. He sent gifts ahead, hundreds of animals, and prayed: “God, I am not worthy of your kindness. Save me from my brother.”",
+        why:"That prayer is the first time Jacob says he doesn’t deserve something. Twenty years of being tricked himself, by his uncle, had changed him a little.",
+        trait:"humility", grownAsk:"What does it take to go back and face someone you’ve wronged?" },
+
+      { type:"choice", act:3, bg:BG.road, speaker:PIP, pov:"Now YOU are Esau!",
+        props:[ {img:IMG("brotherangry"),x:28,y:58,s:170,name:"You, Esau, with four hundred men behind you"}, {img:IMG("jacob"),x:66,y:66,s:140,name:"Jacob, bowing to the ground, seven times"}, {img:IMG("child"),x:84,y:76,s:70,name:"His children, behind him"} ],
+        line:"Then Esau saw him. Jacob, walking ahead of his family, bowing to the ground. Seven times. The brother who had cheated him twice.",
+        ask:"Twenty years of being angry. What do you do?",
+        choices:[ {img:IMG("swords"),label:"Make him pay"}, {img:IMG("hugpeople"),label:"Run to him"} ],
+        taken:1, who:"Esau chose",
+        same:"Esau ran to him, threw his arms around his neck, and kissed him. And they both cried.",
+        diff:"Esau ran to him, threw his arms around his neck, and kissed him. And they both cried.",
+        why:"Nobody knows what Esau was thinking on the way. Maybe he came to fight. When he saw his brother bowing, he ran. That’s what the Bible says.",
+        trait:"mercy", grownAsk:"Is there someone you’ve been angry at for a long time? What would running to them look like?" },
+
+      { type:"choice", act:3, bg:BG.road, speaker:PIP, pov:"Now YOU are Esau, still!",
+        props:[ {img:IMG("hugpeople"),x:36,y:56,s:170,name:"The brothers, hugging and crying"}, {img:IMG("camel"),x:74,y:70,s:110,name:"All those gifts"}, {img:IMG("gift"),x:88,y:40,s:70,name:"Hundreds of animals"} ],
+        line:"Jacob said, “Please, take my gifts.” Esau said, “I have plenty, brother. Keep what you have.”",
+        ask:"He’s begging you to take them. What do you do?",
+        choices:[ {img:IMG("stop"),label:"Say no. I don’t need them."}, {img:IMG("openhands"),label:"Take them, because he needs to give them"} ],
+        taken:1, who:"Esau chose",
+        same:"Jacob kept asking, and Esau took them. Jacob said, “Seeing your face is like seeing the face of God, now that you’ve welcomed me.”",
+        diff:"Jacob kept asking, and Esau took them. Jacob said, “Seeing your face is like seeing the face of God, now that you’ve welcomed me.”",
+        why:"Esau didn’t need the gifts. He took them because his brother needed to give them. Forgiving someone sometimes means letting them say sorry in their own way.",
+        trait:"mercy", grownAsk:"When someone says sorry, what helps you believe them?" },
+
+      { type:"lens", act:3, bg:BG.sky, speaker:PIP,
+        props:[ {img:IMG("hugpeople"),x:40,y:56,s:180,name:"Brothers again"}, {img:IMG("sun"),x:78,y:24,s:100,name:"A new day"}, {img:IMG("home"),x:84,y:70,s:100,name:"Home"} ],
+        line:"Twenty years, two tricks, one bowl of stew, and four hundred men. And it ended with a hug on the road, and two grown men crying.",
+        ask:"How do you want to look at the ending?",
+        lenses:[
+          { k:"memory",    shows:"Remember it: Esau had every reason to remember the stew and the goat skins. He chose to remember that this was his brother.", misses:"Forgetting isn’t forgiving. Esau didn’t forget. He remembered everything and ran anyway. That’s harder, and better." },
+          { k:"faith",     shows:"Trust it: Jacob prayed all night that God would save him from Esau. God did, by changing Esau’s heart instead of stopping his army.", misses:"Trusting God didn’t get Jacob out of facing his brother. He still had to walk up the road and bow. Prayer got him there. It didn’t carry him." }
+        ],
+        grownAsk:"Who in our family has made up after a big fight? How did it happen?" }
+    ],
+    noticed:"Jacob cheated his brother twice and ran. Esau swore to kill him. Twenty years later, Jacob came back bowing, and Esau came running. Nobody said sorry in words, exactly. They just held on to each other and cried. Sometimes that’s how it goes.",
+    bigIdea:{ title:"He ran to him", body:"Jacob did the wrong thing twice and had to run. Twenty years later, scared and bowing, he came home. Esau could have made him pay. He ran and hugged him instead. Families can come back from a lot." },
+    talk:[ "Why did Esau swap his birthright for stew?", "Why do you think Esau ran to Jacob instead of fighting?", "Why did Esau take the gifts he didn’t need?" ],
+    calmNote:"The hard parts: Jacob lies to his blind father; Esau says he will kill his brother (one line); and Jacob faces four hundred men. We stop at the hug in Genesis 33. Jacob’s wrestling with God at the river (Genesis 32:22–32), his name change to Israel, and Rebekah’s part in the trick are in the grown-ups note. The story ends before the brothers go their separate ways again."
+  },
+
+  /* ------------------------------------------------------------ THE KING ON A DONKEY */
+  "palm-sunday": {
+    page:"palm-sunday.html",
+    title:"The King on a Donkey", q:"What kind of king rides a donkey?",
+    ref:"Mark 11:1–11; Luke 19:28–40", theme:"trust", art:IMG("donkey2"),
+    cover:"linear-gradient(135deg,#E0F5D6 0%,#FFD66B 100%)", minutes:5,
+    freescripture:"https://freescripture.org/stories/palm-sunday/",
+    verse:{ t:"“Hosanna! Blessed is He who comes in the name of the Lord!”", r:"Mark 11:9" },
+    acts:[ {name:"The donkey", img:IMG("donkey2")}, {name:"The road", img:IMG("coat2")}, {name:"Hosanna", img:IMG("palmtree")} ],
+    scenes:[
+      { type:"choice", act:0, bg:BG.road, speaker:PIP, pov:"Now YOU are one of Jesus’ friends!",
+        props:[ {img:IMG("glow"),x:22,y:40,s:140,name:"Jesus, on the hill outside Jerusalem"}, {img:IMG("peter"),x:46,y:62,s:150,name:"You"}, {img:IMG("houses"),x:72,y:58,s:140,name:"A village ahead"}, {img:IMG("donkey2"),x:88,y:74,s:90,name:"A young donkey, tied up"} ],
+        line:"Jesus and his friends came to a hill outside Jerusalem. “Go into the village,” he said. “You’ll find a young donkey nobody has ridden. Bring it.”",
+        ask:"Untie someone else’s donkey? What do you do?",
+        choices:[ {img:IMG("think"),label:"Ask Jesus for a better plan"}, {img:IMG("walk"),label:"Go and do it"} ],
+        taken:1, who:"The friends chose",
+        same:"They went. And there it was, tied by a door, exactly like Jesus said.",
+        diff:"The friends went. And there it was, tied by a door, exactly like Jesus said.",
+        why:"Jesus said: “If anyone asks, say the Lord needs it, and will send it back.” He had thought of everything, including the owner.",
+        trait:"loyalty", grownAsk:"Have you ever been asked to do something that sounded strange, and it turned out fine?" },
+
+      { type:"choice", act:0, bg:BG.city, speaker:PIP, pov:"Now YOU own the donkey!",
+        props:[ {img:IMG("traveler"),x:26,y:60,s:160,name:"You, the donkey’s owner"}, {img:IMG("donkey2"),x:54,y:72,s:110,name:"Your donkey, being untied"}, {img:IMG("peter"),x:80,y:60,s:140,name:"Two strangers"} ],
+        line:"Some people standing there said, “What are you doing, untying that donkey?” The friends said, “The Lord needs it.”",
+        ask:"Strangers are taking your donkey. “The Lord needs it,” they say. What do you do?",
+        choices:[ {img:IMG("stop"),label:"Say no. It’s my donkey."}, {img:IMG("openhands"),label:"Let them take it"} ],
+        taken:1, who:"The owner chose",
+        same:"They let it go. Just like that. The Bible doesn’t say why. Maybe they knew who the Lord was.",
+        diff:"The owner let it go. Just like that. The Bible doesn’t say why. Maybe they knew who the Lord was.",
+        why:"Jesus’ ride into the city depended on someone handing over a donkey. Small yeses make big days possible.",
+        trait:"mercy", grownAsk:"What’s something of yours you’d lend if Jesus needed it?" },
+
+      { type:"lens", act:1, bg:BG.road, speaker:PIP,
+        props:[ {img:IMG("glow"),x:40,y:44,s:160,name:"Jesus, riding"}, {img:IMG("donkey2"),x:40,y:66,s:150,name:"The young donkey"}, {img:IMG("coat2"),x:70,y:80,s:90,name:"Cloaks spread on the road"}, {img:IMG("cityscape"),x:84,y:36,s:120,name:"Jerusalem"} ],
+        line:"The friends put their cloaks on the donkey, and Jesus rode it down the hill. People spread their cloaks on the road, like a carpet for a king.",
+        ask:"A king, on a donkey, on a road of coats. How do you want to look at that?",
+        lenses:[
+          { k:"memory", shows:"Remember it: long before, a prophet named Zechariah wrote: “See, your king comes to you, gentle and riding on a donkey.” The crowd would have remembered.", misses:"Remembering old words didn’t tell them what kind of king he’d be. They expected one who would fight. They got one who would die. Memory can’t see ahead." },
+          { k:"sense",  shows:"See it: kings came on war horses. Jesus came on a baby donkey, feet nearly touching the ground. If you were watching, you’d know something was different.", misses:"Your eyes see a humble king. They can’t see that in five days the city will turn on him. The picture was true. Just not all of it." }
+        ],
+        grownAsk:"Why a donkey instead of a horse? What was Jesus saying without words?" },
+
+      { type:"choice", act:2, bg:BG.city, speaker:PIP, pov:"Now YOU are a kid in the crowd!",
+        props:[ {img:IMG("child"),x:24,y:64,s:150,name:"You, with a palm branch"}, {img:IMG("palmtree"),x:40,y:40,s:100,name:"Palm branches, waving"}, {img:IMG("crowd"),x:64,y:60,s:160,name:"A huge, loud crowd"}, {img:IMG("glow"),x:86,y:44,s:130,name:"Jesus, coming"} ],
+        line:"The crowd cut palm branches and waved them. They shouted, “Hosanna! Blessed is he who comes in the name of the Lord!” Hosanna means “save us!”",
+        ask:"Everyone is shouting. What do you do?",
+        choices:[ {img:IMG("shush"),label:"Watch quietly"}, {img:IMG("megaphone"),label:"Shout Hosanna with everyone"} ],
+        taken:1, who:"The children chose",
+        same:"The children shouted too! Later, in the temple, kids were still shouting “Hosanna!” and the leaders complained. Jesus said, “Haven’t you read: from children’s lips comes praise?”",
+        diff:"Lots of children shouted. Later, in the temple, kids were still shouting “Hosanna!” and the leaders complained. Jesus said, “Haven’t you read: from children’s lips comes praise?”",
+        why:"The grown-up leaders wanted quiet. Jesus wanted the kids. He said if the people stopped, the stones would shout.",
+        trait:"courage", grownAsk:"What would you shout if Jesus came down our street?" },
+
+      { type:"lens", act:2, bg:BG.dusk, speaker:PIP,
+        props:[ {img:IMG("glow"),x:36,y:46,s:150,name:"Jesus, looking at the city"}, {img:IMG("cityscape"),x:70,y:50,s:160,name:"Jerusalem at evening"}, {img:IMG("palmtree"),x:20,y:76,s:70,name:"A dropped palm branch"} ],
+        line:"Jesus rode into Jerusalem and went to the temple. He looked around at everything. Then, since it was late, he went back out. The parade was over.",
+        ask:"How do you want to look at the ending?",
+        lenses:[
+          { k:"emotion", shows:"Feel it: the shouting, the branches, the king arriving. And then quiet. Jesus looking around and walking out. He knew what the week would bring.", misses:"Feelings can’t hold both at once: the joy of Sunday and the sadness of Friday. The Bible holds them in one week. That’s why it’s called Holy." },
+          { k:"faith",   shows:"Trust it: a king on a donkey is a king who won’t force you. He came gently, so that whoever follows him follows because they want to.", misses:"Trusting a gentle king is harder than cheering one. The same crowd that shouted Hosanna was quiet by Friday. Cheering is easy. Following takes the whole week." }
+        ],
+        grownAsk:"Could we wave something and shout Hosanna this Sunday, like they did?" }
+    ],
+    noticed:"A borrowed donkey, a road of coats, kids shouting Hosanna. Jesus came into the city like a king, but the gentle kind, on a donkey instead of a horse. The grown-ups wanted quiet. Jesus said even the stones would shout.",
+    bigIdea:{ title:"A gentle king", body:"Jesus rode into Jerusalem on a borrowed donkey while the crowd shouted Hosanna. Not a war horse. A donkey. He came gently, so people could choose him. And he wanted the kids shouting." },
+    talk:[ "Why did Jesus ride a donkey instead of a horse?", "What does Hosanna mean?", "Why did Jesus like the kids shouting?" ],
+    calmNote:"Nothing scary here: a parade and a lot of shouting. This story opens Holy Week and stops before it gets sad; the last lens hints that the week turns hard, so kids aren’t surprised by The Easter Story. Jesus is a soft light on the donkey. The children in the temple are from Matthew 21:15–16."
+  },
+
+  /* ------------------------------------------------------------ THE ONE WHO CAME BACK */
+  "ten-lepers": {
+    page:"the-one-who-came-back.html",
+    title:"The One Who Came Back", q:"Ten were healed. Why did only one say thank you?",
+    ref:"Luke 17:11–19", theme:"kind", art:IMG("hearthands"),
+    cover:"linear-gradient(135deg,#FFE0E8 0%,#F4A3BC 100%)", minutes:5,
+    freescripture:"https://freescripture.org/stories/jesus-heals-ten-lepers/",
+    verse:{ t:"“Were not all ten cleansed? Where then are the other nine?”", r:"Luke 17:17" },
+    acts:[ {name:"Far off", img:IMG("mask")}, {name:"Healed", img:IMG("walk")}, {name:"Thank you", img:IMG("hearthands")} ],
+    scenes:[
+      { type:"choice", act:0, bg:BG.road, speaker:PIP, pov:"Now YOU are one of the ten!",
+        props:[ {img:IMG("mask"),x:22,y:60,s:140,name:"You, sick, standing far away"}, {img:IMG("crowd"),x:40,y:66,s:150,name:"Nine others, sick like you"}, {img:IMG("houses"),x:70,y:58,s:140,name:"A village you’re not allowed in"}, {img:IMG("glow"),x:88,y:40,s:120,name:"Jesus, on the road"} ],
+        line:"Ten men had a skin disease. They had to live outside the village, away from their families, and shout “Unclean!” so nobody came near. Then Jesus walked by.",
+        ask:"You’re not allowed to get close. What do you do?",
+        choices:[ {img:IMG("shush"),label:"Stay quiet. He won’t want us near."}, {img:IMG("megaphone"),label:"Shout from far off: “Jesus, have pity on us!”"} ],
+        taken:1, who:"The ten chose",
+        same:"They shouted, all ten, from far away: “Jesus, Master, have pity on us!”",
+        diff:"The ten shouted, from far away: “Jesus, Master, have pity on us!”",
+        why:"They couldn’t come close. They could still call. Being far away doesn’t mean being out of reach.",
+        trait:"courage", grownAsk:"When have you felt left out, like you weren’t allowed in?" },
+
+      { type:"choice", act:1, bg:BG.road, speaker:PIP, pov:"Now YOU are still one of the ten!",
+        props:[ {img:IMG("mask"),x:24,y:60,s:140,name:"You, still sick"}, {img:IMG("glow"),x:56,y:44,s:150,name:"Jesus"}, {img:IMG("priest"),x:84,y:62,s:130,name:"The priests, far away in town"} ],
+        line:"Jesus didn’t touch them. He said, “Go, show yourselves to the priests.” Only priests could say you were well again. But the men weren’t well yet.",
+        ask:"You’re still sick. Jesus says go. What do you do?",
+        choices:[ {img:IMG("think"),label:"Wait until I’m healed, then go"}, {img:IMG("walk"),label:"Go now, still sick"} ],
+        taken:1, who:"The ten chose",
+        same:"They went, still sick. And as they went, they were healed. On the road, between here and there.",
+        diff:"The ten went, still sick. And as they went, they were healed. On the road, between here and there.",
+        why:"The healing happened while they were obeying, not before. If they’d waited to be well first, they’d still be waiting.",
+        trait:"loyalty", grownAsk:"Have you ever had to start something before you felt ready?" },
+
+      { type:"choice", act:2, bg:BG.road, speaker:PIP, pov:"Now YOU are healed!",
+        props:[ {img:IMG("walk"),x:30,y:62,s:150,name:"You, healed, on the road to town"}, {img:IMG("houses"),x:70,y:56,s:140,name:"Home, your family, the priests, all ahead"}, {img:IMG("glow"),x:10,y:40,s:100,name:"Jesus, back there"} ],
+        line:"Ten men looked at their arms. Clean. Healed. Home was ahead of them. Their families. The priests who would say “you can come back.”",
+        ask:"You’re healed. Everything you want is ahead. Jesus is behind. What do you do?",
+        choices:[ {img:IMG("manrun"),label:"Run home. Say thanks later."}, {img:IMG("pointup"),label:"Turn around first"} ],
+        taken:null, who:"",
+        same:"Nine ran on. One turned around. He came back shouting praise to God, and threw himself at Jesus’ feet, and said thank you.",
+        diff:"Nine ran on. One turned around. He came back shouting praise to God, and threw himself at Jesus’ feet, and said thank you.",
+        why:"And he was a Samaritan, a foreigner, the kind of person the other nine wouldn’t normally even talk to. The outsider was the one who came back.",
+        trait:"humility", grownAsk:"When something good happens, who do you thank first?" },
+
+      { type:"lens", act:2, bg:BG.sky, speaker:PIP,
+        props:[ {img:IMG("glow"),x:34,y:44,s:160,name:"Jesus"}, {img:IMG("kneel"),x:62,y:68,s:140,name:"The one who came back"}, {img:IMG("hearthands"),x:84,y:36,s:90,name:"Thank you"} ],
+        line:"Jesus asked, “Weren’t all ten healed? Where are the other nine? Did only this foreigner come back to give thanks to God?”",
+        ask:"Nine out of ten didn’t come back. How do you want to look at that?",
+        lenses:[
+          { k:"reason",  shows:"Think it through: the nine weren’t bad. They did what Jesus said. They went to the priests. They just forgot the person who sent them.", misses:"Reason can excuse the nine all day. Jesus still asked where they were. Doing the task isn’t the same as remembering who gave it." },
+          { k:"emotion", shows:"Feel it: the nine were overjoyed. Running home. That’s a good feeling. The one who came back felt it too, and felt something more: thankful.", misses:"Being happy and being thankful can feel the same from the inside. The difference shows up in your feet: which way they turn." }
+        ],
+        grownAsk:"Why do you think the other nine didn’t come back?" },
+
+      { type:"lens", act:2, bg:BG.sky, speaker:PIP,
+        props:[ {img:IMG("kneel"),x:30,y:64,s:140,name:"The Samaritan, at Jesus’ feet"}, {img:IMG("glow"),x:60,y:44,s:150,name:"Jesus"}, {img:IMG("sparkles"),x:84,y:30,s:90,name:"Made well"} ],
+        line:"Then Jesus said to him, “Rise and go. Your faith has made you well.” All ten were healed. Only one was told that.",
+        ask:"How do you want to look at the ending?",
+        lenses:[
+          { k:"language", shows:"Name it: ten were “healed.” One was “made well.” Different words. The one who came back got something the other nine didn’t: being whole, not just fixed.", misses:"We don’t know exactly what the second word means. The Bible doesn’t explain. But the one who said thank you went home with more. That much is clear." },
+          { k:"faith",    shows:"Trust it: the Samaritan didn’t belong, by the rules of the day. He’s the one Jesus praised. Thank you is a door anyone can walk through.", misses:"Trusting that doesn’t mean the other nine were thrown out. They were healed too. Jesus gives to people who never come back. He just wishes they would." }
+        ],
+        grownAsk:"Could we each say one thing we’re thankful for, right now, out loud?" }
+    ],
+    noticed:"Ten called out. Ten went. Ten were healed. Nine ran home. One turned around, and he was the one nobody expected. Jesus noticed who came back, and he noticed who didn’t. Thank you is the shortest way back to him.",
+    bigIdea:{ title:"Turn around first", body:"Ten men were healed on the road. Nine kept running. One turned around to say thank you, and he was the outsider. Jesus asked where the others were. Saying thank you isn’t extra. It’s how you come back." },
+    talk:[ "Why couldn’t the ten men come close?", "Why did only one come back?", "What could we say thank you for today, before we run off?" ],
+    calmNote:"Nothing scary here. The men’s skin disease is told plainly: it meant living outside the village and shouting “unclean.” We don’t show sores; a mask stands for being kept apart. Luke 17:11–19 is the whole story; nothing is left out."
+  },
+
   /* ------------------------------------------------------------ DANIEL */
   "daniel": {
     page:"daniel-and-the-lions.html",
@@ -1940,7 +3552,7 @@ var STORIES = {
 };
 
 /* Order on the shelf, plus stories still being made */
-var STORY_ORDER = ["jonah","good-samaritan","lost-sheep","prodigal-son","david","esther","ruth","storm","noah","mustard-seed","daniel","joseph-1","joseph-2","zacchaeus","four-friends","moses","elijah","christmas","easter"];
+var STORY_ORDER = ["creation","jonah","good-samaritan","lost-sheep","prodigal-son","david","esther","ruth","storm","noah","mustard-seed","daniel","joseph-1","joseph-2","zacchaeus","four-friends","moses","elijah","christmas","easter","children","lords-prayer","feeding","builders","red-sea","commandments","abraham","samuel","bartimaeus","pentecost","paul-silas","baptism","sower","lazarus","hannah","peter-water","talents","jacob-esau","palm-sunday","ten-lepers"];
 
 /* Seasonal stories: shown instead of "Story of the week" while in season.
    Fixed dates use from/to (month-day, can wrap the new year).
@@ -2017,7 +3629,7 @@ function suggestNext(exclude, progress) {
   return null;
 }
 
-var NEWEST = ["elijah","moses","four-friends"];
+var NEWEST = ["ten-lepers","palm-sunday","jacob-esau"];
 
 var COMING_SOON = [
 ];
@@ -2039,6 +3651,48 @@ var ERAS = [
   { id:"easter",    name:"Easter",                   img:IMG("sun") }
 ];
 var STORY_META = {
+  "ten-lepers": { era:"ministry", order:18.6, ages:[4,9], feelings:["thankful", "alone"],
+                     heads:"Nothing scary. Ten sick men who have to live outside the village are healed, and one comes back." },
+  "palm-sunday": { era:"easter", order:18.9, ages:[4,9], feelings:["thankful"],
+                     heads:"Nothing scary. A parade, a donkey, palm branches and a lot of shouting. The sad week comes after; this story stops before it." },
+  "jacob-esau": { era:"families", order:1.8, ages:[6,12], feelings:["angry", "messed-up"],
+                     heads:"A brother cheats his twin and runs away; the twin is angry enough to want to hurt him. Twenty years later they meet, and it ends with a hug." },
+  "talents": { era:"ministry", order:18.8, ages:[6,12], feelings:["not-enough", "scared"],
+                     heads:"A master is angry with one servant at the end and sends him away. We tell it honestly and keep it short." },
+  "peter-water": { era:"ministry", order:13.7, ages:[5,10], feelings:["scared", "messed-up"],
+                     heads:"A windy night on the lake, and Peter starts to sink. Jesus catches him right away." },
+  "hannah": { era:"kings", order:5.2, ages:[5,10], feelings:["sad", "not-enough"],
+                     heads:"Hannah is very sad because she has no children, and someone teases her. It ends with a baby and a song." },
+  "lazarus": { era:"ministry", order:18.7, ages:[6,12], feelings:["sad", "angry"],
+                     heads:"Someone dies, and his sisters are very sad. Jesus cries with them, and then calls him back to life. Told gently; calm mode softens the sad parts." },
+  "sower": { era:"ministry", order:14.3, ages:[5,10], feelings:["not-enough", "messed-up"],
+                     heads:"Nothing scary. Birds eat some seeds, the sun dries some out, and weeds choke some. The good ground grows a huge crop." },
+  "baptism": { era:"ministry", order:11.5, ages:[4,9], feelings:["not-enough", "thankful"],
+                     heads:"Nothing scary. A river, a lot of people, a dove, and a voice from heaven." },
+  "paul-silas": { era:"easter", order:19.7, ages:[5,11], feelings:["scared", "sad"],
+                     heads:"Two men are beaten and locked up, and an earthquake shakes the jail. Nobody is hurt in the earthquake, the jailer is very frightened for a moment, and it ends with a party." },
+  "pentecost": { era:"easter", order:19.5, ages:[5,11], feelings:["scared", "thankful"],
+                     heads:"A loud wind and little flames that don’t burn anyone. Big and surprising, not dangerous." },
+  "bartimaeus": { era:"ministry", order:18.5, ages:[4,9], feelings:["alone", "not-enough"],
+                     heads:"Nothing scary. A crowd tells a blind man to be quiet, and he shouts louder." },
+  "samuel": { era:"kings", order:5.3, ages:[4,9], feelings:["not-enough", "alone"],
+                     heads:"Nothing scary. A boy keeps waking up in the night because someone is calling his name, and it turns out to be God." },
+  "abraham": { era:"families", order:1.5, ages:[5,10], feelings:["not-enough", "thankful"],
+                     heads:"Nothing scary. A very long wait, and an old couple who laugh when the promise finally comes true." },
+  "commandments": { era:"exodus", order:4.7, ages:[6,12], feelings:["messed-up", "scared"],
+                     heads:"A mountain with thunder, smoke and a loud trumpet sound. Everyone is safe; it’s big, not dangerous." },
+  "red-sea": { era:"exodus", order:4.5, ages:[5,11], feelings:["scared", "thankful"],
+                     heads:"An army chases God’s people, and the sea closes behind them. We stay on the far shore with the people who are safe, and never show anyone in the water." },
+  "builders": { era:"ministry", order:14.6, ages:[4,8], feelings:["scared", "not-enough"],
+                     heads:"A big storm, and one house falls down. Nobody is inside, and nobody gets hurt." },
+  "feeding": { era:"ministry", order:13.5, ages:[4,9], feelings:["not-enough", "thankful"],
+                     heads:"Nothing scary. A huge hungry crowd, and not enough food, until there is." },
+  "lords-prayer": { era:"ministry", order:14.5, ages:[5,11], feelings:["not-enough", "messed-up"],
+                     heads:"Nothing scary. One moment where you decide whether to forgive someone." },
+  "children": { era:"ministry", order:18.3, ages:[4,7], feelings:["not-enough", "alone"],
+                     heads:"Nothing scary. Some grown-ups say “go away,” and Jesus says “come.”" },
+  "creation":      { era:"beginning", order:0,  ages:[4,8],  feelings:["thankful","not-enough"],
+                     heads:"Nothing scary. The story stops before the snake, with the whole world finished and God resting." },
   "noah":          { era:"beginning", order:1,  ages:[4,9],  feelings:["thankful"],
                      heads:"Lots of rain and a very long wait inside a boat. Everyone in the boat is safe." },
   "joseph-1":      { era:"families",  order:2,  ages:[6,12], feelings:["angry"],
@@ -2088,50 +3742,62 @@ function timelineOrder() {
 var FEELINGS = [
   { id:"scared",     name:"Scared",            img:IMG("storm"),    color:"#D6EBFF",
     pip:"Everybody feels scared sometimes, even the bravest people in the Bible. These stories are about being scared and not being alone.",
-    tryThis:"Breathe in slowly… and out… like big waves getting smaller.", stories:["storm","daniel","esther","david"] },
+    tryThis:"Breathe in slowly… and out… like big waves getting smaller.", stories:["storm","daniel","esther","david","builders","red-sea","commandments","pentecost","paul-silas","peter-water","talents"] },
   { id:"sad",        name:"Sad or tired",      img:IMG("tears"),    color:"#ECE6F6",
     pip:"It’s okay to feel sad. In these stories, God is gentle with people whose hearts are heavy.",
-    tryThis:"Ask yourself: am I hungry, thirsty or tired? Elijah needed a snack and a nap.", stories:["elijah","ruth","easter"] },
+    tryThis:"Ask yourself: am I hungry, thirsty or tired? Elijah needed a snack and a nap.", stories:["elijah","ruth","easter","paul-silas","lazarus","hannah"] },
   { id:"angry",      name:"Angry or “not fair!”", img:IMG("steam"), color:"#F7E2E0",
     pip:"Angry feelings are real feelings. These stories have people who felt it wasn’t fair, and what they did next.",
-    tryThis:"Squeeze your hands into fists, count to five, then let them go floppy.", stories:["jonah","joseph-1","prodigal-son"] },
+    tryThis:"Squeeze your hands into fists, count to five, then let them go floppy.", stories:["jonah","joseph-1","prodigal-son","lazarus","jacob-esau"] },
   { id:"messed-up",  name:"I messed up",       img:IMG("shrug"),    color:"#FFF1C9",
     pip:"Everyone messes up. These stories are about second chances, and they’re some of the happiest in the Bible.",
-    tryThis:"Saying sorry is brave. Who could you say it to today?", stories:["prodigal-son","zacchaeus","easter","joseph-2"] },
+    tryThis:"Saying sorry is brave. Who could you say it to today?", stories:["prodigal-son","zacchaeus","easter","joseph-2","lords-prayer","commandments","sower","peter-water","jacob-esau"] },
   { id:"alone",      name:"Left out or alone", img:IMG("ewe"),      color:"#E0F5D6",
     pip:"Feeling left out is hard. In these stories, nobody stays forgotten.",
-    tryThis:"Think of one person who loves you. Say their name out loud.", stories:["lost-sheep","elijah","zacchaeus","four-friends","good-samaritan"] },
+    tryThis:"Think of one person who loves you. Say their name out loud.", stories:["lost-sheep","elijah","zacchaeus","four-friends","good-samaritan","children","samuel","bartimaeus","ten-lepers"] },
   { id:"not-enough", name:"Not good enough",   img:IMG("seedling"), color:"#FFE3C2",
     pip:"Lots of people in the Bible thought they were too small, too young or not good at things. God chose them anyway.",
-    tryThis:"Name one thing you’re still learning. Learning counts!", stories:["moses","david","mustard-seed"] },
+    tryThis:"Name one thing you’re still learning. Learning counts!", stories:["creation","moses","david","mustard-seed","children","lords-prayer","feeding","builders","abraham","samuel","bartimaeus","baptism","sower","hannah","talents"] },
   { id:"thankful",   name:"Happy or thankful", img:IMG("party"),    color:"#FFE0F0",
     pip:"Hooray! These stories have big celebrations and thank-yous in them.",
-    tryThis:"Think of three things you’re thankful for today.", stories:["noah","christmas","lost-sheep"] }
+    tryThis:"Think of three things you’re thankful for today.", stories:["creation","noah","christmas","lost-sheep","feeding","red-sea","abraham","pentecost","baptism","palm-sunday","ten-lepers"] }
 ];
 
 /* Paths: short guided sets of stories. Finish them all to earn the path’s stamp. */
 var PATHS = [
   { id:"start-here",   title:"First steps",            img:IMG("seedling"), ages:"Ages 4–6",
     blurb:"Three short, gentle stories. A perfect first adventure.", color:"#E0F5D6",
-    stories:["mustard-seed","lost-sheep","storm"] },
+    stories:["creation","children","mustard-seed","lost-sheep","storm"] },
   { id:"christmas",    title:"Christmas",             img:IMG("star"),     ages:"Ages 4–11",
     blurb:"From Bethlehem’s first family to the first Christmas night.", color:"#ECE3FF",
     stories:["ruth","christmas"] },
   { id:"easter",       title:"Holy Week and Easter",  img:IMG("sun"),  ages:"Ages 5–12",
     blurb:"Meet the people Jesus welcomed, then walk through the first Easter.", color:"#FFE3C2",
-    stories:["zacchaeus","four-friends","easter"] },
+    stories:["palm-sunday","zacchaeus","four-friends","easter","pentecost"] },
   { id:"brave-hearts", title:"Brave hearts",          img:IMG("lion"),     ages:"Ages 5–11",
     blurb:"A shepherd boy, a queen, a man who prayed and a man who wasn’t good at talking.", color:"#FFE3C2",
-    stories:["david","esther","daniel","moses"] },
+    stories:["david","esther","daniel","moses","red-sea"] },
   { id:"second-chances", title:"Second chances",      img:IMG("hugface"),      ages:"Ages 5–12",
     blurb:"People who ran away, messed up or let others down, and found their way back.", color:"#FFE0E8",
     stories:["jonah","prodigal-son","zacchaeus","easter"] },
   { id:"family",       title:"Family stories",        img:IMG("home"),     ages:"Ages 6–12",
     blurb:"Brothers, sisters, moms and dads: what it means to stick together.", color:"#D6EBFF",
-    stories:["joseph-1","joseph-2","ruth","prodigal-son"] },
+    stories:["jacob-esau","joseph-1","joseph-2","ruth","prodigal-son"] },
   { id:"big-feelings", title:"Big feelings",          img:IMG("steam"),    ages:"Ages 4–11",
     blurb:"Storms outside and storms inside, and what helps.", color:"#D6EBFF",
-    stories:["storm","elijah","jonah"] }
+    stories:["storm","elijah","jonah","peter-water"] },
+  { id:"in-the-beginning", title:"In the beginning",  img:IMG("globe"),    ages:"Ages 4–12",
+    blurb:"The first light, a big boat, a sky full of stars, and two brothers who made up.", color:"#FFF1C2",
+    stories:["creation","noah","abraham","jacob-esau"] },
+  { id:"parables",     title:"Stories Jesus told",    img:IMG("seed"),     ages:"Ages 4–12",
+    blurb:"Seeds, soils, a lost sheep, two builders, three servants and a son who came home.", color:"#E0F5D6",
+    stories:["mustard-seed","sower","lost-sheep","good-samaritan","builders","prodigal-son","talents"] },
+  { id:"listening",    title:"Listening for God",     img:IMG("ear2"),     ages:"Ages 4–11",
+    blurb:"A quiet prayer, a voice in the night, a still small whisper, and learning how to pray.", color:"#ECE6F6",
+    stories:["hannah","samuel","elijah","lords-prayer"] },
+  { id:"everyone",     title:"Everyone belongs",      img:IMG("hearthands"), ages:"Ages 4–9",
+    blurb:"Kids, a blind man, a man up a tree, four friends and a roof, and the one who said thank you.", color:"#FFE0E8",
+    stories:["children","four-friends","zacchaeus","bartimaeus","ten-lepers"] }
 ];
 /* The path order on screen: a path holding the seasonal story comes first while in season. */
 function pathOrder() {
@@ -2149,6 +3815,304 @@ function pathOrder() {
    (or use {}) to keep the younger wording for that scene.
    ============================================================ */
 var OLDER = {
+  "ten-lepers": {
+    scenes:[
+      { line:"Ten men with leprosy stood at a distance, because the law required it, and called out. Leprosy then meant any serious skin disease, and it meant exile: outside town, away from family.",
+        why:"They couldn’t approach, so they shouted. Distance was the rule. It wasn’t a reason to stay silent." },
+      { line:"Jesus didn’t touch them. He told them to go show the priests, the only ones who could certify a cure. They set off while still sick, and were healed on the way.",
+        why:"Nothing happened until they moved. If they had waited to be clean before obeying, Luke would have had a shorter story." },
+      { line:"Nine kept going toward home, family, and a priest’s signature. One turned around, came back loudly praising God, and fell at Jesus’ feet. Luke adds, almost a punchline: a Samaritan.",
+        why:"Samaritans and Jews didn’t mix. The nine would have crossed the road to avoid him on a normal day. He was the one who got the thank-you right." },
+      { line:"Jesus asked three questions nobody answered: weren’t ten cleansed? Where are the nine? Was no one found to return and give praise except this foreigner? He sounds disappointed. He probably was." },
+      { line:"To the one man he said: rise and go, your faith has made you well. The word is bigger than “healed.” All ten got clean skin. One was called whole." }
+    ],
+    noticed:"Ten were healed and one said thank you, and he was the outsider. Jesus counted the missing nine out loud. Gratitude turned out to be the difference between being fixed and being whole, which is a lot to hang on one word."
+  },
+  "palm-sunday": {
+    scenes:[
+      { line:"On the hill outside Jerusalem, Jesus sent two disciples to fetch a colt nobody had ridden. He told them where it was and what to say if challenged. It was all there.",
+        why:"Jesus arranged this. The donkey wasn’t a convenience. Zechariah had said the king would come on one, and Jesus was quoting the prophet with his transport." },
+      { line:"The owners asked what they were doing. “The Lord needs it,” the disciples said, and the owners let it go. Mark doesn’t explain. Either it was arranged, or the words were enough.",
+        why:"Somebody gave up a donkey and never got a verse with their name in it. Most of the help Jesus got was like that." },
+      { line:"They threw cloaks on the colt, and Jesus rode down the Mount of Olives into the city, the crowd carpeting the road with cloaks and branches. Kings got that. On war horses." },
+      { line:"The crowd shouted Hosanna, which means “save us now,” and blessed the coming kingdom of David. Some Pharisees told Jesus to quiet them. He said the stones would cry out instead.",
+        why:"Matthew adds children shouting in the temple and leaders objecting. Jesus quoted a psalm back at them: from the lips of children, praise. He wanted the kids loud." },
+      { line:"Mark ends the day flatly: Jesus went into the temple, looked around, and since it was late, went back to Bethany. By Friday the same city would call for his death." }
+    ],
+    noticed:"A king on a borrowed donkey, cheered by children and told to hush by officials. He came gently on purpose, so following him would be a choice. Five days later it was. Palm Sunday is the loud start of the hardest week in the Bible."
+  },
+  "jacob-esau": {
+    scenes:[
+      { line:"Twins, fighting since the womb, Genesis says. Esau came out first, red and hairy, a hunter. Jacob came out holding his heel, a schemer. “Jacob” means roughly “heel-grabber.”",
+        why:"Esau sold his birthright for lentils because he was hungry right now. Genesis says he despised it. Jacob bought it because he wanted it too much. No heroes in this chapter." },
+      { line:"Isaac, old and blind, sent Esau hunting so he could bless him. Rebekah overheard, dressed Jacob in Esau’s clothes and goat skin, and sent him in with a lie. It worked, barely.",
+        why:"When Esau found out, Genesis says he cried out with a great and bitter cry. Then he said what he’d do once their father died. Jacob left that week." },
+      { line:"Jacob ran north with nothing, slept with a rock for a pillow, and dreamed of a stairway to heaven and God promising to go with him. Then twenty years away." },
+      { line:"God told Jacob to go home. He sent word to Esau and got back: he’s coming, with four hundred men. Jacob split his camp, sent gifts ahead, and prayed: I am unworthy.",
+        why:"That night, alone, he wrestled with a stranger until dawn, got his hip knocked out of joint, and a new name: Israel. He limped toward his brother the next morning." },
+      { line:"Esau saw him coming and bowing, seven times, like a servant. And Esau ran. Threw his arms around his neck, kissed him, and both wept. Nobody says what the men were for.",
+        why:"Maybe Esau came to fight and changed his mind on the road. Maybe he’d forgiven him years ago. The text just says he ran. It leaves the rest to him." },
+      { line:"Esau refused the gifts; he had plenty. Jacob insisted, and Esau took them. Jacob said seeing Esau’s face was like seeing God’s. He’d wrestled with God the night before. He meant it." },
+      { line:"The brothers didn’t live together after; they parted in peace. Twenty years, two frauds, a death threat, and it closed with a hug and some livestock. This family made it." }
+    ],
+    noticed:"Jacob was a cheat, Esau was a hothead, and their mother picked a favorite. It should have ended badly. Instead the wronged brother ran, and the guilty one bowed, and they cried on each other. Families can come back from almost anything, if somebody runs."
+  },
+  "talents": {
+    scenes:[
+      { line:"A man leaving on a journey handed his property to three servants: five talents, two, and one. A talent was silver worth about twenty years’ wages. One bag was a fortune." },
+      { line:"The first two put the money to work at once and doubled it. Matthew doesn’t say how. They traded with money that wasn’t theirs, for a master who might be gone years.",
+        why:"They could have lost everything. They read the master as someone who would rather have it risked than hoarded, and they were right." },
+      { line:"The third dug a hole and buried his. He explains later: the master was hard, and he was afraid. So he did the one thing that couldn’t be a mistake. It was.",
+        why:"Fear is very good at disguising itself as caution. He didn’t lose a coin, and that turned out to be the problem." },
+      { line:"The master came back and settled accounts. The ten-bag servant and the four-bag servant got word-for-word the same speech: well done, good and faithful servant, enter my joy.",
+        why:"If the master had been keeping score, the second servant would have gotten a smaller speech. He didn’t. Faithful was the measure, not the total." },
+      { line:"The third handed back exactly what he’d been given, with a speech about the master being harsh. The master called him wicked and lazy and gave his talent to the first servant.",
+        why:"The servant’s picture of the master was wrong, and his fear made it true for him. He was judged by the master he imagined, not the one who said “well done” twice." },
+      { line:"Jesus told this in his last week, between a story about staying ready and one about sheep and goats. “Talent” has meant a natural gift ever since. The story outran the word." }
+    ],
+    noticed:"Two servants risked money that wasn’t theirs and got identical praise. One buried his to stay safe and lost everything. The amounts never mattered; the master was looking for trust. Fear that calls itself caution is still fear."
+  },
+  "peter-water": {
+    scenes:[
+      { line:"After feeding the crowd, Jesus sent the disciples across the lake and went up the hill to pray. By the small hours they were miles out, rowing into a headwind, going nowhere.",
+        why:"They were out there because he sent them. Mark adds that he could see them straining at the oars. He let them row for a while." },
+      { line:"Around the fourth watch, before dawn, they saw a figure walking on the water and screamed that it was a ghost. Jesus called out: take courage, it’s me, don’t be afraid.",
+        why:"Peter’s reply is pure Peter: if it’s you, tell me to come. Not “come to us.” He wanted to be out there. Jesus said one word." },
+      { line:"Peter got out of the boat and walked on the water toward Jesus. Matthew says it flatly. It happened. For a few steps, a fisherman stood on the Sea of Galilee." },
+      { line:"Then he noticed the wind. Matthew’s word is “saw.” He looked at the thing that could kill him instead of the one who called him, and went down. “Lord, save me.”",
+        why:"Jesus caught him immediately, Matthew says, and asked why he doubted. The question came while he was already holding on, which changes how it sounds." },
+      { line:"They climbed in, the wind dropped, and the whole boat worshiped him: truly you are the Son of God. The eleven who stayed dry said it too. They’d seen enough." },
+      { line:"Peter is the only person besides Jesus who ever walked on water, and he sank. Both in the same minute. People have argued ever since about which half matters. Matthew kept both." }
+    ],
+    noticed:"Peter walked on water and sank, in that order, inside sixty seconds. Jesus caught him before the lecture. If you only remember the sinking, you missed the walking; if you only remember the walking, you missed the hand."
+  },
+  "hannah": {
+    scenes:[
+      { line:"Hannah couldn’t have children, and in that world that was a public failure. Her husband’s other wife, Peninnah, had plenty, and reminded her of it until she cried.",
+        why:"Elkanah, her husband, asked whether he wasn’t worth more to her than ten sons. He meant it kindly. It missed completely. She went to the sanctuary instead." },
+      { line:"She prayed in bitterness of soul, the text says, weeping, lips moving, no sound. She vowed: a son, and she would give him to God for life. The Bible’s first silent prayer.",
+        why:"Hannah didn’t perform. She poured out everything to the only one who could hear it. That turned out to be the right audience." },
+      { line:"Eli the priest, watching from his chair, decided she was drunk and told her to sober up. She corrected him, politely. He blessed her and asked God to grant her request, unasked.",
+        why:"Eli got her completely wrong and then did the right thing anyway. He was better at blessing than at guessing." },
+      { line:"She went home, ate, and her face was no longer sad. Nothing had happened. No baby, no promise, just an old man’s blessing. That was enough to change her face." },
+      { line:"God remembered her, the text says, and she had a son, Samuel. When he was weaned, she took him to Shiloh and left him with Eli, as vowed. She visited every year.",
+        why:"She gave back the one thing she’d begged for. God gave her five more children, which she hadn’t asked for. The ledger in this story doesn’t balance the way you’d expect." },
+      { line:"Then she sang. My heart rejoices in the Lord; there is no rock like our God. A thousand years later Mary, pregnant with Jesus, sang a song with the same shape." }
+    ],
+    noticed:"A sad woman prayed with no sound, got misjudged by the priest, walked home lighter with nothing in hand, and then kept the hardest promise in the book. Her son became the man who heard God in the night. Quiet prayers echo a long way."
+  },
+  "lazarus": {
+    scenes:[
+      { line:"Lazarus of Bethany got sick, and his sisters sent Jesus a message: the one you love is sick. John says Jesus loved all three. Then he stayed put for two days.",
+        why:"The delay was deliberate; Jesus says so to his disciples. He let it get worse. That’s hard to read, and John doesn’t soften it." },
+      { line:"By the time Jesus arrived, Lazarus had been buried four days. Martha went out to meet him and said the thing everyone was thinking: if you’d been here, he wouldn’t have died.",
+        why:"She said it to his face, and then said she still trusted him. Jesus didn’t correct the first part. Honest grief and faith turn out to fit in the same sentence." },
+      { line:"Mary came and said the same words, weeping, and the crowd wept, and John says Jesus was deeply troubled. Then the shortest verse in the Bible: Jesus wept." },
+      { line:"At the tomb, Jesus ordered the stone moved. Martha, practical, pointed out that four days in, there would be a smell. They moved it. Jesus thanked his Father out loud, in advance.",
+        why:"The stone-movers didn’t know what was coming. They did the heavy, awkward thing because he asked. That’s most of faith, most days." },
+      { line:"Then Jesus shouted: Lazarus, come out. And the dead man walked out, hands and feet wrapped, face covered. “Unbind him,” Jesus said, “and let him go.” Freeing him was his friends’ job.",
+        why:"He called one name. Not “everyone, come out,” which John’s readers would notice. Lazarus was a sign, not the general rule. Yet." },
+      { line:"On the road, Jesus had told Martha: I am the resurrection and the life; whoever believes in me will live, even though they die. Lazarus was the demonstration. Easter was the proof." }
+    ],
+    noticed:"Jesus let his friend die, let the sisters say so, cried with them, and then called the man out by name. He never skipped the sadness to get to the miracle. Grief and hope in the same afternoon. That order is the whole gospel."
+  },
+  "sower": {
+    scenes:[
+      { line:"Jesus taught from a boat because the crowd was too big. A farmer, he said, went out to sow, throwing seed the way farmers did then: by the handful, before plowing.",
+        why:"The farmer didn’t ration seed for the good patches. That wastefulness is the first clue about who the farmer is." },
+      { line:"Seed on the path got eaten by birds before it could do anything. Jesus said that’s the word landing on someone and being snatched away before it gets in." },
+      { line:"Seed on shallow soil over rock came up fast and looked great, then withered in the sun, no roots. That’s someone who takes the word with joy and quits when trouble comes.",
+        why:"The fastest sprout in the field is often the shallowest. Enthusiasm and roots are different things, and only one survives August." },
+      { line:"Seed among thorns grew but got choked and never produced grain. Jesus named the thorns: worries, the lure of wealth, wanting other things. Not evil. Just crowded.",
+        why:"The thorny plant didn’t die. It stayed alive and useless. A busy, anxious life can look fine from the road." },
+      { line:"Seed on good soil produced thirty, sixty, a hundred times over. For a farmer then, a sevenfold return was a good year. A hundredfold wasn’t a harvest. It was a miracle." },
+      { line:"The disciples asked what it meant, and Jesus walked them through it, soil by soil. If the people closest to him needed the explanation, needing one yourself is no failure." }
+    ],
+    noticed:"Three soils out of four failed, and the farmer threw seed on all of them anyway. Jesus named the story after him, not the dirt. Whatever ground you are today, the sower hasn’t stopped."
+  },
+  "baptism": {
+    scenes:[
+      { line:"John the Baptist wore camel hair, ate locusts and honey, and stood in the Jordan telling people to repent, which means turn around. Crowds came from all Judea to be baptized.",
+        why:"Baptism in the river was a public way of saying: I’ve been going the wrong way, and I’m done with it. People lined up to say it." },
+      { line:"Then Jesus came from Galilee to be baptized. John balked. He knew who this was, and said he should be the one getting baptized. Jesus said let it happen; it was right.",
+        why:"Jesus had nothing to repent of, and got in the water anyway. He chose to stand with everyone else instead of above them. It set the pattern for the next three years." },
+      { line:"Coming up out of the water, Jesus saw the heavens torn open and the Spirit descending like a dove. All three Gospels say “like.” It was the gentlest picture they had." },
+      { line:"And a voice: this is my beloved Son, with whom I am well pleased. Jesus hadn’t taught, healed, or done anything public yet. The approval came first, before the résumé.",
+        why:"That order matters. God’s love for Jesus wasn’t payment for a good job. Christians say the same is true at any baptism: named and loved first, and the living comes after." },
+      { line:"Immediately, Mark says, the Spirit drove him into the desert for forty days of hunger and testing. The voice at the river didn’t promise an easy road. Just a true one." }
+    ],
+    noticed:"Jesus got in line with sinners at the river and God called him beloved before he had done a thing. Baptism is that moment, repeated: you’re named and loved before the proving starts, and the proving never was the point."
+  },
+  "paul-silas": {
+    scenes:[
+      { line:"In Philippi, Paul freed a slave girl from a fortune-telling spirit, which cost her owners money. They had Paul and Silas beaten with rods and jailed, feet in stocks.",
+        why:"They hadn’t been tried. They were Roman citizens, which should have protected them, and nobody asked. At midnight, bleeding, they sang. Luke reports it without comment." },
+      { line:"The other prisoners were listening. Luke says that, and nothing more. You can picture the jail going quiet, men who’d heard every sound a prison makes hearing a new one.",
+        why:"Nobody told the prisoners to listen. A hymn in the inner cell at midnight is the kind of thing that stops a room." },
+      { line:"Then an earthquake, strong enough to shake the foundations, open every door and loosen every chain. And, strangely, nobody left. Luke doesn’t explain that either." },
+      { line:"The jailer woke, saw open doors, and assumed the worst. Losing prisoners could cost a jailer his life, and he despaired. Paul shouted: do yourself no harm, we’re all here.",
+        why:"Paul had every reason to walk out. He stayed for the man who had locked him up, and the man knew it. He came in shaking and asked how to be saved." },
+      { line:"Believe in the Lord Jesus, Paul said, you and your household. The jailer washed their wounds, was baptized with his family, and fed them. Luke says the house was full of joy.",
+        why:"He answered a beating with a basin of water and a meal. Repentance usually looks like something practical done fast." },
+      { line:"In the morning the magistrates sent word to release them quietly. Paul refused: they had beaten Roman citizens without trial, and could come apologize in person. They did." }
+    ],
+    noticed:"Two men sang in the worst cell in the jail before any help arrived. When the doors opened, they stayed for the guard. By two in the morning he was feeding them. Singing in the dark turns out to be contagious."
+  },
+  "pentecost": {
+    scenes:[
+      { line:"Jesus went up to heaven and left instructions: wait in Jerusalem for the Holy Spirit. No date. About a hundred and twenty people waited together for ten days, praying and, presumably, wondering.",
+        why:"They could have drifted off one at a time. Instead they stayed in the room, which turned out to be where it happened." },
+      { line:"On Pentecost morning: a sound like a violent wind filling the house, and what looked like tongues of fire resting on each person. Luke says “like” both times. He chose words carefully." },
+      { line:"Jerusalem was packed with pilgrims from fifteen regions, and each heard Galilean fishermen speaking their home language. Some were amazed. Some blamed wine. It was nine in the morning.",
+        why:"Luke lists every nation. The point of the list is that no one was left out. The good news arrived in everybody’s first language, which is still how it works best." },
+      { line:"Peter, who seven weeks earlier had denied knowing Jesus three times to a servant girl, stood up in front of thousands. Same man. Something had changed, and it wasn’t his personality.",
+        why:"Courage from the Spirit isn’t a louder voice. It’s the old fear losing its grip. Peter was still Peter. He just wasn’t hiding anymore." },
+      { line:"Peter preached Jesus: his life, his death, God raising him. The crowd was cut to the heart and asked what to do. Repent and be baptized, he said. Three thousand did.",
+        why:"The church went from 120 to 3,000 in a day, which no growth strategy can explain. Wind, fire, one sermon, and a lot of people who’d been waiting for something true." },
+      { line:"Acts 2 ends with the new church eating together, praying, and selling things to help whoever needed it. Luke says they had glad and sincere hearts. People kept joining." }
+    ],
+    noticed:"They waited, the Spirit came, and the first thing it did was get scared people talking. Peter, the one who hid, stood up first. Pentecost is the church’s birthday, but the real story is about courage arriving."
+  },
+  "bartimaeus": {
+    scenes:[
+      { line:"Jericho, a big crowd, and a blind man named Bartimaeus begging by the road. Mark gives his name, which he doesn’t do for most people Jesus healed. Someone remembered him.",
+        why:"He called Jesus “Son of David,” which was a royal title. A beggar on the roadside had worked out who Jesus was before most of the crowd had." },
+      { line:"The crowd told him to shut up. Mark says “many” did. He shouted louder. Then Jesus stopped, and suddenly the same people were saying “cheer up, he’s calling you.” Crowds turn fast.",
+        why:"The crowd’s idea was that Jesus had better things to do. Jesus’ idea was that this was the thing to do. He stopped the whole procession for one man." },
+      { line:"Bartimaeus threw off his cloak, which for a beggar was coat, bed and coin collector in one, and jumped up. A blind man leaving his only possession to run toward a voice.",
+        why:"He wasn’t careful with the cloak because the cloak had stopped being the point. That’s what being called does." },
+      { line:"Jesus asked what he wanted. Everyone could see he was blind. Jesus asked anyway, because being asked is part of being a person, and Bartimaeus answered: Teacher, I want to see." },
+      { line:"“Go, your faith has healed you.” He could see at once, and he didn’t go. He followed Jesus down the road to Jerusalem and the cross. All of it." }
+    ],
+    noticed:"The crowd said be quiet. Bartimaeus got louder. Jesus stopped for him, asked what he wanted, and let him say it. If you’ve ever been told your voice doesn’t matter, this story disagrees."
+  },
+  "samuel": {
+    scenes:[
+      { line:"Samuel was a boy living at the tabernacle at Shiloh, helping Eli, the old priest. Messages from God were rare then, the text says. Nobody expected one, least of all a kid.",
+        why:"Samuel ran to Eli because Eli was the only person who ever called him. He hadn’t heard God’s voice before, the text says, so he had no way to recognize it." },
+      { line:"Three times the voice, three times the boy at Eli’s door, three times “I didn’t call you.” Eli was nearly blind, but on the third trip he worked it out.",
+        why:"Eli could have been annoyed. Instead he figured out that God was calling a child and not him, and he helped anyway. That took some humility." },
+      { line:"Eli’s instructions were exact: lie down, and if it happens again, say “Speak, Lord, for your servant is listening.” He gave the boy a script, which is what good teachers do." },
+      { line:"The fourth time, the text says the Lord came and stood there. Samuel said the words, almost. He left out “Lord,” which the writer noticed. God spoke to him anyway.",
+        why:"What God said was hard: judgment on Eli’s family for his sons’ corruption. Samuel was afraid to tell Eli in the morning. Eli made him, and took it." },
+      { line:"Samuel grew up to be the prophet who anointed Israel’s first two kings. It started with a boy who got the wrong room three times, and kept getting up anyway." }
+    ],
+    noticed:"Samuel went to the wrong room three times before he said the right thing once. God didn’t mind the practice runs. The whole requirement was: show up and listen. That part hasn’t changed."
+  },
+  "abraham": {
+    scenes:[
+      { line:"Abram was seventy-five, living in Haran, when God told him to leave his country, his relatives and his father’s house for a land he’d point out later. No map. Abram went.",
+        why:"The promise came with the order: a great nation, a great name, a blessing for everyone on earth through him. Abram had zero children at the time. He went anyway." },
+      { line:"Years later, still childless, Abram said what anyone would: what good is any of this without an heir? God walked him outside and told him to count the stars. That many.",
+        why:"Genesis 15:6 is one of the most quoted lines in the Bible: Abram believed the Lord, and it was credited to him as righteousness. He didn’t do anything. He believed." },
+      { line:"Nobody can count the stars. That was the point. The promise was sized so Abram couldn’t check it. He had to take God’s word, which is all a promise ever is." },
+      { line:"By Genesis 18, Abram is Abraham, Sarai is Sarah, and she’s ninety. Three visitors, one of them the Lord, announce a son within the year. Sarah, listening at the tent, laughs.",
+        why:"The Lord asked why she laughed, and whether anything was too hard for him. She got scared and denied it. “Yes, you did laugh.” God wasn’t offended. It was a fair laugh." },
+      { line:"A year later the boy arrived, Abraham a hundred, Sarah ninety. They named him Isaac, “he laughs.” Sarah said God had made her laugh, and everyone who heard would laugh with her.",
+        why:"The first laugh was disbelief. The second was joy. Naming the kid after both of them was either a joke or a confession. Probably both." },
+      { line:"Twenty-five years, one baby, and the promise was only getting started. Israel, David, and eventually Jesus all trace back to this family. Abraham saw one star and trusted the rest." }
+    ],
+    noticed:"Abraham left without a map, believed without a baby, and waited a quarter of a century. The Bible’s word for that is faith, and it says God counts it as being right with him. That’s a low bar and a high one at the same time."
+  },
+  "commandments": {
+    scenes:[
+      { line:"Three months out of Egypt, the people camped at Sinai. God told them to wash, get ready, and not touch the mountain. On the third morning it shook and smoked.",
+        why:"They had three days’ warning. Meeting God wasn’t something you wandered into. You prepared, and then you went and stood there, scared." },
+      { line:"The first words out of the cloud weren’t a command. They were a reminder: I’m the Lord your God, who brought you out of slavery. Everything after that rests on it." },
+      { line:"Then ten commandments. Four about God: no rivals, no idols, no misusing his name, a rest day. Six about people: honor parents; no murder, adultery, stealing, lying, coveting.",
+        why:"God first, then people. Jesus boiled it down the same way: love God with everything, and your neighbor as yourself. The order isn’t random." },
+      { line:"Number five, honor your father and mother, is the only one with a promise attached: so that it may go well with you. The shopping is ours; the rule isn’t.",
+        why:"Honor doesn’t mean agree. It means treat them as people who matter, including when the game is at a good part." },
+      { line:"Number nine is about lying, specifically lying about other people. In a court it gets someone punished. At home it gets your brother blamed. Same rule, smaller room.",
+        why:"The truth usually costs you now and saves you later. A lie is the other way round, and the bill always comes." },
+      { line:"The people were so shaken they asked Moses to be the go-between. Moses said God came to test them, so fear of him would keep them from sin. Then he went up." }
+    ],
+    noticed:"God introduced himself before giving a single rule. The rules were from the one who had just carried them out of Egypt, which changes what a rule is. A map from a rescuer, not a cage from a stranger."
+  },
+  "red-sea": {
+    scenes:[
+      { line:"After ten plagues, Pharaoh let the Israelites go, and they left that night. God led them with a pillar of cloud by day and fire by night, avoiding the short coast road.",
+        why:"Exodus says God avoided the short road on purpose, because it ran through a war zone and the people might turn back. The slow road was the kind one." },
+      { line:"Pharaoh changed his mind, as he did a lot, and sent six hundred chariots after them. The Israelites saw the dust and panicked. “Were there no graves in Egypt?” they asked Moses.",
+        why:"Moses answered with the only thing he had: don’t be afraid, stand firm, the Lord will fight for you. He didn’t know how. He said it anyway." },
+      { line:"God’s reply to Moses is direct: why are you crying out to me? Tell the people to move. Lift your staff. The instruction came before the sea did anything." },
+      { line:"A strong east wind blew all night, and the sea divided. Exodus says dry ground, twice, with the water standing like walls on either side. The whole nation walked through before dawn.",
+        why:"Nobody is recorded hesitating. When the only way out is a path that shouldn’t exist, you take it." },
+      { line:"The Egyptians followed them in, and at dawn Moses stretched out his hand and the sea returned. Exodus 14:28 says not one of the army survived. Israel watched from the far shore.",
+        why:"It’s the hard part of the story, and the Bible doesn’t soften it. Israel was free. The army that came to drag them back was gone." },
+      { line:"Miriam, Moses’ sister and a prophet herself, took a tambourine, and the women followed her dancing. Her song is one verse long: sing to the Lord, for he has triumphed gloriously." }
+    ],
+    noticed:"Trapped people shout. Scared leaders say “be still.” God says “go forward” before the way opens. On the other side, the first thing anyone did was sing. That order has held up for a long time."
+  },
+  "builders": {
+    scenes:[
+      { line:"This is the last thing Jesus said in the Sermon on the Mount, the closing argument. Two builders. One dug down to bedrock, which takes forever. One built on sand.",
+        why:"Jesus doesn’t say the sand builder was lazy. Luke’s version says he just didn’t dig a foundation. On a dry day, nobody could tell." },
+      { line:"Then the weather, which in that country means a dry riverbed turning into a flood in an hour. Rain, torrents, wind. Matthew uses the same words for both houses." },
+      { line:"The sand house fell, and Matthew adds, “great was its collapse.” Jesus’ point: the two builders are people who hear his words. One does them. One just hears.",
+        why:"Hearing was never the hard part. Crowds heard him. The difference was whoever went home and did something about it." },
+      { line:"The playground is ours, not Matthew’s. The rule is his, from the same sermon: treat people the way you’d want to be treated. Doing that when someone takes your turn is digging.",
+        why:"Nobody builds a foundation in one afternoon. It’s a lot of ordinary digging that no one notices until the storm." },
+      { line:"Matthew says the crowds were amazed, because Jesus taught with authority. He had just told them their lives were houses, and a storm was coming. That tends to get attention." }
+    ],
+    noticed:"Same storm, same rain, two different foundations. Jesus said hearing him isn’t the rock. Doing what he said is. Most of it happens in small, unwatched moments."
+  },
+  "feeding": {
+    scenes:[
+      { line:"Thousands followed Jesus up a hill, mostly because of the healings, and nobody had packed dinner. Jesus asked Philip where to buy bread. John says he already knew what he would do.",
+        why:"Philip answered like an accountant: two hundred denarii, about eight months’ wages, wouldn’t buy a bite each. He wasn’t wrong. He just wasn’t answering the real question." },
+      { line:"Andrew turned up a boy with five barley loaves and two small fish. Barley was the cheap bread. A poor kid’s lunch, and the only food on the hill.",
+        why:"Andrew handed it over with a shrug: “what good is that among so many?” The boy handed it over without a speech. John doesn’t even give his name." },
+      { line:"Jesus told the disciples to seat everyone. There was plenty of grass, John notes, the kind of detail you remember if you were there. Five thousand men sat down, plus families.",
+        why:"The disciples had no idea what came next. They seated the crowd anyway. Sometimes the instruction is the whole plan you get." },
+      { line:"Jesus took the bread, gave thanks, and handed it out. Then the fish. Everyone ate as much as they wanted. John doesn’t explain how. Nobody does." },
+      { line:"When they were full, Jesus had the leftovers gathered so nothing was wasted. Twelve baskets, one per disciple, from five loaves. The math had gone the other direction.",
+        why:"Even with a miracle on the table, Jesus didn’t waste bread. Plenty isn’t a reason to be careless." },
+      { line:"The crowd decided he must be the promised Prophet, and in the next verse they try to make him king by force. He leaves. The boy, presumably, went home hungry and famous." }
+    ],
+    noticed:"Philip counted money. Andrew counted loaves. The boy gave what he had without counting, and that turned out to be the only number that mattered."
+  },
+  "lords-prayer": {
+    scenes:[
+      { line:"Luke says Jesus was praying somewhere and, when he finished, one of the disciples asked him to teach them how. Nobody is born knowing. They had to ask.",
+        why:"Jesus didn’t tell them to figure it out. He gave them actual words, short enough to memorize on the spot." },
+      { line:"In Matthew, Jesus first says what not to do: pray on street corners so people can see how religious you are. His word for those people was “hypocrites,” which means actors.",
+        why:"His alternative was a shut door and a Father who sees in secret. If nobody is watching, you find out fast whether you were praying to God or to the audience." },
+      { line:"Then the prayer itself. It starts with “Our,” so even alone you’re praying with everybody. “Hallowed” is an old word for holy. “Your kingdom come” asks for God’s way to win." },
+      { line:"“Give us this day our daily bread” asks for one day’s worth. That isn’t a lack of ambition. It’s a plan to come back tomorrow.",
+        why:"A year’s supply would mean you didn’t need to talk to God again until next year. Daily bread keeps the conversation going." },
+      { line:"“Forgive us our debts, as we also have forgiven our debtors.” Jesus added, right after the prayer, that if you don’t forgive others, don’t expect it yourself. He meant it.",
+        why:"Forgiving doesn’t make what happened okay. It means you stop carrying it. Jesus seems to think you can’t hold a grudge and God’s forgiveness in the same hand." },
+      { line:"Before the prayer, Jesus said something that makes it easier: your Father knows what you need before you ask. So the words don’t have to be clever. They have to be yours." }
+    ],
+    noticed:"The disciples asked for a lesson and got a short prayer, a shut door, and a promise that God already knows. Two thousand years later, people still say the same words. They work."
+  },
+  "children": {
+    scenes:[
+      { line:"Parents were bringing their kids to Jesus for a blessing, and the disciples were turning them away. Mark doesn’t say why. Probably they thought they were protecting his time.",
+        why:"Jesus was indignant, which is a strong word for him. He told them to let the children come and stop getting in the way." },
+      { line:"Then he said the part people remember: God’s kingdom belongs to people like these. Not the clever ones in the crowd, or the important ones. The kids.",
+        why:"The children didn’t have to earn their place. They just came when he called. Mark says he took them in his arms, which is more than a pat on the head." },
+      { line:"The hard line comes next: whoever doesn’t receive the kingdom like a little child will never enter it. He said it to the grown-ups, who were the ones with the problem." },
+      { line:"He held them, put his hands on them, and blessed them. That’s the whole scene. Four verses, and the disciples never quite live it down." }
+    ],
+    noticed:"The disciples assumed children were an interruption. Jesus made them the point. If you ever feel too small to count, this is the story to remember."
+  },
+  "creation": {
+    scenes:[
+      { line:"The Bible starts with God making everything, and the first thing he makes is light. Before that, the text says, the earth was formless and empty. Nothing to look at yet." },
+      { line:"Days two to five go fast: sky, sea, land and plants, then sun, moon and stars, then fish and birds. God tells them to fill the place up, and they do.",
+        why:"Nobody told the fish to be careful. The instruction was to fill the seas, which is hard to do from one spot." },
+      { line:"Genesis 2 tells it close up. God makes a man, then brings him every animal to see what he’ll call them. Whatever he said, that stuck. So “elephant” is Adam’s fault.",
+        why:"It’s an odd first job, naming things. But you can’t look after something properly until you know what to call it." },
+      { line:"God makes a woman too, since it wasn’t good for the man to be alone. Then God looks at everything and calls it very good. Before, it was only good." },
+      { line:"The garden was theirs to work and to keep, and they could eat from any tree in it, with one exception this story doesn’t reach. Genesis doesn’t say what they did first.",
+        why:"A garden you only eat from goes bad fast. A garden you only work in isn’t much of a gift. The job was both." },
+      { line:"On the seventh day God stopped. Not because anything was unfinished, since it wasn’t, and not because he was tired. He stopped, and he made the stopping day special.",
+        why:"People who never stop usually think the world will fall apart if they do. The Bible’s answer is that God himself stopped, and it didn’t." }
+    ],
+    noticed:"Genesis says God made it all, looked at it, and called it very good, people included. Then he rested. If the one who made everything can stop for a day, so can you."
+  },
   "jonah": {
     scenes:[
       { line:"God told Jonah to go to Nineveh and warn the people. Nineveh was the capital of the empire that had been bullying Jonah’s people for years.",
@@ -2500,6 +4464,151 @@ var OLDER = {
    story id -> { page index (0 = first page): reference }. Checked line by line against the text.
    The reader shows a small "Words from the Bible" note with the reference on these pages. */
 var BIBLE_WORDS = {
+ "ten-lepers": {
+  "0": "Luke 17:12–13",
+  "1": "Luke 17:14",
+  "2": "Luke 17:15–16",
+  "3": "Luke 17:17–18",
+  "4": "Luke 17:19"
+ },
+ "palm-sunday": {
+  "0": "Mark 11:1–3",
+  "1": "Mark 11:4–6",
+  "2": "Mark 11:7–8",
+  "3": "Mark 11:9; Matthew 21:15–16",
+  "4": "Mark 11:11"
+ },
+ "jacob-esau": {
+  "0": "Genesis 25:29–34",
+  "1": "Genesis 27:15–19, 34, 41",
+  "2": "Genesis 28:10–15",
+  "3": "Genesis 32:6–11",
+  "4": "Genesis 33:3–4",
+  "5": "Genesis 33:9–11",
+  "6": "Genesis 33:4"
+ },
+ "talents": {
+  "0": "Matthew 25:14–15",
+  "1": "Matthew 25:16–17",
+  "2": "Matthew 25:18, 25",
+  "3": "Matthew 25:22–23",
+  "4": "Matthew 25:24–28",
+  "5": "Matthew 25:21"
+ },
+ "peter-water": {
+  "0": "Matthew 14:22–24",
+  "1": "Matthew 14:26–29",
+  "2": "Matthew 14:29",
+  "3": "Matthew 14:30–31",
+  "4": "Matthew 14:32–33"
+ },
+ "hannah": {
+  "0": "1 Samuel 1:6–8",
+  "1": "1 Samuel 1:10–13",
+  "2": "1 Samuel 1:14–18",
+  "3": "1 Samuel 1:18",
+  "4": "1 Samuel 1:20, 27–28",
+  "5": "1 Samuel 2:1–2"
+ },
+ "lazarus": {
+  "0": "John 11:3–6",
+  "1": "John 11:21–23",
+  "2": "John 11:33–35",
+  "3": "John 11:39–41",
+  "4": "John 11:43–44",
+  "5": "John 11:25"
+ },
+ "sower": {
+  "0": "Mark 4:3",
+  "1": "Mark 4:4, 15",
+  "2": "Mark 4:5–6, 16–17",
+  "3": "Mark 4:7, 18–19",
+  "4": "Mark 4:8, 20",
+  "5": "Mark 4:9–10"
+ },
+ "baptism": {
+  "0": "Matthew 3:1–6",
+  "1": "Matthew 3:13–15",
+  "2": "Matthew 3:16",
+  "3": "Matthew 3:17",
+  "4": "Mark 1:12"
+ },
+ "paul-silas": {
+  "0": "Acts 16:23–25",
+  "1": "Acts 16:25",
+  "2": "Acts 16:26",
+  "3": "Acts 16:27–30",
+  "4": "Acts 16:31–34"
+ },
+ "pentecost": {
+  "0": "Acts 1:4–8",
+  "1": "Acts 2:1–4",
+  "2": "Acts 2:5–13",
+  "3": "Acts 2:14–15",
+  "4": "Acts 2:37–41",
+  "5": "Acts 2:42–47"
+ },
+ "bartimaeus": {
+  "0": "Mark 10:47",
+  "1": "Mark 10:48–49",
+  "2": "Mark 10:50",
+  "3": "Mark 10:51",
+  "4": "Mark 10:52"
+ },
+ "samuel": {
+  "0": "1 Samuel 3:3–5",
+  "2": "1 Samuel 3:9",
+  "3": "1 Samuel 3:10",
+  "4": "1 Samuel 3:19–20"
+ },
+ "abraham": {
+  "0": "Genesis 12:1–2",
+  "1": "Genesis 15:2–6",
+  "3": "Genesis 18:10–15",
+  "4": "Genesis 21:1–6"
+ },
+ "commandments": {
+  "1": "Exodus 20:2",
+  "2": "Exodus 20:3–17",
+  "3": "Exodus 20:12",
+  "4": "Exodus 20:16",
+  "5": "Exodus 20:18–20"
+ },
+ "red-sea": {
+  "1": "Exodus 14:13–14",
+  "2": "Exodus 14:15–16",
+  "3": "Exodus 14:21–22",
+  "5": "Exodus 15:20–21"
+ },
+ "builders": {
+  "1": "Matthew 7:25",
+  "2": "Matthew 7:24–27",
+  "3": "Matthew 7:12",
+  "4": "Matthew 7:28"
+ },
+ "feeding": {
+  "0": "John 6:5",
+  "1": "John 6:9",
+  "3": "John 6:11",
+  "4": "John 6:12",
+  "5": "John 6:14"
+ },
+ "lords-prayer": {
+  "1": "Matthew 6:5–6",
+  "2": "Matthew 6:9–10",
+  "3": "Matthew 6:11",
+  "4": "Matthew 6:12, 14",
+  "5": "Matthew 6:8"
+ },
+ "children": {
+  "0": "Mark 10:14",
+  "2": "Mark 10:15",
+  "3": "Mark 10:16"
+ },
+ "creation": {
+  "0": "Genesis 1:1–3",
+  "3": "Genesis 1:31"
+ },
  "jonah": {
   "7": "Jonah 3:4"
  },
@@ -2609,12 +4718,35 @@ var BIBLE_WORDS = {
    READY FOR MORE? — the hand-off to Luther's World
    Shown only in Older kids mode, at the end of a story, once per
    story per player (or until "Not now"). Plus one milestone card on
-   Me and one section in the grown-ups corner. No other links to
-   sister sites inside the app: they live on About.
+   Me and one section in the grown-ups corner. The only other links to
+   sister sites are inside the "For grown-ups" fold at the end of a
+   story (GROWN_UPS, below) and in the grown-ups corner. Kids' screens
+   never link out.
    Each story points to the place on Luther's World that continues it.
    ============================================================ */
 var LW_HOME = "https://luthersworld.com/";
 var LW_NEXT = {
+  "ten-lepers": { u:"learn/thanksgiving", t:"Thanksgiving", line:"One of ten came back to say thank you. Luther’s World looks at thanksgiving as a way of life, and why the Lord’s Supper is literally called “thanks.”" },
+  "palm-sunday": { u:"learn/hosanna", t:"Hosanna", line:"Jesus rode into Jerusalem on a donkey while the crowd shouted Hosanna. Luther’s World walks through Holy Week from here, one day at a time." },
+  "jacob-esau": { u:"learn/saying-sorry", t:"Saying Sorry", line:"Jacob bowed seven times, and Esau ran to him. Luther’s World looks at confession and forgiveness, and why saying sorry is at the center of the Christian life." },
+  "talents": { u:"learn/holy-calling", t:"Holy Calling", line:"Three servants, three bags, one “well done.” Luther’s World looks at vocation: the idea that whatever you’ve been given is a calling, not just a possession." },
+  "peter-water": { u:"learn/in-trust", t:"In Trust", line:"Peter walked on water for a few steps, and sank when he looked at the wind. Luther’s World looks at what faith is, and why it’s more like a hand than a feeling." },
+  "hannah": { u:"learn/women-of-faith", t:"Women of Faith", line:"Hannah prayed with no sound and kept a hard promise. Luther’s World looks at the women of the Bible and the church whose faith changed everything." },
+  "lazarus": { u:"learn/all-things-new", t:"All Things New", line:"Jesus said, “I am the resurrection and the life.” Luther’s World looks at what Christians hope for after death, and why it starts with Easter." },
+  "sower": { u:"learn/the-word", t:"The Word", line:"Jesus said the seed is God’s word, thrown everywhere. Luther’s World looks at what the Bible is, and what happens when it lands on good ground." },
+  "baptism": { u:"learn/water-and-word", t:"Water and Word", line:"Jesus was baptized in the Jordan, and a voice said “my Son, whom I love.” Luther’s World looks at what baptism means, and why churches do it." },
+  "paul-silas": { u:"learn/called-and-sent", t:"Called and Sent", line:"Paul and Silas were in jail for telling people about Jesus, and sang anyway. Luther’s World looks at what it means to be sent, and what it can cost." },
+  "pentecost": { u:"learn/pentecost", t:"Pentecost", line:"Wind, fire, and a room full of people who stopped hiding. Luther’s World looks at the Holy Spirit, and what Pentecost means for the church today." },
+  "bartimaeus": { u:"learn/in-trust", t:"In Trust", line:"Jesus said Bartimaeus’ faith had healed him. Luther’s World looks at what faith is: trusting someone enough to shout, run, and follow." },
+  "samuel": { u:"learn/kings-and-prophets", t:"Kings and Prophets", line:"Samuel grew up to be the prophet who chose Israel’s first kings. Luther’s World picks up there: the kings, and the prophets who told them the truth." },
+  "abraham": { u:"learn/a-promise", t:"A Promise", line:"God promised Abraham a family as big as the stars. Luther’s World follows that promise through the whole Bible, all the way to Jesus." },
+  "commandments": { u:"learn/ten-words", t:"Ten Words", line:"Ten rules, given by the God who rescued his people. Luther’s World goes through them one at a time, the way Martin Luther explained them to children." },
+  "red-sea": { u:"learn/rescued-and-led", t:"Rescued and Led", line:"God opened a path through the sea and led his people out. Luther’s World follows what came next: the desert, the mountain, and a people learning to trust." },
+  "builders": { u:"learn/the-neighbor", t:"The Neighbor", line:"Jesus said the wise builder hears his words and does them. Luther’s World looks at what doing them looks like with the people around you." },
+  "feeding": { u:"learn/daily-bread", t:"Daily Bread", line:"Jesus fed a crowd with one boy’s lunch. Luther’s World looks at the line in the Lord’s Prayer about daily bread, and everything “bread” includes." },
+  "lords-prayer": { u:"learn/teach-us-to-pray", t:"Teach Us to Pray", line:"Jesus gave his friends a short prayer to start with. Luther’s World walks through it one line at a time, the way Martin Luther taught it." },
+  "children": { u:"learn/the-neighbor", t:"The Neighbor", line:"Jesus made room for the people others pushed aside. Luther’s World asks who our neighbor is, and what loving them looks like." },
+  "creation":       { u:"learn/in-the-beginning", t:"In the Beginning", line:"The Bible’s first page says God made everything and called it good. Luther’s World looks at what that means for how we treat the world, and each other." },
   "jonah":          { u:"worlds/scripture", t:"Bible Stories", line:"Jonah tried to outrun God and found out God doesn’t give up on people. Luther’s World puts Jonah beside Noah, Joseph, David and Daniel, with more to dig into." },
   "noah":           { u:"worlds/scripture", t:"Bible Stories", line:"Noah trusted God before he could see how it would end. Luther’s World has Noah and five more big Bible stories, with a timeline to see where each one fits." },
   "joseph-1":       { u:"worlds/scripture", t:"Bible Stories", line:"Joseph’s story is long, and it gets better the more you know. Luther’s World looks at it beside other big Bible stories, with a timeline and games." },
@@ -2635,6 +4767,182 @@ var LW_NEXT = {
   "storm":          { u:"learn/teach-us-to-pray", t:"Teach Us to Pray", line:"In the storm, the friends cried out to Jesus. Luther’s World has a whole set of lessons on prayer, one line of the Lord’s Prayer at a time." },
   "mustard-seed":   { u:"learn/kingdom-and-will", t:"Thy Kingdom Come", line:"Jesus said God’s kingdom starts small, like a seed. Luther’s World looks at what we mean when we pray “Thy kingdom come.”" }
 };
+/* ============================================================
+   GROWN_UPS — "New to this story?" for parents who don't know the
+   Bible well. Shown only inside the "For grown-ups" fold at the end
+   of a story. Plain words, no sermon. Three doors, one home each:
+     Free Scripture  = the whole story, the actual text (S.freescripture)
+     Luther's World  = what it teaches (LW_NEXT, ages 10+)
+     Digital Lutheran Church = for the grown-up: a question, a prayer, a season
+   what: what the Bible actually says, in 2–4 sentences, with where it is.
+   ask:  a question kids ask, and a short honest answer a parent can give.
+   dlc:  the one Digital Lutheran Church page that fits this story.
+   ============================================================ */
+var DLC_HOME = "https://www.digitallutheranchurch.com/";
+var DLC_TONIGHT = { t:"A bedtime prayer with kids", u:"pray/for/bedtime-with-kids" };
+var GROWN_UPS = {
+  "ten-lepers": {
+    what:"Luke 17:11–19, only in Luke. On the border of Samaria and Galilee, ten men with leprosy call to Jesus from a distance, as the law required (Leviticus 13:45–46). He sends them to the priests, who could declare a person clean (Leviticus 14); they are healed on the way. One, a Samaritan, returns praising God and thanking Jesus. Jesus asks where the other nine are and tells the Samaritan, “Your faith has made you well” (sozo, “saved” or “made whole”), a stronger word than the “cleansed” used for all ten.",
+    ask:{ q:"Were the other nine bad?", a:"No; they did exactly what Jesus told them. You can say: they were so happy to go home that they forgot the one who sent them. Jesus noticed, and it mattered to him. Thank you isn’t a rule you can break; it’s what turns a good thing into a gift." },
+    dlc:{ t:"Giving thanks", u:"pray/for/before-meals" } },
+  "palm-sunday": {
+    what:"Mark 11:1–11, Luke 19:28–40, Matthew 21:1–17, John 12:12–19. Jesus sends two disciples for an unridden colt; the owners release it at “the Lord needs it.” He rides into Jerusalem on it, fulfilling Zechariah 9:9; the crowd spreads cloaks and branches (John names palms) and shouts Hosanna from Psalm 118. Luke adds the Pharisees’ complaint and “the stones would cry out”; Matthew adds children praising in the temple. The week continues through the cleansing of the temple, the Last Supper, the arrest, the crucifixion and the resurrection; our Easter Story picks it up.",
+    ask:{ q:"Why did the same people turn against him by Friday?", a:"Crowds change, and the people shouting for a king who’d fight Rome got a king who wouldn’t. You can say: cheering Jesus was easy on Sunday; staying with him on Friday was hard, and almost nobody did. The Bible tells it honestly so we know he loves us anyway, even the Friday version of us." },
+    dlc:{ t:"Lent at home", u:"lent/at-home" } },
+  "jacob-esau": {
+    what:"Genesis 25:19–34 (the twins; the birthright for stew), 27 (Rebekah and Jacob deceive blind Isaac; Esau vows to kill Jacob), 28:10–22 (Jacob’s dream at Bethel), 29–31 (twenty years with Laban), 32 (Jacob’s fear, gifts and prayer; wrestling with God at the Jabbok; renamed Israel), and 33:1–17 (Esau runs to him; they weep; Esau accepts the gifts; they part in peace). Our story follows the stew, the trick, the flight, the return and the hug, and leaves the wrestling and the name change to this note.",
+    ask:{ q:"Why did God pick the cheater?", a:"The Bible doesn’t hide that Jacob was a schemer, and it doesn’t explain why God chose him before he was born. You can say: God chooses people before they’ve earned it, and then spends years changing them. Jacob at the end, bowing and praying “I am not worthy,” is a different man than Jacob with the goat skins. That’s the point of the twenty years." },
+    dlc:{ t:"When there’s conflict in the family", u:"for/conflict" } },
+  "talents": {
+    what:"Matthew 25:14–30, in Jesus’ last week, between the parable of the ten bridesmaids and the sheep and goats; Luke 19 has a similar parable of the minas. A master entrusts five, two and one talents (a talent was roughly twenty years’ wages) to three servants “each according to his ability.” The first two double theirs and hear identical praise; the third buries his out of fear, calls the master hard, and is called wicked and lazy. His talent goes to the first servant, and 25:30 adds that he is thrown “into the outer darkness, where there will be weeping and gnashing of teeth,” a line we leave out of the kids’ telling.",
+    ask:{ q:"Why was the master so mean to the last servant?", a:"It feels harsh, and Jesus meant it to land. You can say: the servant wasn’t punished for having one bag, or even for losing it; he was punished for refusing to trust the master at all. Jesus is warning us that being afraid to use what God gave us is not the safe choice it looks like. And the other two servants show what God is really like: “well done,” twice, with no counting. If your child worries they’re the scared servant, tell them: being scared isn’t the problem, hiding is. You can dig the bag back up any day and try." },
+    dlc:{ t:"Does God have a plan for me?", u:"questions/does-god-have-a-plan-for-me" } },
+  "peter-water": {
+    what:"Matthew 14:22–33; Mark 6:45–52 and John 6:16–21 tell the same night without Peter’s walk. After feeding the five thousand, Jesus sends the disciples across the lake and prays alone. Before dawn he walks to them on the water; they take him for a ghost; he says, “Take courage, it is I, do not be afraid.” Peter asks to come, walks, sees the wind, sinks, cries “Lord, save me,” and is caught at once: “You of little faith, why did you doubt?” The wind stops when they board, and the disciples worship him as the Son of God.",
+    ask:{ q:"Was Peter bad for sinking?", a:"Jesus called it “little faith,” not no faith, and he caught him first and asked second. You can say: Peter was the only one who got out of the boat. Sinking wasn’t failing; it was what happened when he looked at the scary thing instead of at Jesus. And the hand was there before he finished shouting." },
+    dlc:{ t:"When you have doubts", u:"for/doubt" } },
+  "hannah": {
+    what:"1 Samuel 1:1–2:11. Hannah, childless and provoked by her husband’s other wife, prays silently at Shiloh and vows to give a son to God. Eli the priest mistakes her for drunk, then blesses her. She conceives and bears Samuel, and when he is weaned brings him to Eli as promised, visiting yearly with a robe she makes (2:19). Her song (2:1–10) is echoed by Mary’s Magnificat in Luke 1. Samuel becomes Israel’s prophet; his own story is in Samuel Hears His Name.",
+    ask:{ q:"Why did Hannah give her baby away?", a:"She didn’t give him away; she gave him to God, to be raised at God’s house, and she visited every year. You can say: Hannah believed Samuel was God’s gift, and she had promised. Keeping a hard promise was how she said thank you. It’s okay to say that part makes you sad; it probably made Hannah sad too. If your child is adopted, in foster care, or lives apart from a parent, this story can stir big feelings. Hannah’s yearly visits and the little coat she sewed each time show that Samuel was never unloved, and that’s worth saying plainly." },
+    dlc:{ t:"Praying for your children", u:"pray/for/my-children" } },
+  "lazarus": {
+    what:"John 11:1–44. Lazarus, brother of Martha and Mary of Bethany, falls ill; Jesus delays two days and arrives after the burial. Martha confronts him (“if you had been here”) and confesses faith; Jesus says, “I am the resurrection and the life.” Mary weeps, Jesus weeps (11:35), and at the tomb he has the stone removed, prays, and calls Lazarus out alive. Verses 45–57: the raising convinces many and leads the authorities to plan Jesus’ death. Our story stops at 11:44.",
+    ask:{ q:"Why didn’t Jesus bring back the person we lost?", a:"Lazarus was raised once, as a sign of what Jesus can do, and he would still die someday, years later. You can say: Jesus doesn’t promise to undo every death now. He promises something bigger and later, that death isn’t the end for people who belong to him. And right now, he does what he did at Bethany: he cries with us. If your child is grieving, let them see you cry too. The story gives permission." },
+    dlc:{ t:"When you’re grieving", u:"for/grief" } },
+  "sower": {
+    what:"Mark 4:1–20; also Matthew 13:1–23 and Luke 8:4–15. Jesus teaches from a boat: a sower scatters seed on a path (birds eat it), rocky ground (sprouts, withers), thorns (choked) and good soil (thirty, sixty, a hundredfold). He ends, “Whoever has ears to hear, let them hear.” Privately he explains: the seed is the word; the soils are hearers, from those who lose it at once to those who hold it and bear fruit. The “become the ground” choices are ours.",
+    ask:{ q:"Am I bad soil?", a:"Jesus didn’t sort his listeners into soils and leave them there; he explained the story so they could change. You can say: everybody is every soil on different days. The question isn’t which one you are forever, it’s what you can do today so the seed has a chance: less rushing, fewer worries, more listening." },
+    dlc:{ t:"Is the Bible reliable?", u:"questions/is-the-bible-reliable" } },
+  "baptism": {
+    what:"Matthew 3:13–17, Mark 1:9–11, Luke 3:21–22 (John 1:29–34 has John’s account). John the Baptist, Jesus’ cousin, preaches repentance and baptizes crowds in the Jordan. Jesus asks to be baptized; John objects; Jesus says it is right “to fulfill all righteousness.” As he comes up, the heavens open, the Spirit descends like a dove, and a voice says, “This is my beloved Son, in whom I am well pleased.” Matthew 3:7–12, John’s sharp words to the Pharisees and Sadducees, is left out of our story. The event is remembered on the first Sunday after Epiphany in many churches.",
+    ask:{ q:"Why was Jesus baptized if he never did anything wrong?", a:"Jesus said it was the right thing to do, without explaining much. You can say: he went into the water to stand with everyone else, not above them. From the start, he chose to be with people where they were. And God answered by saying out loud what was true: this is my Son." },
+    dlc:{ t:"About baptism", u:"about/baptism" } },
+  "paul-silas": {
+    what:"Acts 16:16–40. In Philippi, Paul casts a spirit out of a fortune-telling slave girl; her owners have Paul and Silas beaten and jailed without trial. At midnight they pray and sing; an earthquake opens the doors and loosens the chains, but no one escapes. The jailer, assuming the worst, draws his sword to kill himself; Paul calls out that all are present. The jailer asks how to be saved, hears “Believe in the Lord Jesus,” washes their wounds, and is baptized with his household the same night. In the morning Paul insists the magistrates apologize for beating Roman citizens. Our story ends at the meal.",
+    ask:{ q:"Why was the jailer so frightened?", a:"He thought his prisoners had escaped, and he would be blamed. In that moment he wanted to harm himself, and Paul shouted, “Don’t harm yourself! We’re all here.” You can say: he felt like everything was over, and it wasn’t. The people he had locked up stayed with him, and by morning his whole family was celebrating. If your child asks more, or ever says they feel that way themselves, take it seriously, stay with them, and get help; in the U.S. you can call or text 988 any time." },
+    dlc:{ t:"When you’re afraid", u:"for/fear" } },
+  "pentecost": {
+    what:"Acts 2 (with Jesus’ promise in Acts 1:8). Fifty days after Easter, on the Jewish festival of Pentecost, the Spirit comes on about 120 believers with a sound like wind and tongues like fire; they speak in other languages, and pilgrims from fifteen regions hear them. Some mock. Peter preaches (2:14–36): Jesus of Nazareth, crucified, raised by God, now Lord and Messiah. The crowd asks what to do; Peter says repent and be baptized; about three thousand are. Verses 42–47 describe the first church sharing everything. Many churches call this the church’s birthday.",
+    ask:{ q:"What is the Holy Spirit?", a:"Christians say the Holy Spirit is God, present with us now, the way Jesus was present with his friends then. You can say: the Spirit is how God is close to you today, giving courage and kindness you didn’t have on your own. Peter is the proof: same man, no longer hiding." },
+    dlc:{ t:"What is the Trinity?", u:"questions/what-is-the-trinity" } },
+  "bartimaeus": {
+    what:"Mark 10:46–52; Matthew 20 and Luke 18 tell it too (Matthew has two blind men). Leaving Jericho on the way to Jerusalem for the last time, Jesus passes a blind beggar, Bartimaeus, who shouts “Jesus, Son of David, have mercy on me.” The crowd rebukes him; he shouts louder. Jesus stops, has him called, and asks what he wants. “Rabboni, let me see again.” Jesus says, “Go, your faith has healed you.” He sees at once and follows Jesus on the road.",
+    ask:{ q:"Why doesn’t Jesus heal me, or my friend?", a:"This is one of the hardest questions there is, and it deserves a real answer, not a quick one. You can say: the Bible doesn’t promise everyone gets healed in this life, and it never says people who aren’t healed have less faith. What Jesus praised in Bartimaeus was that he shouted, came, and followed. Everyone can do that. And Jesus stops for everyone who does. For a child with a disability: Jesus asked Bartimaeus what he wanted instead of deciding for him. Being treated as a whole person who gets to speak for yourself is in this story too, and it’s for everyone." },
+    dlc:{ t:"When someone is ill", u:"for/illness" } },
+  "samuel": {
+    what:"1 Samuel 3. Samuel, dedicated to God as a child by his mother Hannah (chapter 1), serves at the sanctuary at Shiloh under the aged priest Eli. God calls him by name three times at night; each time he runs to Eli. Eli realizes it is the Lord and tells him to answer, “Speak, Lord, for your servant is listening.” God’s message (verses 11–18) is a judgment on Eli’s house because of his corrupt sons; Samuel is afraid to repeat it, Eli insists, and accepts it. Verses 19–21: Samuel grows up as a recognized prophet. Our story stops at verse 10 and skips to 19.",
+    ask:{ q:"Does God still talk to kids?", a:"Yes, though rarely out loud. You can say: God speaks through the Bible, through people who love you, and through a quiet sense that something is right. Samuel needed Eli to help him recognize it. Most of us do. One rule worth saying out loud: God never asks a child to keep a secret from their parents or to do something unkind. If a voice or a person says that, it isn’t God, and they should tell you." },
+    dlc:{ t:"A bedtime prayer with kids", u:"pray/for/bedtime-with-kids" } },
+  "abraham": {
+    what:"Genesis 12:1–9 (the call), 15:1–6 (the stars), 18:1–15 (Sarah laughs) and 21:1–7 (Isaac is born). God calls Abram at seventy-five to leave Haran for an unnamed land, promising to make him a great nation and bless all peoples through him. Childless years later, God tells him to count the stars; Abram believes, and “it was credited to him as righteousness,” a line the New Testament quotes often. God renames him Abraham and Sarai Sarah. Sarah laughs at the announcement of a son at ninety; Isaac (“he laughs”) is born a year later. We leave out Lot, Hagar and Ishmael (chapters 13, 16, 21) and the binding of Isaac (22).",
+    ask:{ q:"Why did God make them wait so long?", a:"The Bible doesn’t explain it. You can say: by the time Isaac came, nobody could say Abraham and Sarah did it themselves. The wait made the promise obviously God’s. And it’s okay to say waiting is hard; Sarah thought so too, and God still kept his word." },
+    dlc:{ t:"Does God have a plan for me?", u:"questions/does-god-have-a-plan-for-me" } },
+  "commandments": {
+    what:"Exodus 19:16–20:21, with the list in 20:1–17 (Deuteronomy 5 repeats it). At Mount Sinai, three months after the exodus, God descends in cloud, fire and a trumpet blast and speaks the ten commandments: no other gods, no idols, no misuse of his name, keep the Sabbath; honor parents, no murder, no adultery, no stealing, no false witness, no coveting. The people are terrified and ask Moses to speak for them. Churches number the ten slightly differently (Catholics and Lutherans combine the first two and split the last); the words are the same. The two “trying it at home” scenes are ours.",
+    ask:{ q:"Does God get angry if I break a rule?", a:"Honestly, the Bible says God cares a lot when we do wrong, because wrong hurts people, and God loves them. But God gave the rules after rescuing the people, not as a test to pass first. You can say: when we break one, God isn’t waiting to punish us; God wants us to say sorry and come back, not hide. That’s what the whole rest of the Bible is about." },
+    dlc:{ t:"Does God forgive everything?", u:"questions/does-god-forgive-everything" } },
+  "red-sea": {
+    what:"Exodus 14, with Miriam’s song from 15:20–21. After the plagues, Pharaoh releases the Israelites, then pursues them with chariots. Trapped at the sea, the people panic; Moses tells them to stand firm; God tells Moses to move them forward and stretch out his staff. An east wind divides the sea overnight, Israel crosses on dry ground, and when the Egyptians follow, the water returns and the army drowns (14:28). Our story stays on the far shore and says only that the army could not follow; the drowning is here, for you to raise if your child asks.",
+    ask:{ q:"Did the soldiers all die?", a:"Yes, the Bible says so plainly. You can say: the army came to drag the people back into slavery, and God stopped them for good. It’s okay to feel sad about the soldiers too; the Bible later says God takes no pleasure in anyone’s death (Ezekiel 33:11). Being safe and being sad can happen at the same time." },
+    dlc:{ t:"When you’re afraid", u:"for/fear" } },
+  "builders": {
+    what:"Matthew 7:24–27, the closing lines of the Sermon on the Mount; Luke 6:46–49 has it too. Jesus compares everyone who hears his words and does them to a wise man who built on rock, and everyone who hears and doesn’t to a foolish man who built on sand. The same rain, floods and wind hit both; only the sand house falls, “and great was its collapse.” Matthew ends: the crowds were amazed, because he taught with authority. The playground scene in our story is ours, using Matthew 7:12 (“treat others as you want to be treated”) from the same sermon.",
+    ask:{ q:"Was the sand builder bad?", a:"Jesus doesn’t call him bad, just foolish: he skipped the slow part. You can say: both builders probably meant well. The difference was whether they did the hard, invisible work before the storm. That’s true for us too." },
+    dlc:{ t:"How Jesus said to live", u:"way/" } },
+  "feeding": {
+    what:"John 6:1–14; the same event is in Matthew 14, Mark 6 and Luke 9, the only miracle in all four Gospels. A crowd of about five thousand men, plus women and children, follows Jesus; Philip says two hundred denarii (months of wages) wouldn’t buy enough; Andrew finds a boy with five barley loaves and two fish. Jesus seats everyone, gives thanks, and the food goes around with twelve baskets left. The crowd calls him the Prophet and (6:15) tries to make him king, so he withdraws. Only John mentions the boy.",
+    ask:{ q:"Did the bread really multiply, or did everyone just share?", a:"The “everyone shared” idea is a modern guess; the Gospels tell it as a miracle, plainly. You can say: the Bible says Jesus did it, and doesn’t say how. Both the boy’s sharing and Jesus’ power are in the story, and you don’t have to pick one." },
+    dlc:{ t:"Grace before meals", u:"pray/for/before-meals" } },
+  "lords-prayer": {
+    what:"Matthew 6:5–15, in the middle of the Sermon on the Mount; Luke 11:1–4 has a shorter version and adds that the disciples asked, “Lord, teach us to pray.” Jesus says not to pray to be seen or to babble on, then gives the prayer: Our Father in heaven, hallowed be your name; your kingdom come, your will be done; give us this day our daily bread; forgive us as we forgive; lead us not into temptation, deliver us from evil. The closing line many churches add (“For yours is the kingdom…”) isn’t in the oldest copies of Matthew. Our story stops at the forgiveness line and the “your Father knows” promise.",
+    ask:{ q:"Why do we say the same words every time?", a:"Because Jesus gave them, and because they cover everything: who God is, what we need, what we’ve done, what we’re afraid of. You can say: the words are a path. Sometimes you walk it without thinking, and that’s okay; it still gets you there." },
+    dlc:{ t:"Prayer, when it’s hard", u:"for/prayer" } },
+  "children": {
+    what:"Mark 10:13–16, also in Matthew 19 and Luke 18. People bring their children to Jesus to be touched and blessed; the disciples rebuke them. Jesus is indignant and says, “Let the little children come to me, and do not hinder them, for the kingdom of God belongs to such as these.” He adds that whoever doesn’t receive the kingdom like a little child will never enter it, then takes the children in his arms and blesses them.",
+    ask:{ q:"Why did Jesus’ friends say no?", a:"The Bible doesn’t say. Most likely they thought they were protecting Jesus’ time. The point of the story is that Jesus didn’t want protecting from children. You can say: grown-ups get it wrong sometimes, and Jesus set them straight." },
+    dlc:{ t:"Bringing children to church", u:"learn/what-to-expect#children" } },
+  "creation": {
+    what:"Genesis 1–2, the first two chapters of the Bible. Chapter 1 tells creation in six days: light; sky; land, sea and plants; sun, moon and stars; fish and birds; animals and people. After each day God sees that it is good, and after the sixth, “very good.” On the seventh day God rests. Chapter 2 tells the same beginning close up: a garden, a man who names the animals, a woman made so he won’t be alone. Our story stops there, before the snake in chapter 3.",
+    ask:{ q:"Did it really take six days?", a:"Christians read this differently and have for a long time. You can say: the Bible is telling us who made the world and that it was made on purpose and made good. It isn’t a science book, and it doesn’t have to be one to be true about that." },
+    dlc:{ t:"Does faith conflict with science?", u:"questions/does-faith-conflict-with-science" } },
+  "jonah": {
+    what:"Jonah is a short Old Testament book, four chapters. God sends Jonah to warn Nineveh, the capital of Israel’s enemies. Jonah sails the other way, is thrown overboard in a storm, swallowed by a great fish, and three days later goes to Nineveh after all. The city says sorry, and the book ends with Jonah sulking while God asks why he can’t be glad about mercy.",
+    ask:{ q:"Did a fish really swallow a man?", a:"The Bible tells it as something God did, not something fish do. You can say: the story says God sent the fish, and the point is that Jonah couldn’t run far enough to get away from God’s love." },
+    dlc:{ t:"Does God forgive everything?", u:"questions/does-god-forgive-everything" } },
+  "good-samaritan": {
+    what:"A story Jesus told in Luke 10, when a lawyer asked, “Who is my neighbor?” A man is robbed and left on the road. A priest and a Levite (a temple helper) walk past. A Samaritan, from a people Jesus’ listeners looked down on, stops, bandages him and pays for his care. Jesus ends by asking which one was a neighbor, and says, “Go and do likewise.”",
+    ask:{ q:"Why didn’t the priest help?", a:"The story doesn’t say. Jesus leaves it open so we ask ourselves the same question: what stops us from stopping?" },
+    dlc:{ t:"How Jesus said to live", u:"way/" } },
+  "lost-sheep": {
+    what:"Luke 15 has three stories about lost things: a sheep, a coin and a son. Jesus told them because religious leaders were grumbling that he ate with “sinners.” The shepherd leaves ninety-nine sheep to find one, carries it home and throws a party. Jesus says heaven is like that over one person who comes back.",
+    ask:{ q:"Why would he leave the other ninety-nine?", a:"Because the one that’s lost needs him most right now; the others are safe. Jesus is saying nobody is too small to go looking for." },
+    dlc:{ t:"Does God forgive everything?", u:"questions/does-god-forgive-everything" } },
+  "prodigal-son": {
+    what:"The third of the lost-and-found stories in Luke 15. A younger son demands his inheritance early, wastes it, and comes home hoping to be a servant. The father runs to meet him and throws a feast. The older brother refuses to come in, and the father goes out to him too. The story ends there, without saying whether the older brother went in.",
+    ask:{ q:"Did the dad get mad?", a:"No, and that’s the surprise of the story. Jesus is describing what God is like when someone comes home." },
+    dlc:{ t:"Does God forgive everything?", u:"questions/does-god-forgive-everything" } },
+  "david": {
+    what:"1 Samuel 16–17. Samuel anoints David, the youngest of eight brothers and a shepherd, as the future king. Soon after, the Philistine champion Goliath taunts Israel’s army for forty days. David, too small for armor, brings him down with a sling and one stone, saying the battle belongs to the Lord. He becomes Israel’s greatest king, and Jesus is born into his family line.",
+    ask:{ q:"Is it okay that David killed him?", a:"It’s an honest question. The story is set in a war, and David is defending his people. What the Bible praises isn’t the fight but David’s trust: he went because he believed God was with him." },
+    dlc:{ t:"When you’re afraid", u:"for/fear" } },
+  "christmas": {
+    what:"Luke 1–2 tell it from Mary’s side: an angel’s visit, the trip to Bethlehem, the manger, the shepherds. Matthew 1–2 add Joseph’s dream, the wise men who follow a star, and King Herod’s plan to kill the child, so the family flees to Egypt. The Bible tells the two parts separately; together they make the Christmas story most families know.",
+    ask:{ q:"Was Jesus born on December 25?", a:"The Bible doesn’t give a date. Christians chose December 25 centuries later. What matters in the story is who was born, not which day." },
+    dlc:{ t:"Advent at home", u:"advent/at-home" } },
+  "esther": {
+    what:"The book of Esther, ten chapters. A Jewish orphan raised by her cousin Mordecai becomes queen of Persia. When the king’s adviser Haman plots to kill all the Jews, Mordecai tells Esther she may have become queen “for such a time as this.” She risks death by going to the king uninvited, exposes Haman, and her people are saved. Jewish families still celebrate it at Purim. Esther is the one book of the Bible that never mentions God by name.",
+    ask:{ q:"Why doesn’t God do anything in this story?", a:"God is never named, and that seems to be on purpose. The book lets us notice God working through brave people and good timing, which is often how it looks in real life." },
+    dlc:{ t:"Does God have a plan for me?", u:"questions/does-god-have-a-plan-for-me" } },
+  "ruth": {
+    what:"The book of Ruth, four chapters, set in the time of the judges. Naomi loses her husband and both sons in Moab. One daughter-in-law, Ruth, a Moabite, refuses to leave her: “Where you go, I will go.” Back in Bethlehem, Ruth gathers leftover grain in the field of Boaz, who protects and later marries her. Their great-grandson is King David, and Ruth is named in Jesus’ family tree in Matthew 1.",
+    ask:{ q:"Why did Ruth stay?", a:"She chose Naomi, and Naomi’s God, when leaving would have been easier. The Bible holds her up as what loyal love looks like." },
+    dlc:{ t:"When you’re grieving", u:"for/grief" } },
+  "easter": {
+    what:"The last week of Jesus’ life is in all four Gospels; our story follows John 12–21 and Luke 22–24. Jesus rides into Jerusalem on a donkey, shares a last supper with his friends, is arrested, denied by Peter, and crucified. On the third day the tomb is empty. He appears to Mary Magdalene and the disciples, and later cooks breakfast on the beach and forgives Peter three times. Christians call this the center of the whole Bible.",
+    ask:{ q:"Why did Jesus have to die?", a:"The simplest honest answer: to show how far God’s love goes, and to open the way back to God. Grown-ups have asked this for two thousand years; it’s fine to say so and keep talking." },
+    dlc:{ t:"Why did Jesus have to die?", u:"questions/why-did-jesus-have-to-die" } },
+  "storm": {
+    what:"Mark 4:35–41, also in Matthew 8 and Luke 8. After a day of teaching, Jesus falls asleep in the boat while a storm nearly swamps it. The disciples wake him: “Don’t you care that we’re drowning?” He speaks to the wind, “Peace, be still,” and it stops. Then he asks why they were afraid, and they are more awed than before: “Who is this, that even the wind and sea obey him?”",
+    ask:{ q:"Why was Jesus asleep?", a:"He was tired, like anyone. The story lets us see he was fully human and, in the next breath, that the sea listens to him." },
+    dlc:{ t:"When you’re afraid", u:"for/fear" } },
+  "noah": {
+    what:"Genesis 6–9. The world has filled with violence, and God tells Noah to build an ark for his family and the animals. Rain falls for forty days, and the ark floats for months. Noah sends out a raven and a dove; the dove comes back with an olive leaf, and the family steps out onto dry ground. God promises never to flood the earth again and sets the rainbow as the sign. Our story stays inside the ark and never shows anyone in the water.",
+    ask:{ q:"Did everyone else drown?", a:"The Bible says yes, and it’s the hard part of the story. You can say the story is about God starting over with a family who trusted him, and that the rainbow is God’s promise never to do it again. It’s okay to feel sad about the people outside the ark; the Bible says God was grieved too (Genesis 6:6)." },
+    dlc:{ t:"Is the Bible reliable?", u:"questions/is-the-bible-reliable" } },
+  "mustard-seed": {
+    what:"Two tiny stories Jesus told, in Matthew 13 and Mark 4. God’s kingdom is like a mustard seed, the smallest seed a farmer plants, that grows into a plant big enough for birds to nest in. In Mark, Jesus adds that the seed grows while the farmer sleeps and he doesn’t know how. It’s one of the shortest things Jesus said and one of the most hopeful.",
+    ask:{ q:"What is the kingdom of God?", a:"Wherever God’s way is happening: kindness, forgiveness, people being made whole. Jesus says it starts small and grows on its own." },
+    dlc:{ t:"New to faith? Start here", u:"learn/new-to-faith" } },
+  "daniel": {
+    what:"Daniel 6. Daniel, a Jewish exile, has become a top official in Persia. Jealous rivals trick King Darius into a law that no one may pray to anyone but the king for thirty days. Daniel keeps praying at his open window, three times a day, as always. The king, trapped by his own law, has him thrown to the lions and then spends the night unable to eat. At dawn Daniel is unharmed: “My God sent his angel and shut the lions’ mouths.” Our story leaves out what happened to the accusers (Daniel 6:24).",
+    ask:{ q:"Why didn’t Daniel just pray in secret?", a:"He could have. He chose to keep doing openly what he’d always done, because hiding it would have meant the law mattered more than God." },
+    dlc:{ t:"Prayer, when it’s hard", u:"for/prayer" } },
+  "zacchaeus": {
+    what:"Luke 19:1–10. Zacchaeus is a chief tax collector in Jericho, rich from overcharging his neighbors, and short enough that he climbs a sycamore tree to see Jesus pass. Jesus stops, calls him by name and invites himself to dinner. The crowd grumbles. Zacchaeus stands up and gives half his wealth to the poor and pays back four times what he cheated. Jesus says, “Today salvation has come to this house.”",
+    ask:{ q:"Why did Jesus pick the bad guy?", a:"Jesus says why: “The Son of Man came to seek and save the lost.” Being chosen first is what changed Zacchaeus." },
+    dlc:{ t:"What do I do with shame?", u:"questions/what-do-i-do-with-shame" } },
+  "four-friends": {
+    what:"Mark 2:1–12, also in Matthew 9 and Luke 5. A house in Capernaum is so packed that four friends carrying a paralyzed man on a mat can’t get in, so they dig through the roof and lower him down. Jesus sees their faith and first says, “Your sins are forgiven,” which upsets the religious teachers, and then tells the man to get up and walk. He does, and everyone is amazed.",
+    ask:{ q:"Why did Jesus forgive him before healing him?", a:"Jesus was showing that the deepest healing is being right with God, and that he had the authority to give it. The walking proved the words." },
+    dlc:{ t:"When someone is ill", u:"for/illness" } },
+  "moses": {
+    what:"Exodus 3–4. Moses, who fled Egypt years earlier, is tending sheep in the desert when a bush burns without burning up. God speaks from it, gives his name, “I AM,” and sends Moses to free the Israelites from slavery. Moses objects five times, including that he is “slow of speech and tongue.” God answers each objection and sends his brother Aaron to speak with him. Exodus 7 onward tells what happened next.",
+    ask:{ q:"Why didn’t Moses want to go?", a:"He was afraid, and he didn’t think he could speak well. God didn’t fix that; God promised to go with him. That’s the heart of the story." },
+    dlc:{ t:"Does God have a plan for me?", u:"questions/does-god-have-a-plan-for-me" } },
+  "elijah": {
+    what:"1 Kings 19. After his great victory on Mount Carmel (chapter 18), Elijah runs from Queen Jezebel’s death threat, sits under a broom tree and tells God he has had enough. An angel brings bread and water and lets him sleep, twice. He walks forty days to Mount Horeb. There God is not in the wind, the earthquake or the fire, but in “a still, small voice,” and gives him work to do and a helper, Elisha. Our story handles 19:4 gently; the grown-ups notes say how.",
+    ask:{ q:"Was Elijah sad?", a:"Yes, very. The Bible doesn’t hide it, and God’s first answer was food and rest, not a lecture. That’s a good thing for kids to hear." },
+    dlc:{ t:"Evening prayer, for rest", u:"pray/vespers" } },
+  "joseph-1": {
+    what:"Genesis 37–41. Jacob favors Joseph and gives him a special robe; his ten older brothers sell him to traders and tell their father he’s dead. In Egypt Joseph is a slave, then a prisoner on a false charge, and then, by explaining Pharaoh’s dreams about seven good years and seven of famine, second-in-command of the whole country. Part 2 picks up when the famine brings his brothers to Egypt.",
+    ask:{ q:"Why were his brothers so mean?", a:"Jealousy. Their father loved Joseph more, and Joseph told them about dreams where they bowed to him. The Bible doesn’t excuse it, and it doesn’t end there." },
+    dlc:{ t:"When there’s conflict in the family", u:"for/conflict" } },
+  "joseph-2": {
+    what:"Genesis 42–50. The famine drives Joseph’s brothers to Egypt to buy grain, and they don’t recognize him. Joseph tests them, keeps Simeon, and demands they bring Benjamin. When Judah offers to take Benjamin’s place, Joseph breaks down and tells them who he is: “You meant it for evil, but God meant it for good.” The whole family moves to Egypt, which sets up the story of Moses four hundred years later.",
+    ask:{ q:"Why did Joseph trick them first?", a:"He seems to have wanted to know whether they had changed. When Judah offered himself for Benjamin, Joseph had his answer." },
+    dlc:{ t:"Does God forgive everything?", u:"questions/does-god-forgive-everything" } }
+};
+
 var FP_HANDOFF = {
   key: "fp_handoff",
   all: function () { try { return JSON.parse(localStorage.getItem(this.key) || "{}"); } catch (e) { return {}; } },

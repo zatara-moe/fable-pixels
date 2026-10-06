@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<title>Pixel painter: colour-by-number Bible pictures | FablePixels</title>
+<title>Pixel painter: colour-by-number Bible pictures | Fable Pixels</title>
 <meta name="description" content="Free colour-by-number pixel pictures for kids: Noah's ark, the rainbow, the lost sheep and more. A new picture every day. No timer, no sign-up, nothing leaves your device.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://fablepixels.com/pixels.html">
-<meta property="og:site_name" content="FablePixels">
+<meta property="og:site_name" content="Fable Pixels">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fablepixels.com/pixels.html">
-<meta property="og:title" content="Pixel painter | FablePixels">
+<meta property="og:title" content="Pixel painter | Fable Pixels">
 <meta property="og:description" content="Colour-by-number pixel pictures from the Bible stories. A new picture every day. No timer, no sign-up.">
 <meta property="og:image" content="https://fablepixels.com/img/og/pixels.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#6B4FD8">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="FablePixels">
+<meta name="apple-mobile-web-app-title" content="Fable Pixels">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="stories.css">
@@ -82,7 +82,7 @@ html.fp-calm .px-cell.want{animation:none}
 <body class="fpk" data-tab="play">
 <header class="topbar">
   <div class="topbar-in" style="max-width:1180px">
-    <a class="tb-brand" href="index.html"><span class="px-grid" id="pxBrand"></span><span>FablePixels</span></a>
+    <a class="tb-brand" href="index.html"><span class="px-grid" id="pxBrand"></span><span>Fable Pixels</span></a>
     <nav class="tb-nav">
       <a class="tb-link" href="index.html">Home</a>
       <a class="tb-link" href="paths.html">Paths</a>
@@ -96,13 +96,10 @@ html.fp-calm .px-cell.want{animation:none}
   <div id="pxView"><h1>Pixel painter</h1><p>Colour by number. Tap a colour, then tap or slide over the matching numbers.</p></div>
 </main>
 <footer class="site-foot no-print">
-  <div class="sf-in sf-slim">
-    <div class="sf-brand">
-      <a class="sf-logo" href="index.html"><span class="px-grid sf-px"><span style="background:#F4845F"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span><span style="background:#C99BE0"></span><span style="background:#F4A6C8"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span></span>FablePixels</a>
-      <p>Interactive Bible stories for kids. Free forever. No sign-ups. No ads.</p>
-      <p class="sf-small">A <a href="about.html">Hope for Americans</a> project, made with care in Flagstaff, Arizona.</p>
-    </div>
-    <nav class="sf-row" aria-label="For grown-ups"><a href="grown-ups.html" data-gate>Grown-ups corner</a><a href="about.html">About</a><a href="privacy.html">Privacy</a></nav>
+  <div class="sf-line">
+    <a class="sf-logo" href="index.html"><span class="px-grid sf-px"><span style="background:#F4845F"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span><span style="background:#C99BE0"></span><span style="background:#F4A6C8"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span></span>Fable Pixels</a>
+    <span class="sf-credit">A <a href="about.html">Hope for Americans</a> project</span>
+    <nav class="sf-row" aria-label="For grown-ups"><a href="grown-ups.html" data-gate>Grown-ups</a><a href="about.html">About</a><a href="privacy.html">Privacy</a></nav>
   </div>
 </footer>
 <script src="engine.js"></script>
@@ -162,7 +159,7 @@ html.fp-calm .px-cell.want{animation:none}
     var target = P.rows.join("");                       /* "." or digit per cell */
     var saved = savedFor(pid), cells = (saved && saved.cells && saved.cells.length === target.length) ? saved.cells.split("") : target.replace(/[0-9]/g, "-").split("");
     var cur = keys[0], painting = false, lastIdx = -1, finished = false;
-    document.title = "Pixel painter: " + P.title + " | FablePixels";
+    document.title = "Pixel painter: " + P.title + " | Fable Pixels";
     /* start on the first colour that isn't finished yet */
     function remaining(k) { var c = 0; for (var i = 0; i < target.length; i++) if (target[i] === k && cells[i] !== k) c++; return c; }
     function total(k) { var c = 0; for (var i = 0; i < target.length; i++) if (target[i] === k) c++; return c; }

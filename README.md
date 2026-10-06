@@ -1,4 +1,4 @@
-# FablePixels
+# Fable Pixels
 
 Interactive, read-aloud Bible stories for kids, plus word search and crossword puzzles.
 It's a static web app (a PWA, so it installs to the home screen and works offline). There's no build step and no server.

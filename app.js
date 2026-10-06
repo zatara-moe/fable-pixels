@@ -32,6 +32,15 @@
   function buildTabs() {
     var act = activeTab();
     var nav = document.querySelector(".tb-nav");
+    /* story cover on a phone: one way back (to the path it came from, or Stories) */
+    if (nav && isStory && window.matchMedia && window.matchMedia("(max-width:760px)").matches) {
+      var pid = FP.currentPath && FP.currentPath(), P = pid && FP.path ? FP.path(pid) : null;
+      var back = P ? { href: "paths.html?p=" + pid, name: P.P.title || "Path" } : { href: "stories.html", name: "Stories" };
+      nav.innerHTML = '<a class="tb-back" href="' + back.href + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>' + esc(back.name) + '</a>';
+      nav.setAttribute("aria-label", "Back");
+      document.body.classList.add("story-cover");
+      return;
+    }
     if (nav) {
       nav.innerHTML = FP.TABS.map(function (t) {
         return '<a class="tb-link' + (t.id === act ? ' active' : '') + '" href="' + t.href + '"' + (t.id === act ? ' aria-current="page"' : '') + '>' + t.name + '</a>';
@@ -67,7 +76,7 @@
     var hold = document.getElementById("hold"), fill = document.getElementById("holdFill"), iv = null, pct = 0, last = null;
     function open(e) { if (e && e.preventDefault) e.preventDefault(); last = e && e.currentTarget; gate.classList.add("show"); pct = 0; fill.style.width = "0"; hold.focus(); }
     function close() { gate.classList.remove("show"); stop(); if (last) last.focus(); }
-    function start() { if (iv) return; iv = setInterval(function () { pct += 5; fill.style.width = pct + "%"; if (pct >= 100) { clearInterval(iv); iv = null; location.href = "grown-ups.html"; } }, 150); }
+    function start() { if (iv) return; iv = setInterval(function () { pct += 5; fill.style.width = pct + "%"; if (pct >= 100) { clearInterval(iv); iv = null; location.href = (last && last.getAttribute && /^grown-ups\.html/.test(last.getAttribute("href") || "")) ? last.getAttribute("href") : "grown-ups.html"; } }, 150); }
     function stop() { clearInterval(iv); iv = null; if (pct < 100) { pct = 0; fill.style.width = "0"; } }
     Array.prototype.forEach.call(openers, function (b) { b.addEventListener("click", open); });
     document.getElementById("gateClose").onclick = close;
@@ -107,6 +116,26 @@
     } catch (e) { return {}; }
   };
 
+  /* ---------- version (shown in the grown-ups corner) ---------- */
+  FP.VERSION = "2026.10.05";
+
+  /* ---------- sharing: the phone's share sheet, or copy the link ---------- */
+  FP.share = function (o) {
+    var url = o.url || location.href;
+    if (navigator.share) {
+      return navigator.share({ title: o.title, text: o.text, url: url }).then(function () { return "shared"; }, function (e) { return (e && e.name === "AbortError") ? "cancelled" : FP.copy(o.text + " " + url); });
+    }
+    return FP.copy(o.text + " " + url);
+  };
+  FP.copy = function (txt) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(txt).then(function () { return "copied"; }, function () { return fallback(); });
+    return Promise.resolve(fallback());
+    function fallback() {
+      try { var t = document.createElement("textarea"); t.value = txt; t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select(); var ok = document.execCommand("copy"); t.remove(); return ok ? "copied" : "failed"; } catch (e) { return "failed"; }
+    }
+  };
+  FP.SITE = "https://fablepixels.com/";
+
   /* ---------- small shared bits ---------- */
   FP.ICON_SPEAK = '<svg viewBox="0 0 24 24" fill="none" stroke="#3A2E8C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z M16 9a4 4 0 0 1 0 6 M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
   FP.storyCard = function (id, opts) {
@@ -123,7 +152,26 @@
   /* ---------- offline + install ---------- */
   if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
     window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+    /* a new version took over while this page was open: offer one tap to refresh (never during a story) */
+    var hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (!hadController || isStory || document.querySelector(".fp-toast")) return;
+      var t = document.createElement("div"); t.className = "fp-toast no-print"; t.setAttribute("role", "status");
+      t.innerHTML = '<span>Fable Pixels just updated.</span><button type="button">Refresh</button>';
+      t.querySelector("button").onclick = function () { location.reload(); };
+      document.body.appendChild(t);
+    });
   }
+  /* offline: one quiet line at the top of the page, gone again when the connection is back */
+  function netLine() {
+    var main = document.querySelector("main"), old = document.querySelector(".net-line");
+    if (navigator.onLine !== false) { if (old) old.remove(); return; }
+    if (old || !main || isStory) return;
+    var d = document.createElement("p"); d.className = "net-line no-print";
+    d.innerHTML = '<img src="img/3d/rain.png" alt="" onerror="this.remove()"><span>You’re offline. Stories you’ve opened before still work' + (FP.offlineSaved && FP.offlineSaved() ? ', and every story is saved on this device.' : '.') + '</span>';
+    main.insertBefore(d, main.firstChild);
+  }
+  window.addEventListener("online", netLine); window.addEventListener("offline", netLine);
   FP.installEvent = null;
   window.addEventListener("beforeinstallprompt", function (e) {
     e.preventDefault(); FP.installEvent = e;
@@ -160,8 +208,8 @@
   /* once it's on the home screen, quietly save everything for offline */
   if (FP.isInstalled() && !FP.offlineSaved()) window.addEventListener("load", function () { setTimeout(function () { FP.saveOffline(); }, 4000); });
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { buildTabs(); buildGate(); });
-  else { buildTabs(); buildGate(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { buildTabs(); buildGate(); netLine(); });
+  else { buildTabs(); buildGate(); netLine(); }
 })();
 
 /* The puzzle worlds still store a plain emoji as their icon (worlds.js).

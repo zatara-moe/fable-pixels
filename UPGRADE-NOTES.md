@@ -1,4 +1,4 @@
-# FablePixels upgrade: Bible stories you step inside (October 2026)
+# Fable Pixels upgrade: Bible stories you step inside (October 2026)
 
 ## How to put it live (GitHub web uploader, no terminal)
 
@@ -11,6 +11,77 @@
 
 No build step and no new services. Everything still runs as plain static files.
 
+## Newest: v1.2 for families (Oct 5, 2026, night)
+
+All in the grown-ups corner unless noted. Nothing new is sent anywhere; it all stays on the device.
+- **New here? Three steps.** At the top of the grown-ups corner until you hide it: put it on the home screen, set it up, play First steps together. Home’s grown-ups card links to it (“New here? Three steps to start,” behind the press-and-hold).
+- **Night mode** (Settings): a warm, dimmed screen for bedtime. Off · Like this device (follows the phone’s dark setting; the default) · 7pm–7am · Always. Works on every page.
+- **This week’s story:** pick one story for everyone on the device; Home shows it as “This week’s story” for eight days. “Share a link to this story” makes a link like `fablepixels.com/index.html?week=hannah` that does the same on any phone, so a leader can put a whole class on one story.
+- **Share:** “Share this story” at the end of every story (inside the “For grown-ups” fold), and “Share Fable Pixels” in the grown-ups corner. Uses the phone’s share sheet, or copies the link.
+- **Move to a new phone or tablet:** save all progress as a file or a code you text yourself, then load it on the other device. No accounts.
+- **Version** shown at the bottom of the grown-ups corner.
+- Privacy page: one sentence on COPPA, and what sharing and the progress file do.
+- The Sower’s picture is now a green sprig (the wheat emoji looked like letters at small sizes).
+
+## Newest: parent review of the grown-up notes (Oct 5, 2026, late)
+
+- **Singing in the Dark:** the jailer’s moment is now told without self-harm language on the kids’ screens (“more frightened than he had ever been”; Paul shouts “Wait! Don’t be afraid! We’re all here!”). The older-kids line keeps Acts 16:28’s own words. The grown-up note asks “Why was the jailer so frightened?” and gives parents plain words plus 988.
+- **Humor near God removed** (Baptism, Lazarus, Red Sea, Jacob and Esau). Humor about people stays.
+- **Six grown-up answers filled out:** Ten Good Rules (does God get angry), Samuel (God never asks a child to keep secrets from parents), Hannah (adopted and foster kids), Bartimaeus (kids with disabilities), The Three Servants (anxious kids), Lazarus and Noah (accuracy, and permission to feel sad).
+
+## Newest: twenty more stories (Oct 5, 2026, evening)
+
+The library goes from 20 to **40 stories**, and from 7 to **11 paths**. Every new story has its older-kids voice, “Words from the Bible” notes, calm-mode wording where it’s needed, a “New to this story?” note for grown-ups with its Free Scripture / Luther’s World / Digital Lutheran Church doors, a share picture, and a sitemap entry. All 40 were played start to finish in both voices with no errors and no missing pictures.
+
+**New stories**
+- `jesus-and-the-children.html` **Jesus and the Children** (Mark 10). Ages 4–7. First steps path.
+- `the-lords-prayer.html` **The Lord’s Prayer** (Matthew 6; Luke 11). Ages 5–11.
+- `jesus-feeds-five-thousand.html` **The Boy Who Shared His Lunch** (John 6). Ages 4–9.
+- `the-two-builders.html` **The Two Builders** (Matthew 7). Ages 4–8.
+- `moses-and-the-red-sea.html` **A Path Through the Sea** (Exodus 14–15). Ages 5–11. Told from the far shore; calm mode hides the chariots.
+- `the-ten-commandments.html` **Ten Good Rules** (Exodus 19–20). Ages 6–12.
+- `abraham-and-the-stars.html` **Abraham Counts the Stars** (Genesis 12, 15, 18, 21). Ages 5–10.
+- `samuel-hears-his-name.html` **Samuel Hears His Name** (1 Samuel 3). Ages 4–9.
+- `bartimaeus-shouts.html` **Bartimaeus Shouts** (Mark 10). Ages 4–9. Written with blind and low-vision kids in mind.
+- `pentecost.html` **Wind and Fire** (Acts 2). Ages 5–11. Closes the Easter path.
+- `paul-and-silas-sing.html` **Singing in the Dark** (Acts 16). Ages 5–11. The jailer’s darkest moment is told without the sword.
+- `the-baptism-of-jesus.html` **The Voice at the River** (Matthew 3; Mark 1). Ages 4–9.
+- `the-sower.html` **The Farmer and the Four Soils** (Mark 4). Ages 5–10. Kids become each soil.
+- `jesus-and-lazarus.html` **Jesus Cried Too** (John 11). Ages 6–12. A grief story; calm mode softens it; the grown-ups note has words for a child who has lost someone.
+- `hannahs-prayer.html` **Hannah’s Quiet Prayer** (1 Samuel 1–2). Ages 5–10.
+- `peter-walks-on-water.html` **Peter Steps Out** (Matthew 14). Ages 5–10.
+- `the-three-servants.html` **The Three Servants** (Matthew 25). Ages 6–12. The outer-darkness line stays in the grown-ups note.
+- `jacob-and-esau.html` **The Brothers Who Made Up** (Genesis 25–33). Ages 6–12. Opens the Family stories path.
+- `palm-sunday.html` **The King on a Donkey** (Mark 11; Luke 19). Ages 4–9. Opens the Easter path.
+- `the-one-who-came-back.html` **The One Who Came Back** (Luke 17, the ten lepers). Ages 4–9.
+
+**New paths:** In the beginning · Stories Jesus told · Listening for God · Everyone belongs. The Red Sea joins Brave hearts; Peter joins Big feelings; Palm Sunday and Pentecost bracket Holy Week and Easter.
+
+**Art:** about 60 new Fluent 3D pictures in `img/3d/` (MIT; see `CREDITS.md`). `llms.txt`, `sitemap.xml` and `sw.js` list everything. Version bumped.
+
+## Newest: In the Beginning (Oct 5, 2026)
+
+- **`creation.html`: In the Beginning** (Genesis 1–2). The first light, a brand-new fish, Adam naming the animals, "very good," a garden to look after, and a day of rest. 6 screens, about 5 minutes, ages 4–8. Stops before the snake. It opens the **First steps** path and the Bible timeline, and carries the "New" tag on Home.
+- Older-kids voice, "Words from the Bible" notes (Genesis 1:1–3, 1:31), the grown-up "New to this story?" note (with the honest answer to "Did it really take six days?"), and its Luther's World and Digital Lutheran Church doors.
+- 14 new pictures in `img/3d/` (Fluent 3D, MIT; see `CREDITS.md`): globe, butterfly, rabbit, deer, man, woman, tropicalfish, owl, milkyway, sunflower, chick, horse, hibiscus, blossom.
+- **Every share picture in `img/og/` and `og-image.png` now says "Fable Pixels."** New `img/og/creation.png`.
+- `sitemap.xml` and `sw.js` updated; version bumped.
+
+## Newest: the shell, and three doors for grown-ups (Oct 5, 2026)
+
+- **It's "Fable Pixels" now**, two words, everywhere on the site (titles, descriptions, the app name on the home screen). The web address stays fablepixels.com. The OG share pictures in `img/og/` still say the old spelling; regenerate them when convenient.
+- **No footer on phones.** The tab bar is the menu. About, Privacy and the grown-ups corner now sit at the bottom of the **Me** tab. On desktop the footer is one quiet line.
+- **Story covers on phones** show one way back (`‹ Stories`, or the path the story was opened from) instead of five tabs.
+- **"New to this story?"** at the end of every story, inside the "For grown-ups" tap: what the Bible actually says (and where), the question kids ask most with a short honest answer, and three doors, each with one job: **Free Scripture** (the whole story), **Luther's World** (what it teaches, ages 10+), **Digital Lutheran Church** (for the grown-up: a question, a prayer, a season). Plus a bedtime-prayer link. The text lives in `GROWN_UPS` in `stories.js`. Kids' screens never link out.
+- The grown-ups corner's "Read the stories together" explains the three sites and adds the matching Digital Lutheran Church page to each story's card.
+- **Home is one screen's worth now.** The shelf shows six stories and an "All stories" card; the whole library lives on the Stories tab. Picking a theme chip still shows every story in that theme.
+- **Grown-ups corner reads like a settings page:** a jump row up top (Settings · Their choices · "Ask me" cards · Read together) and the long explainers fold shut until tapped.
+- **`404.html`**: a friendly "that page isn't here" with four stories to pick. GitHub Pages serves it automatically for bad links.
+- **Offline line**: when there's no connection, one quiet line at the top of hub pages says which stories still work. Gone again when the connection is back.
+- **Update toast**: if Fable Pixels updates while a page is open, a small "Refresh" toast appears (never during a story).
+- The puzzle pages (`games`, `crossword`, `word-search`) and `passport` now carry `data-tab`, so the tab bar highlights the right tab without guessing from the file name.
+- `sw.js` version bumped so phones pick up the changes.
+
 ## Newest: sharper art and a calmer layout
 
 - **Every picture is now vector art** (the Color version of the same Microsoft set). They're sharp on every phone, tablet and Retina screen. The old `.png` pictures in `img/3d/` were replaced by `.svg` files with the same names, so you can delete the old `.png` files from `img/3d/` on GitHub after uploading.
@@ -21,7 +92,7 @@ No build step and no new services. Everything still runs as plain static files.
 ## Newest: polish and game feel (after the publisher review)
 
 - **Privacy page** (`privacy.html`), linked from every page's footer: we collect nothing, and everything stays on the device.
-- **Fonts served from our own site** (`fonts/` folder, SIL Open Font License). FablePixels now makes no requests to anyone else.
+- **Fonts served from our own site** (`fonts/` folder, SIL Open Font License). Fable Pixels now makes no requests to anyone else.
 - **Badges mean something:** finishing a story earns one badge for each kind of goodness it explores. During the story, kids "spot" them ("You spotted Courage!").
 - **The picture reacts:** sparkles and cheering characters when you choose, a colored glow when you pick a way of knowing, and a celebration at the end. Calm mode uses a soft glow instead.
 - **Little sounds:** soft taps and chimes, made in the browser (no audio files). Turn them on or off on a story's start screen or in the grown-ups corner. They're quieter in calm mode.
@@ -36,7 +107,7 @@ No build step and no new services. Everything still runs as plain static files.
 
 ## Newest: the app framework
 
-FablePixels now works like an app (see `APP-FRAMEWORK.md`):
+Fable Pixels now works like an app (see `APP-FRAMEWORK.md`):
 - **Five tabs:** Home · Paths · Stories · Play · Me. On phones they sit in a bottom tab bar.
 - **New pages:** `paths.html` (7 guided paths with stamps), `stories.html` (every story by shelf, age or length), `timeline.html` (Bible timeline), `feelings.html` ("How are you feeling?"), `ways.html` (8 ways to know), `me.html` (badges and stamps).
 - **Stories know their path:** "Path: Brave hearts · story 2 of 4" on the start screen, and "Next on the path" at the end.
@@ -56,7 +127,7 @@ FablePixels now works like an app (see `APP-FRAMEWORK.md`):
 **Added after the first draft**
 - `david-and-goliath.html`: a fifth story (1 Samuel 16–17).
 - **Older-kids mode** (ages 10–12): the same stories told in a drier, more honest voice. Switch it on from any story's start screen or in the grown-ups corner.
-- Every story rewritten in the FablePixels storyteller voice (`VOICE.md`).
+- Every story rewritten in the Fable Pixels storyteller voice (`VOICE.md`).
 
 **Added in the October content update**
 - `the-first-christmas.html`: **The First Christmas** (Luke 1–2, Matthew 2). Kids play Mary, a shepherd and a wise man. Jesus is never pictured; a soft light marks the baby.

@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<title>I Spy: find it in the Bible story | FablePixels</title>
+<title>I Spy: find it in the Bible story | Fable Pixels</title>
 <meta name="description" content="A free I-spy game for kids. Pip asks you to find someone or something in a Bible story picture. Tap it! No timer, no score, no sign-up.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://fablepixels.com/find-it.html">
-<meta property="og:site_name" content="FablePixels">
+<meta property="og:site_name" content="Fable Pixels">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fablepixels.com/find-it.html">
-<meta property="og:title" content="I Spy in the Bible story | FablePixels">
+<meta property="og:title" content="I Spy in the Bible story | Fable Pixels">
 <meta property="og:description" content="Pip asks you to find someone or something in a Bible story picture. Tap it! No timer, no score, no sign-up.">
 <meta property="og:image" content="https://fablepixels.com/img/og/find-it.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#6B4FD8">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="FablePixels">
+<meta name="apple-mobile-web-app-title" content="Fable Pixels">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="stories.css">
@@ -68,7 +68,7 @@ html.fp-calm .fi-stage .prop.hint::before,html.fp-calm .fi-stage .prop.wrong img
 <body class="fpk" data-tab="play">
 <header class="topbar">
   <div class="topbar-in" style="max-width:1180px">
-    <a class="tb-brand" href="index.html"><span class="px-grid" id="pxBrand"></span><span>FablePixels</span></a>
+    <a class="tb-brand" href="index.html"><span class="px-grid" id="pxBrand"></span><span>Fable Pixels</span></a>
     <nav class="tb-nav">
       <a class="tb-link" href="index.html">Home</a>
       <a class="tb-link" href="paths.html">Paths</a>
@@ -82,13 +82,10 @@ html.fp-calm .fi-stage .prop.hint::before,html.fp-calm .fi-stage .prop.wrong img
   <div id="findView"><h1>I Spy</h1><p>Pip asks you to find someone in the story picture. Tap it!</p></div>
 </main>
 <footer class="site-foot no-print">
-  <div class="sf-in sf-slim">
-    <div class="sf-brand">
-      <a class="sf-logo" href="index.html"><span class="px-grid sf-px"><span style="background:#F4845F"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span><span style="background:#C99BE0"></span><span style="background:#F4A6C8"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span></span>FablePixels</a>
-      <p>Interactive Bible stories for kids. Free forever. No sign-ups. No ads.</p>
-      <p class="sf-small">A <a href="about.html">Hope for Americans</a> project, made with care in Flagstaff, Arizona.</p>
-    </div>
-    <nav class="sf-row" aria-label="For grown-ups"><a href="grown-ups.html" data-gate>Grown-ups corner</a><a href="about.html">About</a><a href="privacy.html">Privacy</a></nav>
+  <div class="sf-line">
+    <a class="sf-logo" href="index.html"><span class="px-grid sf-px"><span style="background:#F4845F"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span><span style="background:#C99BE0"></span><span style="background:#F4A6C8"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span></span>Fable Pixels</a>
+    <span class="sf-credit">A <a href="about.html">Hope for Americans</a> project</span>
+    <nav class="sf-row" aria-label="For grown-ups"><a href="grown-ups.html" data-gate>Grown-ups</a><a href="about.html">About</a><a href="privacy.html">Privacy</a></nav>
   </div>
 </footer>
 <script src="engine.js"></script>
@@ -146,7 +143,7 @@ html.fp-calm .fi-stage .prop.hint::before,html.fp-calm .fi-stage .prop.wrong img
   /* ---------- the game ---------- */
   function renderGame() {
     var S = STORIES[sid], rounds = roundsFor(S), r = 0, busy = false, lastImg = null, foundList = [];
-    document.title = "I Spy: " + S.title + " | FablePixels";
+    document.title = "I Spy: " + S.title + " | Fable Pixels";
     if (!rounds.length) { view.innerHTML = '<p style="margin:20px 0"><a href="find-it.html">← Pick another story</a></p><p>This story has no pictures to search yet.</p>'; return; }
 
     function chooseTarget(ps) {

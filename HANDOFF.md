@@ -1,7 +1,7 @@
-# FablePixels — Complete Folder (Drop-In Replacement)
+# Fable Pixels — Complete Folder (Drop-In Replacement)
 
 This is the **entire site folder**, updated. Copy everything here into your existing
-FablePixels folder, replacing the files when prompted. No build step, no dependencies,
+Fable Pixels folder, replacing the files when prompted. No build step, no dependencies,
 same single-folder static architecture as before.
 
 ## What changed (and what didn't)

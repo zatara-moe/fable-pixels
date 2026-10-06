@@ -341,10 +341,27 @@
           '<h3 style="margin:10px 0 4px">Talk about it together</h3><ol style="padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:17px">' +
             S.talk.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") + '</ol>' +
           (S.calmNote ? '<p style="font-size:15px;color:var(--k-ink3)">' + esc(S.calmNote) + '</p>' : '') +
+          '<div class="share-row"><button class="btn-soft" data-act="share"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>Share this story</button><span class="share-msg" id="shareMsg" role="status"></span></div>' +
           '<a href="grown-ups.html" style="font-size:16px;font-weight:600">See every choice in the grown-ups corner</a>' +
-          '<p class="sister">Going deeper? Read the whole story on <a href="' + S.freescripture + '" rel="noopener" target="_blank">Free Scripture</a>.</p>' +
+          deeperHTML() +
         '</div></details>' +
       '</div>';
+  }
+
+
+  /* "New to this story?" — for grown-ups who don't know the Bible well.
+     Three doors, one home each (see GROWN_UPS in stories.js). */
+  function deeperHTML() {
+    var G = (typeof GROWN_UPS !== "undefined") && GROWN_UPS[ID];
+    var links = '';
+    if (S.freescripture) links += '<a href="' + S.freescripture + '" rel="noopener" target="_blank">Read the whole story<small>Free Scripture · ' + esc(S.ref) + '</small></a>';
+    if (typeof LW_NEXT !== "undefined" && LW_NEXT[ID]) links += '<a href="' + FP_HANDOFF.url(ID) + '" rel="noopener" target="_blank">' + esc(LW_NEXT[ID].t) + '<small>Luther’s World · what it teaches, ages 10+</small></a>';
+    if (G && G.dlc) links += '<a href="' + DLC_HOME + G.dlc.u + '" rel="noopener" target="_blank">' + esc(G.dlc.t) + '<small>Digital Lutheran Church · for you</small></a>';
+    if (!G) return '<p class="sister">Going deeper? Read the whole story on <a href="' + S.freescripture + '" rel="noopener" target="_blank">Free Scripture</a>.</p>';
+    return '<div class="deeper"><h3>New to this story?</h3><p>' + esc(G.what) + '</p>' +
+      (G.ask ? '<div class="dq"><b>If they ask: “' + esc(G.ask.q) + '”</b>' + esc(G.ask.a) + '</div>' : '') +
+      '<div class="deeper-links">' + links + '</div>' +
+      '<p class="tonight">Tonight: <a href="' + DLC_HOME + DLC_TONIGHT.u + '" rel="noopener" target="_blank">' + esc(DLC_TONIGHT.t) + '</a> on Digital Lutheran Church.</p></div>';
   }
 
   /* ---------- reading aloud ---------- */
@@ -474,6 +491,11 @@
     else if (act === "voice") { if (FP.isSpeaking()) { FP.hush(); voiceBtn(false); } else speakScene(true); }
     else if (act === "cover") { save(false); go("cover"); }
     else if (act === "lw-later" || act === "lw-go") { FP_HANDOFF.hide(ID); if (act === "lw-later") { var ln = el("lwNext"); if (ln) ln.remove(); } return; }
+    else if (act === "share" && FP.share) {
+      FP.share({ title: S.title + " on Fable Pixels", text: "We played “" + S.title + "” on Fable Pixels. Free Bible stories kids step inside.", url: FP.SITE + S.page }).then(function (r) {
+        var m = el("shareMsg"); if (m) m.textContent = r === "copied" ? "Link copied." : r === "shared" ? "Shared." : r === "failed" ? "Couldn’t share from this browser." : "";
+      });
+    }
     else if (act === "replay") speakScene(true);
     else if (act === "hear-noticed") FP.speak([{ text: noticedOf(), el: el("say-noticed") }]);
     else if (act === "hear-preview") FP.speak([{ text: previewText() }]);

@@ -815,3 +815,107 @@ a.featured{color:var(--k-ink);text-decoration:none}
 .src-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .src-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid var(--k-line);border-radius:14px;background:#fff;color:var(--k-ink);font-size:15px;font-weight:600;text-decoration:none}
 .src-btn:hover,.src-btn:focus-visible{border-color:var(--k-acc)}
+
+/* ============================================================
+   ONE-LINE FOOTER (Oct 2026). Desktop: a single quiet line.
+   Phones: no footer at all; the tab bar is the menu, and About,
+   Privacy and the grown-ups corner live on the Me tab.
+   ============================================================ */
+.site-foot{margin-top:40px;background:#fff;border-top:1px solid #EFE6D6}
+.sf-line{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;font-size:15px;color:var(--k-ink3)}
+.sf-line .sf-logo{margin:0;font-size:17px;gap:8px}
+.sf-credit a{color:#3A2E8C;font-weight:500}
+.sf-line .sf-row{margin-left:auto;gap:2px 18px}
+.sf-line .sf-row a{min-height:40px;font-size:15px}
+@media (max-width:760px){.site-foot{display:none}}
+@media print{.site-foot{display:none}}
+
+/* Story cover on phones: one way back instead of five tabs */
+.tb-back{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:4px 12px 4px 6px;border-radius:12px;font-size:16px;font-weight:600;color:var(--k-ink);text-decoration:none;white-space:nowrap}
+.tb-back:hover,.tb-back:focus-visible{background:var(--k-soft,#EDE7FF)}
+.tb-back svg{width:20px;height:20px}
+body.story-cover .tb-brand span:last-child{display:inline}
+
+/* Me tab: about this app (replaces the footer on phones) */
+.me-about{margin:28px 0 8px;padding:16px 18px;border-radius:20px;background:#fff;border:2px solid var(--k-line)}
+.me-about p{margin:0 0 8px;font-size:15px;color:var(--k-ink2);line-height:1.5}
+.me-about .sf-row{gap:2px 16px}
+.me-about .sf-row a{min-height:40px;font-size:15px;font-weight:600;color:#3A2E8C}
+@media (min-width:761px){.me-about{display:none}}
+
+/* Go deeper: three places for grown-ups, at the end of a story */
+.deeper{margin-top:4px;padding-top:12px;border-top:1px dashed var(--k-line)}
+.deeper h3{margin:0 0 6px;font-size:18px}
+.deeper p{margin:0 0 10px;font-size:16px;line-height:1.55;color:var(--k-ink2)}
+.deeper .dq{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:var(--k-soft2,#FFF6E5);font-size:16px;line-height:1.5}
+.deeper .dq b{display:block;color:var(--k-ink);margin-bottom:2px}
+.deeper-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px}
+.deeper-links a{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:16px;background:#fff;border:2px solid var(--k-line);text-decoration:none;color:var(--k-ink);font-weight:600;font-size:16px;line-height:1.3}
+.deeper-links a small{font-size:13px;font-weight:500;color:var(--k-ink3)}
+.deeper-links a:hover,.deeper-links a:focus-visible{border-color:var(--k-acc)}
+.deeper .tonight{margin:12px 0 0;font-size:15px;color:var(--k-ink2)}
+
+/* Home: the shelf shows six, then one card to the whole library */
+.card-all{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;padding:14px;text-decoration:none;color:var(--k-ink);background:var(--k-soft,#EDE7FF);border:2px dashed #C9B8FF}
+.card-all .art{background:transparent!important;box-shadow:none}
+.card-all .art img{width:64px;height:64px}
+.card-all .t{font-weight:700;font-size:18px}
+.card-all .q{font-size:14px;color:var(--k-ink3)}
+
+/* Grown-ups corner: a settings page, not a scroll. Long explainers fold; a jump row up top */
+.gu-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.gu-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;border:2px solid var(--k-line);font-weight:600;font-size:15px;color:#3A2E8C;text-decoration:none}
+.gu-jump a:hover,.gu-jump a:focus-visible{border-color:var(--k-acc)}
+.gu-fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gu-fold>summary::-webkit-details-marker{display:none}
+.gu-fold>summary h2{margin:0}
+.gu-fold>summary::after{content:"";width:12px;height:12px;flex-shrink:0;border-right:3px solid var(--k-ink3);border-bottom:3px solid var(--k-ink3);transform:rotate(45deg);margin-right:6px;transition:transform .2s}
+.gu-fold[open]>summary::after{transform:rotate(-135deg)}
+.gu-fold[open]>summary{margin-bottom:12px}
+@media (prefers-reduced-motion:reduce){.gu-fold>summary::after{transition:none}}
+
+/* Offline line and update toast (built by app.js) */
+.net-line{margin:0 0 14px;padding:10px 14px;border-radius:14px;background:var(--k-soft2,#FFF6E5);font-size:15px;color:var(--k-ink2);display:flex;align-items:center;gap:10px}
+.net-line img{width:24px;height:24px}
+.fp-toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:70;max-width:calc(100% - 32px);padding:12px 16px;border-radius:16px;background:var(--k-ink,#241D4D);color:#fff;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.18);display:flex;align-items:center;gap:12px}
+.fp-toast button{min-height:40px;padding:0 14px;border-radius:12px;border:0;background:#FFD66B;color:#241D4D;font-weight:700;font-size:15px;cursor:pointer}
+@media (min-width:761px){.fp-toast{bottom:24px}}
+
+/* ============================================================
+   v1.2 FAMILY (Oct 2026)
+   ============================================================ */
+/* Night mode: a warm, dimmed layer over everything. Fewer blue tones, softer whites,
+   same layout and colors underneath. Taps go straight through it. */
+html.fp-night body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2147483000;background:rgba(46,26,6,.30)}
+@media print{html.fp-night body::after{display:none}}
+
+/* Grown-ups corner: start here (3 steps) */
+.start3{background:#fff;border:2px solid var(--k-line);border-radius:24px;padding:18px 18px 14px;margin:0 0 18px}
+.start3 h2{margin:0 0 4px}
+.start3 > p{margin:0 0 12px;color:var(--k-ink2);font-size:16px}
+.start3 ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:10px}
+.start3 li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:18px;background:var(--k-soft2,#FFF6E5)}
+.start3 .n{flex-shrink:0;width:34px;height:34px;border-radius:50%;background:var(--k-acc,#6B4FD8);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.start3 li b{display:block;font-size:17px;margin-bottom:2px}
+.start3 li span{font-size:15px;color:var(--k-ink2);line-height:1.45}
+.start3 li a,.start3 li button.linkish{display:inline-flex;margin-top:6px;font-weight:600;font-size:15px;color:#3A2E8C;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;font-family:inherit}
+.start3 .hide{margin-top:10px;background:none;border:0;color:var(--k-ink3);font-size:14px;cursor:pointer;text-decoration:underline;font-family:inherit;min-height:40px}
+
+/* This week's story + moving progress */
+.wk-pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.wk-pick select{min-height:46px;border-radius:14px;border:2px solid var(--k-line);padding:0 12px;font:inherit;font-size:16px;background:#fff;color:var(--k-ink);max-width:100%}
+.wk-now{font-size:16px;color:var(--k-ink2);margin:6px 0 0}
+.wk-now b{color:var(--k-ink)}
+.mv-row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.mv-code{width:100%;min-height:90px;border-radius:14px;border:2px solid var(--k-line);padding:10px 12px;font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--k-ink);background:#fff;box-sizing:border-box;word-break:break-all}
+.mv-msg{font-size:15px;min-height:22px;margin:4px 0 0;color:var(--k-ink2)}
+.mv-msg.ok{color:#2E7D4F}.mv-msg.bad{color:#B2433C}
+.gu-version{margin:22px 0 4px;font-size:13px;color:var(--k-ink3);text-align:center}
+
+/* Story ending: share */
+.share-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.share-row .btn-soft{display:inline-flex;align-items:center;gap:8px}
+.share-row .share-msg{font-size:15px;color:#2E7D4F}
+
+/* Home: "New here?" link in the grown-ups card */
+.trust .trust-links{display:flex;flex-wrap:wrap;gap:6px 18px}

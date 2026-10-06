@@ -28,3 +28,8 @@ From Microsoft Fluent 3D Emoji (MIT): `cactus`, `hut`, `manger` (basket), `hugfa
 Made from Fluent 3D parts: `coat` and `royalrobe` (recoloured coat), `cup` (trophy made silver),
 `sandal` (thong sandal made leather), `helmet` and `giant` (helmet made bronze), `moses` (man with beard + staff),
 `cross` (wooden cross drawn to match).
+
+
+Added Oct 2026 for In the Beginning (Fluent 3D, MIT): `globe` (Globe showing Americas), `butterfly`, `rabbit`, `deer`, `man` and `woman` (Medium), `tropicalfish`, `owl`, `milkyway`, `sunflower`, `chick`, `horse`, `hibiscus`, `blossom`.
+
+Added Oct 5, 2026 for the twenty new stories (Fluent 3D, MIT; people use the Medium skin tone): apple, bandage, basket, beach, bell, blindman, blossom, boy, brick, candle, chains, chart, chick, child, cityscape, cloud, coat2, coin2, corn, crowd, crown2, crying, dancer, dash, deer, donkey2, dove2, ear2, eyebrow, eyes, fire2, girl, globe2, goat, guard, happytear, headscarf, herb, hole2, hourglassdone, hugging, hugpeople, inbed, key, manrun, manswim, mask, megaphone2, milkyway, moneybag2, mountain, nightstars, oldman2, oldwoman, openhands, owl, palmtree, pleading, pointup, pouting, pregnant, raisehand, scroll2, shush, silhouette, sobbing, speakhead, stew, strong, sunflower, swimmer, temple, tent, tomb, tongue, tropicalfish, walker, wheat, windface, woman, womanrun.

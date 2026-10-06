@@ -3,26 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>For Parents: See Your Child’s Story Choices | FablePixels</title>
-<meta name="description" content="For parents: see the choices your child made in each FablePixels Bible story, get a question to talk about, and set up read-aloud, wide letters and calm mode.">
+<title>For Parents: See Your Child’s Story Choices | Fable Pixels</title>
+<meta name="description" content="For parents: see the choices your child made in each Fable Pixels Bible story, get a question to talk about, and set up read-aloud, wide letters and calm mode.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://fablepixels.com/grown-ups.html">
-<meta property="og:site_name" content="FablePixels">
+<meta property="og:site_name" content="Fable Pixels">
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fablepixels.com/grown-ups.html">
-<meta property="og:title" content="FablePixels Grown-ups Corner">
-<meta property="og:description" content="For parents: see the choices your child made in each FablePixels Bible story, get a question to talk about, and set up read-aloud, wide letters and calm mode.">
+<meta property="og:title" content="Fable Pixels Grown-ups Corner">
+<meta property="og:description" content="For parents: see the choices your child made in each Fable Pixels Bible story, get a question to talk about, and set up read-aloud, wide letters and calm mode.">
 <meta property="og:image" content="https://fablepixels.com/img/og/grown-ups.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="FablePixels: Grown-ups corner. See the choices your child made, and get a question to talk about.">
+<meta property="og:image:alt" content="Fable Pixels: Grown-ups corner. See the choices your child made, and get a question to talk about.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="FablePixels Grown-ups Corner">
-<meta name="twitter:description" content="For parents: see the choices your child made in each FablePixels Bible story, get a question to talk about, and set up read-aloud, wide letters and calm mode.">
+<meta name="twitter:title" content="Fable Pixels Grown-ups Corner">
+<meta name="twitter:description" content="For parents: see the choices your child made in each Fable Pixels Bible story, get a question to talk about, and set up read-aloud, wide letters and calm mode.">
 <meta name="twitter:image" content="https://fablepixels.com/img/og/grown-ups.png">
-<meta name="twitter:image:alt" content="FablePixels: Grown-ups corner. See the choices your child made, and get a question to talk about.">
+<meta name="twitter:image:alt" content="Fable Pixels: Grown-ups corner. See the choices your child made, and get a question to talk about.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="stories.css">
@@ -30,14 +30,14 @@
 <meta name="theme-color" content="#6B4FD8">
 <link rel="apple-touch-icon" href="img/app/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="FablePixels">
+<meta name="apple-mobile-web-app-title" content="Fable Pixels">
 <link rel="stylesheet" href="app.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://fablepixels.com/"}, {"@type": "ListItem", "position": 2, "name": "Grown-ups corner", "item": "https://fablepixels.com/grown-ups.html"}]}</script>
 </head>
 <body class="fpk">
 <header class="topbar no-print">
   <div class="topbar-in" style="max-width:1180px">
-    <a class="tb-brand" href="index.html"><span class="px-grid" id="pxBrand"></span><span>FablePixels</span></a>
+    <a class="tb-brand" href="index.html"><span class="px-grid" id="pxBrand"></span><span>Fable Pixels</span></a>
     <nav class="tb-nav">
       <a class="tb-link" href="index.html">Home</a>
       <a class="tb-link" href="paths.html">Paths</a>
@@ -58,13 +58,25 @@
     <div class="gu-art"><img src="img/3d/hugface.png" alt=""><img src="img/3d/book.png" alt="" style="width:min(120px,26%)"></div>
   </section>
 
+  <section class="start3 no-print" id="start" aria-labelledby="startTitle">
+    <h2 id="startTitle">New here? Three steps.</h2>
+    <p>About five minutes, once. Then your child can play on their own.</p>
+    <ol>
+      <li><span class="n">1</span><div><b>Put it on the home screen</b><span>It opens like an app and works offline, even in the car.</span><br><button type="button" class="linkish" data-start="install">Show me how</button></div></li>
+      <li><span class="n">2</span><div><b>Set it up for your child</b><span>Calm mode for sensitive kids, older-kids mode for 10–12, night mode for bedtime.</span><br><a href="#settingsSec">Go to settings</a></div></li>
+      <li><span class="n">3</span><div><b>Play the first path together</b><span>First steps: five short, gentle stories. Do one side by side, then let them explore.</span><br><a href="paths.html?p=start-here">Open First steps</a></div></li>
+    </ol>
+    <button type="button" class="hide" id="startHide">Got it, hide these steps</button>
+  </section>
+
+  <nav class="gu-jump no-print" aria-label="On this page"><a href="#settingsSec">Settings</a><a href="#weekSec">This week’s story</a><a href="#choices">Their choices</a><a href="#cardsSec">“Ask me” cards</a><a href="#read">Read together</a></nav>
   <section class="gu-sec no-print">
     <h2 id="whoHead">On this device</h2>
     <div class="chips" id="who" style="margin-bottom:14px"></div>
     <div class="grid-auto" id="stats" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"></div>
   </section>
 
-  <section class="gu-sec no-print">
+  <section class="gu-sec no-print" id="choices">
     <h2>Their choices, and what to ask</h2>
     <p>There are no wrong answers, so be curious about their reasons. The moments where they chose differently from the Bible character often make the best conversations.</p>
     <div id="moments"></div>
@@ -90,8 +102,8 @@
     <div class="grid-auto" id="cards"></div>
   </section>
 
-  <section class="gu-sec no-print">
-    <h2>How each story works</h2>
+  <details class="gu-sec gu-fold no-print">
+    <summary><h2>How each story works</h2></summary>
     <div class="grid-auto" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
       <div class="feature"><img src="img/3d/whale.png" alt=""><span><b>1. Play the story</b>A short story, read aloud, with pictures to tap. About 6 to 10 minutes.</span></div>
       <div class="feature"><img src="img/3d/think.png" alt=""><span><b>2. Choose first</b>Your child decides what they would do before learning what the Bible character did. Sometimes they play the sailors, the priest or the father.</span></div>
@@ -99,13 +111,13 @@
     </div>
     <div class="panel" style="margin-top:14px">
       <h2>Eight ways of knowing</h2>
-      <p style="font-size:17px;color:var(--k-ink2)">FablePixels is built on Theory of Knowledge. A few times in each story, your child chooses how to look at a moment. Each way of knowing shows them something, and each one can miss something. The goal isn’t one right answer. It’s learning that how you look changes what you notice.</p>
+      <p style="font-size:17px;color:var(--k-ink2)">Fable Pixels is built on Theory of Knowledge. A few times in each story, your child chooses how to look at a moment. Each way of knowing shows them something, and each one can miss something. The goal isn’t one right answer. It’s learning that how you look changes what you notice.</p>
       <div class="lens-used" id="lensList"></div>
     </div>
-  </section>
+  </details>
 
-  <section class="gu-sec no-print">
-    <h2>Built for every kind of mind</h2>
+  <details class="gu-sec gu-fold no-print">
+    <summary><h2>Built for every kind of mind</h2></summary>
     <div class="grid-auto">
       <div class="feature"><img src="img/3d/speaker.png" alt=""><span><b>Every word read aloud</b>Words light up as they’re read, so non-readers and dyslexic readers can play alone.</span></div>
       <div class="feature"><img src="img/3d/book.png" alt=""><span><b>Easy-to-read letters</b>Lexend type, large text, no italics or all-caps, and a “wider letters” switch.</span></div>
@@ -114,14 +126,14 @@
       <div class="feature"><img src="img/3d/shield.png" alt=""><span><b>Safe to use alone</b>No ads, no chat, no accounts. Story screens have no links out, with one exception: in Older kids mode, the end of a story can suggest a lesson on Luther’s World, our sister site. This page sits behind a press-and-hold button on the home page.</span></div>
       <div class="feature"><img src="img/3d/calendar.png" alt=""><span><b>A gentle stopping point</b>You choose how many stories before Pip suggests a break. Helpful for kids who hyperfocus.</span></div>
     </div>
-  </section>
+  </details>
 
-  <section class="gu-sec no-print">
-    <h2>Use it like an app</h2>
+  <details class="gu-sec gu-fold no-print">
+    <summary><h2>Use it like an app</h2></summary>
     <div class="install" id="installCard">
       <img src="img/app/icon-192.png" alt="">
       <div style="flex:1">
-        <div class="t">Put FablePixels on your home screen</div>
+        <div class="t">Put Fable Pixels on your home screen</div>
         <div class="d" id="installHow">It opens full-screen like an app, with no browser bar, and every story works offline once it’s been opened here once. Still free, still no sign-up.</div>
       </div>
       <button class="btn-main" id="installBtn" style="display:none">Add to home screen</button>
@@ -134,19 +146,47 @@
       </div>
       <button class="btn-soft" id="offlineBtn">Save for offline</button>
     </div>
-  </section>
+  </details>
 
-  <section class="gu-sec no-print">
+  <section class="gu-sec no-print" id="settingsSec">
     <h2>Settings for this device</h2>
     <p>Set it up once, so it’s right when your child plays alone.</p>
     <div class="settings" id="settings"></div>
   </section>
 
-  <section class="gu-sec no-print">
-    <h2>Read the stories together</h2>
-    <p>Each story is our own retelling for kids. The full Bible text is on our sister site, <a href="https://freescripture.org" rel="noopener">Free Scripture</a>.</p>
-    <div class="grid-auto" id="sources"></div>
+  <section class="gu-sec no-print" id="weekSec">
+    <h2>This week’s story</h2>
+    <p>Pick one story for everyone on this device. It shows on Home as “This week’s story” for the next eight days.</p>
+    <div class="wk-pick"><select id="wkSel" aria-label="Choose this week’s story"></select><button class="btn-main" id="wkSet">Pick it</button><button class="btn-soft" id="wkClear">Let Home choose</button></div>
+    <p class="wk-now" id="wkNow"></p>
+    <div class="mv-row"><button class="btn-soft" id="wkShare">Share a link to this story</button><button class="btn-soft" id="fpShare">Share Fable Pixels</button></div>
+    <p class="mv-msg" id="wkMsg" role="status"></p>
+    <p style="font-size:15px;color:var(--k-ink3);margin:6px 0 0">The link opens the story on Home as this week’s pick, on any phone. Handy for a class or a group of families.</p>
   </section>
+
+  <details class="gu-sec gu-fold no-print" id="moveSec">
+    <summary><h2>Move to a new phone or tablet</h2></summary>
+    <p>Progress is saved on this device only. To take it with you, save it here and load it on the other device. It includes every player, their stories, badges, stamps and settings. Loading on the new device replaces whatever progress is already there.</p>
+    <h3 style="margin:14px 0 4px">As a file</h3>
+    <div class="mv-row"><button class="btn-main" id="mvSave">Save progress file</button><label class="btn-soft" style="cursor:pointer">Load progress file<input type="file" id="mvFile" accept=".json,application/json" style="display:none"></label></div>
+    <h3 style="margin:14px 0 4px">As a code you can text yourself</h3>
+    <div class="mv-row"><button class="btn-soft" id="mvCopy">Copy my code</button></div>
+    <textarea class="mv-code" id="mvCode" placeholder="On the new device, paste the code here" aria-label="Progress code"></textarea>
+    <div class="mv-row"><button class="btn-soft" id="mvLoad">Load from code</button></div>
+    <p class="mv-msg" id="mvMsg" role="status"></p>
+  </details>
+
+  <details class="gu-sec gu-fold no-print" id="read">
+    <summary><h2>Read the stories together</h2></summary>
+    <p>Each story here is our own retelling for kids. If you don’t know the Bible well yourself, that’s fine: every story ends with a short “New to this story?” note for you, behind the “For grown-ups” tap, with an honest answer to the question kids ask most. From there, three sister sites, each with one job:</p>
+    <div class="grid-auto" style="margin:12px 0 18px">
+      <div class="feature"><img src="img/3d/book.png" alt=""><span><b>Free Scripture</b>The whole story, in the Bible’s own words, scene by scene. Where to go when your child asks “what happened next?”<span class="src-links"><a class="src-btn" href="https://freescripture.org/stories/" rel="noopener" target="_blank">freescripture.org</a></span></span></div>
+      <div class="feature"><img src="img/3d/footprints.png" alt=""><span><b>Luther’s World</b>What each story teaches, for ages 10 and up. Where to go when the stories here start to feel young.<span class="src-links"><a class="src-btn" href="https://luthersworld.com/" rel="noopener" target="_blank">luthersworld.com</a></span></span></div>
+      <div class="feature"><img src="img/3d/hearthands.png" alt=""><span><b>Digital Lutheran Church</b>For you: honest answers to hard questions, bedtime and mealtime prayers, and Advent, Lent and Easter at home.<span class="src-links"><a class="src-btn" href="https://www.digitallutheranchurch.com/families" rel="noopener" target="_blank">Faith at home</a><a class="src-btn" href="https://www.digitallutheranchurch.com/questions/" rel="noopener" target="_blank">Questions</a></span></span></div>
+    </div>
+    <h3 style="margin:0 0 8px">Every story, and where it is in the Bible</h3>
+    <div class="grid-auto" id="sources"></div>
+  </details>
 
   <div class="moex no-print"><img src="img/3d/hearthands.png" alt=""><div style="flex:1;min-width:260px"><b>Raising a neurodivergent child?</b><span>MOEx, our free guide for parents of kids with autism, ADHD or dyslexia, is coming soon.</span></div></div>
 
@@ -157,16 +197,14 @@
     </div>
   </section>
 
-  <section class="k-wrap" style="padding:0 20px 10px"><section class="sis-wrap" aria-labelledby="readyTitle"><span class="eyebrow">When they’re ready</span><h2 id="readyTitle">The next step after FablePixels</h2><p style="font-size:17px;color:var(--k-ink2);max-width:62ch;margin:0 0 14px">When FablePixels starts to feel young, Luther’s World is the next step. Turn on Older-kids mode under “Settings for this device” above, and the end of each story suggests the Luther’s World lesson that continues it.</p><div class="sis-grid" style="grid-template-columns:minmax(0,520px)"><a class="sis" href="https://luthersworld.com" rel="noopener" target="_blank"><span class="sis-art" style="background:linear-gradient(160deg,#FFF1D6,#F2C47C)"><img src="img/3d/footprints.png" alt=""></span><span class="sis-body"><span class="sis-name">Luther’s World</span><span class="sis-dom">luthersworld.com</span><span class="sis-who">Ages 10 and up</span><span class="sis-txt">Short faith lessons, Luther’s Trail, puzzles and stamps to collect. Made for confirmation years, and for families to do together.</span><span class="sis-go">Visit Luther’s World <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span></a></div><p style="font-size:16px;color:var(--k-ink3);margin:14px 0 0">More free help from Hope for Americans, including Free Scripture and Digital Lutheran Church, is on our <a href="about.html#sisTitle">About page</a>.</p></section></section>
+  <section class="k-wrap" style="padding:0 20px 10px"><section class="sis-wrap" aria-labelledby="readyTitle"><span class="eyebrow">When they’re ready</span><h2 id="readyTitle">The next step after Fable Pixels</h2><p style="font-size:17px;color:var(--k-ink2);max-width:62ch;margin:0 0 14px">When Fable Pixels starts to feel young, Luther’s World is the next step. Turn on Older-kids mode under “Settings for this device” above, and the end of each story suggests the Luther’s World lesson that continues it.</p><div class="sis-grid" style="grid-template-columns:minmax(0,520px)"><a class="sis" href="https://luthersworld.com" rel="noopener" target="_blank"><span class="sis-art" style="background:linear-gradient(160deg,#FFF1D6,#F2C47C)"><img src="img/3d/footprints.png" alt=""></span><span class="sis-body"><span class="sis-name">Luther’s World</span><span class="sis-dom">luthersworld.com</span><span class="sis-who">Ages 10 and up</span><span class="sis-txt">Short faith lessons, Luther’s Trail, puzzles and stamps to collect. Made for confirmation years, and for families to do together.</span><span class="sis-go">Visit Luther’s World <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span></span></a></div><p style="font-size:16px;color:var(--k-ink3);margin:14px 0 0">More free help from Hope for Americans, including Free Scripture and Digital Lutheran Church, is on our <a href="about.html#sisTitle">About page</a>.</p></section></section>
+  <p class="gu-version no-print" id="guVersion"></p>
 </main>
 <footer class="site-foot no-print">
-  <div class="sf-in sf-slim">
-    <div class="sf-brand">
-      <a class="sf-logo" href="index.html"><span class="px-grid sf-px"><span style="background:#F4845F"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span><span style="background:#C99BE0"></span><span style="background:#F4A6C8"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span></span>FablePixels</a>
-      <p>Interactive Bible stories for kids. Free forever. No sign-ups. No ads.</p>
-      <p class="sf-small">A <a href="about.html">Hope for Americans</a> project, made with care in Flagstaff, Arizona.</p>
-    </div>
-    <nav class="sf-row" aria-label="For grown-ups"><a href="grown-ups.html" data-gate>Grown-ups corner</a><a href="about.html">About</a><a href="privacy.html">Privacy</a></nav>
+  <div class="sf-line">
+    <a class="sf-logo" href="index.html"><span class="px-grid sf-px"><span style="background:#F4845F"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span><span style="background:#C99BE0"></span><span style="background:#F4A6C8"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span></span>Fable Pixels</a>
+    <span class="sf-credit">A <a href="about.html">Hope for Americans</a> project</span>
+    <nav class="sf-row" aria-label="For grown-ups"><a href="grown-ups.html" data-gate>Grown-ups</a><a href="about.html">About</a><a href="privacy.html">Privacy</a></nav>
   </div>
 </footer>
 
@@ -301,13 +339,16 @@
     var h = rows.map(function (r) {
       return '<div class="set-line"><div class="lbl"><b>' + r[1] + '</b><span>' + r[2] + '</span></div><button class="switch" data-set="' + r[0] + '" aria-pressed="' + !!s[r[0]] + '" aria-label="' + r[1] + '">' + (s[r[0]] ? 'On' : 'Off') + '</button></div>';
     }).join("");
+    h += '<div class="set-line"><div class="lbl"><b>Night mode</b><span>A warm, dimmed screen for bedtime. “Like this device” follows your phone’s dark setting.</span></div><div class="seg-k">' +
+      [["off", "Off"], ["auto", "Like this device"], ["evening", "7pm–7am"], ["on", "Always"]].map(function (o) { return '<button data-night="' + o[0] + '" aria-pressed="' + (s.night === o[0]) + '">' + o[1] + '</button>'; }).join("") + '</div></div>';
     h += '<div class="set-line"><div class="lbl"><b>Gentle stopping point</b><span>After this many stories in one visit, Pip suggests a break.</span></div><div class="seg-k">' +
       [[1, "1"], [2, "2"], [3, "3"], [0, "No limit"]].map(function (o) { return '<button data-stop="' + o[0] + '" aria-pressed="' + (s.stop === o[0]) + '">' + o[1] + '</button>'; }).join("") + '</div></div>';
     document.getElementById("settings").innerHTML = h;
   }
   document.getElementById("settings").addEventListener("click", function (e) {
-    var b = e.target.closest("[data-set],[data-stop]"); if (!b) return;
+    var b = e.target.closest("[data-set],[data-stop],[data-night]"); if (!b) return;
     if (b.hasAttribute("data-set")) { var k = b.getAttribute("data-set"); FP.setSetting(k, !FP.settings()[k]); }
+    else if (b.hasAttribute("data-night")) FP.setSetting("night", b.getAttribute("data-night"));
     else FP.setSetting("stop", +b.getAttribute("data-stop"));
     renderSettings();
   });
@@ -315,7 +356,7 @@
   function renderSources() {
     document.getElementById("sources").innerHTML = STORY_ORDER.map(function (id) {
       var S = STORIES[id];
-      return '<div class="feature"><img src="' + S.art + '" alt=""><span><b>' + esc(S.title) + '</b>' + esc(S.ref) + '<span class="src-links"><a class="src-btn" href="' + S.page + '">Play</a><a class="src-btn" href="' + S.freescripture + '" rel="noopener" target="_blank">Read it on Free Scripture</a></span></span></div>';
+      return '<div class="feature"><img src="' + S.art + '" alt=""><span><b>' + esc(S.title) + '</b>' + esc(S.ref) + '<span class="src-links"><a class="src-btn" href="' + S.page + '">Play</a><a class="src-btn" href="' + S.freescripture + '" rel="noopener" target="_blank">Read it on Free Scripture</a>' + ((typeof GROWN_UPS !== "undefined" && GROWN_UPS[id] && GROWN_UPS[id].dlc) ? '<a class="src-btn" href="' + DLC_HOME + GROWN_UPS[id].dlc.u + '" rel="noopener" target="_blank">' + esc(GROWN_UPS[id].dlc.t) + '</a>' : '') + '</span></span></div>';
     }).join("");
   }
 
@@ -358,6 +399,75 @@
     });
   };
   show();
+})();
+</script>
+<script>
+/* v1.2: start here, this week's story, sharing, moving progress, version */
+(function () {
+  var esc = FP.esc, $ = function (id) { return document.getElementById(id); };
+  function say(el, txt, cls) { el.textContent = txt; el.className = "mv-msg" + (cls ? " " + cls : ""); }
+
+  /* start here: shown until hidden */
+  var st = $("start");
+  try { if (localStorage.getItem("fp_start_done")) st.style.display = "none"; } catch (e) {}
+  $("startHide").onclick = function () { try { localStorage.setItem("fp_start_done", "1"); } catch (e) {} st.style.display = "none"; };
+  st.addEventListener("click", function (e) {
+    if (!e.target.closest('[data-start="install"]')) return;
+    var card = $("installCard"), d = card && card.closest("details");
+    if (d) d.open = true;
+    if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  function showStart() { if (location.hash === "#start") { st.style.display = ""; st.scrollIntoView(); } }
+  showStart(); window.addEventListener("hashchange", showStart);
+
+  /* this week's story */
+  var sel = $("wkSel"), now = $("wkNow"), msg = $("wkMsg");
+  sel.innerHTML = STORY_ORDER.map(function (id) { return '<option value="' + id + '">' + esc(STORIES[id].title) + '</option>'; }).join("");
+  function showWeek() {
+    var w = FP.week();
+    if (w) { sel.value = w.id; var left = Math.max(1, Math.ceil((w.at + 8 * 86400000 - Date.now()) / 86400000));
+      now.innerHTML = 'Now showing: <b>' + esc(STORIES[w.id].title) + '</b>, for ' + left + ' more day' + (left === 1 ? '' : 's') + '.'; }
+    else now.textContent = "Home is choosing on its own right now.";
+  }
+  showWeek();
+  $("wkSet").onclick = function () { FP.setWeek(sel.value); showWeek(); say(msg, "Done. It’s on Home now.", "ok"); };
+  $("wkClear").onclick = function () { FP.setWeek(null); showWeek(); say(msg, ""); };
+  function done(r) { say(msg, r === "shared" ? "Shared." : r === "copied" ? "Link copied. Paste it into a text or email." : r === "cancelled" ? "" : "Couldn’t share from this browser.", r === "failed" ? "bad" : "ok"); }
+  $("wkShare").onclick = function () {
+    var S = STORIES[sel.value];
+    FP.share({ title: S.title + " on Fable Pixels", text: "This week’s story: " + S.title + ". Free Bible stories kids step inside.", url: FP.SITE + "index.html?week=" + sel.value }).then(done);
+  };
+  $("fpShare").onclick = function () {
+    FP.share({ title: "Fable Pixels", text: "Fable Pixels: free Bible stories kids step inside. Read aloud, no ads, no sign-up.", url: FP.SITE }).then(done);
+  };
+
+  /* move progress */
+  var mmsg = $("mvMsg");
+  $("mvSave").onclick = function () {
+    var blob = new Blob([JSON.stringify(FP.exportProgress(), null, 1)], { type: "application/json" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+    a.download = "fable-pixels-progress-" + new Date().toISOString().slice(0, 10) + ".json";
+    document.body.appendChild(a); a.click(); a.remove();
+    say(mmsg, "Saved. Send the file to the new device, then choose “Load progress file” there.", "ok");
+  };
+  function loaded(r) {
+    if (!r.ok) return say(mmsg, r.why, "bad");
+    say(mmsg, "Loaded. Refreshing…", "ok"); setTimeout(function () { location.reload(); }, 800);
+  }
+  $("mvFile").onchange = function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    var rd = new FileReader(); rd.onload = function () { loaded(FP.importProgress(String(rd.result))); }; rd.readAsText(f);
+  };
+  $("mvCopy").onclick = function () {
+    var code = FP.progressCode(); $("mvCode").value = code;
+    FP.copy(code).then(function (r) { say(mmsg, r === "copied" ? "Code copied. Text or email it to yourself, then paste it on the new device." : "Your code is in the box. Select it and copy it.", "ok"); });
+  };
+  $("mvLoad").onclick = function () {
+    var v = $("mvCode").value; if (!v.trim()) return say(mmsg, "Paste a code into the box first.", "bad");
+    loaded(FP.importProgress(v));
+  };
+
+  $("guVersion").textContent = "Fable Pixels version " + FP.VERSION;
 })();
 </script>
 </body>

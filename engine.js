@@ -6,7 +6,7 @@ function mulberry32(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s
 function hashSeed(s){var h=2166136261;for(var i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return h>>>0}
 function reducedMotion(){return window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches}
 
-/* pixel brand mark — the living FablePixels logo */
+/* pixel brand mark — the living Fable Pixels logo */
 var PIXEL_COLORS=["#FFBA4A","#A78BFA","#F48FB1","#FFD700","#6EE7B7","#FFBA4A","#A78BFA","#F48FB1","#FFD700"];
 function buildPixelBrand(el){
   if(!el)return;el.innerHTML="";

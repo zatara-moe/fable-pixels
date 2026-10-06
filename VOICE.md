@@ -1,4 +1,4 @@
-# The FablePixels storyteller voice
+# The Fable Pixels storyteller voice
 
 One voice, built from four classic storytellers, each with one job.
 Use this guide with `STORIES.md` whenever you write or edit a story.
