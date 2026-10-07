@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <title>Pixel painter: color-by-number Bible pictures | Fable Pixels</title>
-<meta name="description" content="Free color-by-number pixel pictures for kids: Noah's ark, the rainbow, the lost sheep and more. A new picture every day. No timer, no sign-up, nothing leaves your device.">
+<meta name="description" content="Color-by-number pixel pictures from Bible stories: Noah’s ark, the rainbow, the lost sheep and more, with a new picture every day. For kids 4 and up.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://fablepixels.com/pixels.html">
 <meta property="og:site_name" content="Fable Pixels">
@@ -22,7 +22,8 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="stories.css">
 <link rel="stylesheet" href="app.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://fablepixels.com/"}, {"@type": "ListItem", "position": 2, "name": "Play", "item": "https://fablepixels.com/games.html"}, {"@type": "ListItem", "position": 3, "name": "Pixel painter", "item": "https://fablepixels.com/pixels.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Pixel painter: Bible color by number", "url": "https://fablepixels.com/pixels.html", "description": "Color-by-number pixel pictures from Bible stories, with a new picture daily.", "learningResourceType": "Activity", "interactivityType": "active", "isAccessibleForFree": true, "inLanguage": ["en", "es"], "typicalAgeRange": "4-12", "educationalLevel": "Ages 4 and up", "audience": {"@type": "EducationalAudience", "educationalRole": "student", "audienceType": "Children"}, "about": {"@type": "Thing", "name": "Bible stories for kids"}, "isPartOf": {"@type": "WebSite", "@id": "https://fablepixels.com/#website", "name": "Fable Pixels"}, "publisher": {"@type": "NGO", "@id": "https://fablepixels.com/about.html#org", "name": "Hope for Americans"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://fablepixels.com/"}, {"@type": "ListItem", "position": 2, "name": "Puzzles", "item": "https://fablepixels.com/games.html"}, {"@type": "ListItem", "position": 3, "name": "Pixel painter", "item": "https://fablepixels.com/pixels.html"}]}</script>
 <style>
 /* ---- Pixel painter ---- */
 .px-top{display:flex;align-items:center;gap:10px;margin:16px 0 0;flex-wrap:wrap}
@@ -78,6 +79,7 @@ html.fp-calm .px-cell.want{animation:none}
 .px-reveal .arrow{font-size:34px;color:var(--k-ink3,#6F6A8A)}
 @media print{.topbar,.site-foot,.tabbar,.px-ask,.px-side,.px-top,.px-end .cover-btns{display:none!important}.pb-grid{box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
+<script>document.documentElement.className+=" fp-js";</script>
 </head>
 <body class="fpk" data-tab="play">
 <header class="topbar">
@@ -92,14 +94,14 @@ html.fp-calm .px-cell.want{animation:none}
     </nav>
   </div>
 </header>
-<main class="k-wrap">
-  <div id="pxView"><h1>Pixel painter</h1><p>Color by number. Tap a color, then tap or slide over the matching numbers.</p></div>
+<main class="k-wrap play-wrap">
+  <div id="pxView"><h1>Pixel painter</h1><p>Color by number. Tap a color, then tap or slide over the matching numbers.</p><div class="seo-only"><p>Color-by-number pixel pictures from Bible stories, like Noah’s ark, the rainbow and the lost sheep. Tap a color and fill its numbered squares until the picture appears. A new picture every day, ages 4 and up.</p></div></div>
 </main>
 <footer class="site-foot no-print">
   <div class="sf-line">
     <a class="sf-logo" href="index.html"><span class="px-grid sf-px"><span style="background:#F4845F"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span><span style="background:#C99BE0"></span><span style="background:#F4A6C8"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span></span>Fable Pixels</a>
     <span class="sf-credit">A <a href="about.html">Hope for Americans</a> project</span>
-    <nav class="sf-row" aria-label="For grown-ups"><a href="grown-ups.html" data-gate>Grown-ups</a><a href="about.html">About</a><a href="privacy.html">Privacy</a></nav>
+    <nav class="sf-row" aria-label="For grown-ups"><a href="grown-ups.html" data-gate>Grown-ups</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="es/" hreflang="es" lang="es">En español</a></nav>
   </div>
 </footer>
 <script src="engine.js"></script>
@@ -142,7 +144,7 @@ html.fp-calm .px-cell.want{animation:none}
       return '<a class="mini-card" href="pixels.html?p=' + P.id + '" data-pid="' + P.id + '"><span class="art" style="background:' + P.canvas + '">' + (done ? '<span class="tag played">★ Done</span>' : started ? '<span class="tag prog">Keep going</span>' : '') + '</span>' +
         '<span class="t">' + esc(P.title) + '</span><span class="meta">' + Object.keys(P.colors).length + ' colors</span></a>';
     }
-    view.innerHTML = '<div class="hub-head"><img src="img/3d/sparkles.png" alt=""><div><h1>Pixel painter</h1><p>Color by number. Tap a color, then tap or slide over its numbers until the picture appears. No timer, no score, and your picture is saved on this device.</p></div></div>' +
+    view.innerHTML = '<div class="play-top"><a class="back" href="games.html">← Puzzles</a></div>' + '<div class="hub-head"><img src="img/3d/sparkles.png" alt=""><div><h1>Pixel painter</h1><p>Color by number. Tap a color, then tap or slide over its numbers until the picture appears. Your picture is saved on this device.</p></div></div>' +
       '<a class="px-daily" href="pixels.html?p=' + D.id + '" id="pxDaily"><span class="pd-art" style="background:' + D.canvas + '"></span><span><span class="pd-tag">Pixel of the day</span><b>' + esc(D.title) + '</b><span class="pd-sub">' + esc(D.hint) + '</span></span></a>' +
       '<div class="sec-head"><h2>All pictures</h2></div><div class="mini-grid">' + PIXELS.map(card).join("") + '</div>';
     document.querySelector("#pxDaily .pd-art").appendChild(stamped(D.id) ? (function () { var i = document.createElement("img"); i.src = D.art; i.alt = ""; return i; })() : preview(D, 72));

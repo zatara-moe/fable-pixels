@@ -71,6 +71,39 @@
     paint(); document.addEventListener("fp-settings", paint);
   }
 
+  /* ---------- read it to me, on the puzzle pages (for kids who don't read yet, or read slowly) ----------
+     A speaker button on each page header (title + what to do), on the word-search word list,
+     and on the crossword clue. Uses the same voice as the stories. */
+  var SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="#3A2E8C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z M16 9a4 4 0 0 1 0 6 M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
+  function hearBtn(label, getText) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "hear-pg"; b.setAttribute("aria-label", label); b.innerHTML = SPK;
+    b.addEventListener("click", function () { var t = getText(); if (t && FP.speak) FP.speak([{ text: t }]); });
+    return b;
+  }
+  function addHearButtons() {
+    if (!/(games|build|pixels|find-it|order|who-said-it|word-search|crossword|passport)\.html$/.test(location.pathname)) return;
+    function heads() {
+      document.querySelectorAll(".hub-head").forEach(function (h) {
+        if (h.querySelector(".hear-pg") || h.querySelector('[aria-label*="Hear"], .round')) return;
+        h.appendChild(hearBtn("Hear this page", function () {
+          var t = h.querySelector("h1, h2"), d = h.querySelector("p");
+          return ((t ? t.textContent.trim() + ". " : "") + (d ? d.textContent.trim() : "")).replace(/\s+/g, " ");
+        }));
+      });
+      var bank = document.querySelector(".bank-head");
+      if (bank && !bank.querySelector(".hear-pg")) bank.insertBefore(hearBtn("Hear the words to find", function () {
+        var w = [].map.call(document.querySelectorAll("#words .wd:not(.found), #words > *:not(.found)"), function (x) { return x.textContent.replace(/\d+$/, "").trim().toLowerCase(); }).filter(Boolean);
+        return (document.getElementById("bkLabel") || {}).textContent + ". " + w.join(", ");
+      }), bank.lastElementChild);
+      var cb = document.getElementById("clueBar");
+      if (cb && !cb.querySelector(".hear-pg")) cb.insertBefore(hearBtn("Hear the clue", function () {
+        return (document.getElementById("cbDir") || {}).textContent + ". " + ((document.getElementById("cbText") || {}).textContent || "").replace(/^\d+\.?\s*/, "");
+      }), document.getElementById("nextClue"));
+    }
+    heads();
+    if (window.MutationObserver) new MutationObserver(function () { heads(); }).observe(document.body, { childList: true, subtree: true });
+  }
+
   /* ---------- two rooms behind a sticky switch (Puzzles, Passport) ----------
      <nav id=… class="room-switch" role="tablist"> with <button role="tab" data-room="bible|storybook" aria-controls="panelId">.
      The first room is the default; any other room is opened by #room in the URL.
@@ -279,8 +312,18 @@
   /* once it's on the home screen, quietly save everything for offline */
   if (FP.isInstalled() && !FP.offlineSaved()) window.addEventListener("load", function () { setTimeout(function () { FP.saveOffline(); }, 4000); });
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { buildTabs(); buildGrownLock(); buildGate(); netLine(); buildNightSwitch(); buildLangPill(); });
-  else { buildTabs(); buildGrownLock(); buildGate(); netLine(); buildNightSwitch(); buildLangPill(); }
+  /* ---------- the story page's grown-up panel ("If your child asks", "What the Bible says") in Spanish ---------- */
+  function guSpanish() {
+    var pill = document.querySelector('.panel a[hreflang="es"]');
+    if (pill && FP.kidLang && FP.kidLang() === "es") { pill.href = location.pathname.split("/").pop() + "?lang=en"; pill.hreflang = "en"; pill.lang = "en"; pill.textContent = "Play in English"; }
+    if (!FP.lang || FP.lang() !== "es" || !window.ES || !ES.stories || !window.FP_STORY) return;
+    var g = ES.stories[window.FP_STORY]; if (!g) return;
+    var h = document.querySelector(".gu-ask"), w = document.querySelector(".gu-what");
+    if (h && g.q) { h.textContent = "Si tu hijo o hija pregunta: “" + g.q + "”"; var p = h.nextElementSibling; if (p && g.a) p.textContent = g.a; }
+    if (w && g.what) { w.querySelector("summary").textContent = "Lo que dice la Biblia"; w.querySelector("p").textContent = g.what; }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function () { buildTabs(); buildGrownLock(); buildGate(); netLine(); buildNightSwitch(); buildLangPill(); addHearButtons(); guSpanish(); });
+  else { buildTabs(); buildGrownLock(); buildGate(); netLine(); buildNightSwitch(); buildLangPill(); addHearButtons(); guSpanish(); }
 })();
 
 /* The puzzle worlds still store a plain emoji as their icon (worlds.js).

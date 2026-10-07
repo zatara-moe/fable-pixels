@@ -1,6 +1,8 @@
 # Fable Pixels
 
-> Free, ad-free, interactive Bible stories for kids ages 4–12. Children decide what they would do as the characters, then hear what really happened in the Bible. Every line is read aloud. Designed for dyslexic, ADHD and autistic kids: no timers, no scores, no wrong answers, calm mode and wide-letter settings. No accounts or tracking; progress stays on the device. A project of Hope for Americans, a nonprofit in Flagstaff, Arizona.
+> Free, interactive Bible stories and Bible puzzles for kids ages 4–12, in English and Spanish. Children decide what they would do as the characters, then find out what really happened in the Bible. Designed for every kind of mind, including dyslexic, ADHD and autistic kids: the Lexend typeface, a hear button on every page, a calm mode where nothing moves or changes screen on its own, gentle wrong answers and hints. No accounts or tracking; progress stays on the device. A project of Hope for Americans, a nonprofit in Flagstaff, Arizona.
+
+Full grown-up notes for every story (what the Bible says, and an honest answer to the question kids ask most): https://fablepixels.com/llms-full.txt
 
 ## Bible stories
 
@@ -69,6 +71,26 @@
 - [Grown-ups corner](https://fablepixels.com/grown-ups.html): For parents: see the choices your child made in each Fable Pixels Bible story, get a question to talk about, and set up read-aloud, wide letters and calm mode.
 - [About Fable Pixels](https://fablepixels.com/about.html): Fable Pixels is a free, ad-free set of read-aloud Bible stories where kids make the choices, built for every kind of mind. A Hope for Americans project.
 - [We collect nothing](https://fablepixels.com/privacy.html): Fable Pixels collects nothing: no accounts, no ads, no tracking. Progress is saved only on your own device.
+
+## En español
+
+- [Historias bíblicas interactivas para niños](https://fablepixels.com/es/): the Spanish front door. All 40 stories, the Bible puzzles and the grown-up notes are in Latin American Spanish (tú, U.S. and Mexican family usage). Any page opens in Spanish with `?lang=es`, for example https://fablepixels.com/jonah-and-the-big-fish.html?lang=es. The Spanish is a reviewed draft awaiting a native reader's sign-off.
+
+## How the stories are made
+
+- Every story retells the Berean Standard Bible text (public domain), via freescripture.org. Key verses are quoted. Choices never change what happened: the child's choice is compared with “what really happened.”
+- Anything invented for play is marked as invented. Hard parts (death, judgment, drowning) are told plainly at a child's level; the grown-up note names what was left out.
+- Jesus is never pictured; God is shown as sparkles. On kids' screens God's name is written “Lord” (Spanish “Señor”), not in capitals.
+- Storybook puzzle worlds (Winnie-the-Pooh, Alice, Oz, Sherlock Holmes, Aesop) use only the public-domain books and are kept separate from the Bible puzzles, labeled “not a Bible story.”
+
+## Common questions
+
+- **Is it free?** Yes. No accounts, no purchases, no ads.
+- **What ages?** 4 to 12. Every story and puzzle shows its own age range.
+- **Is it in Spanish?** Yes, the whole kids' side and the grown-up notes: https://fablepixels.com/es/
+- **Is it good for kids with autism, ADHD or dyslexia?** It was designed for them: Lexend type, hear buttons, calm mode (nothing moves by itself; the child taps “Next”), no timers, big tap targets.
+- **Which church is behind it?** Hope for Americans, a nonprofit stewarded by a Lutheran church in Flagstaff, Arizona. The stories stay with the Bible text and leave doctrine to the grown-ups (see Luther's World and Digital Lutheran Church).
+- **Does it work offline?** Yes, it installs to the home screen and works without a connection once opened.
 
 ## Sister sites
 

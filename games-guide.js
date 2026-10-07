@@ -39,3 +39,20 @@
 /* ---------- the two rooms: Bible puzzles | Storybook worlds ----------
    A sticky switch under the top bar (FP.rooms in app.js). games.html#storybook opens the second room. */
 if (window.FP && FP.rooms) FP.rooms("roomSwitch");
+
+/* ---------- one-time question: calm mode (asked once, on the Puzzles tab) ---------- */
+(function () {
+  var box = document.getElementById("calmAsk"); if (!box || !window.FP) return;
+  var asked; try { asked = localStorage.getItem("fp_calmask"); } catch (e) { asked = "1"; }
+  if (asked || (FP.settings && FP.settings().calm)) return;
+  box.hidden = false;
+  box.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-calm]"); if (!b) return;
+    try { localStorage.setItem("fp_calmask", "1"); } catch (e2) {}
+    if (b.getAttribute("data-calm") === "yes") {
+      FP.setSetting("calm", true);
+      box.innerHTML = '<img src="img/3d/turtle.png" alt=""><div class="ca-t"><b>Calm mode is on.</b><span>A grown-up can turn it off in the grown-ups corner.</span></div>';
+      if (FP.say) FP.say("Calm mode is on.");
+    } else box.hidden = true;
+  });
+})();

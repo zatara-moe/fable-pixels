@@ -502,7 +502,7 @@ var STORIES = {
     ref:"1 Samuel 16–17", theme:"brave", art:IMG("giant"),
     cover:"linear-gradient(135deg,#FFE3C2 0%,#E8935A 100%)", minutes:9,
     freescripture:"https://freescripture.org/stories/david-and-goliath/",
-    verse:{ t:"“…For man sees the outward appearance, but the LORD sees the heart.”", r:"1 Samuel 16:7" },
+    verse:{ t:"“…For man sees the outward appearance, but the Lord sees the heart.”", r:"1 Samuel 16:7" },
     acts:[ {name:"The Choosing", img:IMG("crown")}, {name:"The Giant", img:IMG("giant")}, {name:"The Shepherd", img:IMG("ewe")}, {name:"The Battle", img:IMG("rock")} ],
     scenes:[
       { type:"choice", act:0, bg:BG.home, speaker:PIP, pov:"Now YOU are Samuel!",
@@ -571,7 +571,7 @@ var STORIES = {
 
       { type:"choice", act:3, bg:BG.far, speaker:{img:IMG("david"),name:"David"},
         props:[ {img:IMG("david"),x:24,y:60,s:150,name:"David"}, {img:IMG("rock"),x:40,y:72,s:80,name:"Five smooth stones"}, {img:IMG("giant"),x:72,y:46,s:280,name:"Goliath, coming closer"} ],
-        line:"You come at me with a sword and a spear. But I come in the name of the LORD.",
+        line:"You come at me with a sword and a spear. But I come in the name of the Lord.",
         ask:"The giant is coming closer. What do you do?",
         choices:[ {img:IMG("run"),label:"Run away"}, {img:IMG("rock"),label:"Run toward him"} ],
         taken:1, who:"David chose",
@@ -582,7 +582,7 @@ var STORIES = {
 
       { type:"lens", act:3, bg:BG.sky, speaker:PIP,
         props:[ {img:IMG("david"),x:36,y:58,s:170,name:"David"}, {img:IMG("rock"),x:56,y:70,s:80,name:"One small stone"}, {img:IMG("crown"),x:76,y:40,s:110,name:"One day, David would be king"} ],
-        line:"Everyone thought this battle was about who was biggest. David knew better. He said, “The battle belongs to the LORD.”",
+        line:"Everyone thought this battle was about who was biggest. David knew better. He said, “The battle belongs to the Lord.”",
         ask:"How do you want to understand how David won?",
         lenses:[
           { k:"reason", shows:"Think it through: a sling throws a stone very fast. David used what he was good at, instead of what everyone else used.", misses:"Thinking only about slings and stones misses what David said: he was trusting God, not just his aim." },
@@ -833,7 +833,7 @@ var STORIES = {
     scenes:[
       { type:"choice", act:0, bg:BG.far, speaker:{img:IMG("naomi"),name:"Naomi"}, pov:"Now YOU are Ruth!",
         props:[ {img:IMG("naomi"),x:22,y:56,s:170,name:"Naomi, your mother-in-law"}, {img:IMG("ruth"),x:48,y:58,s:160,name:"You, Ruth"}, {img:IMG("orpah"),x:72,y:58,s:150,name:"Orpah, going home"}, {img:IMG("houses"),x:90,y:46,s:90,name:"Bethlehem, far away"} ],
-        line:"My husband and my sons have died, and I’m going home to Bethlehem. Go back to your mothers, my daughters. May the LORD be kind to you.",
+        line:"My husband and my sons have died, and I’m going home to Bethlehem. Go back to your mothers, my daughters. May the Lord be kind to you.",
         calmLine:"Very sad things have happened in my family, and I’m going home to Bethlehem. Go back to your mothers, my daughters.",
         ask:"Orpah kisses Naomi goodbye and goes home. What do you do?",
         choices:[ {img:IMG("home"),label:"Go back home too"}, {img:IMG("walk"),label:"Stay with Naomi"} ],
@@ -877,7 +877,7 @@ var STORIES = {
 
       { type:"lens", act:2, bg:BG.harvest, speaker:{img:IMG("boaz"),name:"Boaz"},
         props:[ {img:IMG("boaz"),x:30,y:56,s:170,name:"Boaz"}, {img:IMG("ruth"),x:66,y:58,s:160,name:"Ruth"} ],
-        line:"I’ve heard all you did for Naomi. You left your own family to come to a land you didn’t know. May the LORD reward you.",
+        line:"I’ve heard all you did for Naomi. You left your own family to come to a land you didn’t know. May the Lord reward you.",
         ask:"Why was Boaz so kind to a stranger?",
         lenses:[
           { k:"memory",    shows:"Remember it: people told Boaz what Ruth had done for Naomi. Stories about kindness travel fast.", misses:"Boaz only heard part of Ruth’s story. You can’t know everything about someone from what people say." },
@@ -887,7 +887,7 @@ var STORIES = {
 
       { type:"choice", act:2, bg:BG.home, speaker:{img:IMG("naomi"),name:"Naomi"},
         props:[ {img:IMG("naomi"),x:26,y:56,s:170,name:"Naomi, starting to smile"}, {img:IMG("rice"),x:50,y:66,s:130,name:"So much barley!"}, {img:IMG("bread"),x:66,y:66,s:90,name:"Ruth’s saved lunch"}, {img:IMG("ruth"),x:82,y:58,s:150,name:"Ruth"} ],
-        line:"Look at all this grain! Whose field were you in? Boaz? He’s part of our family! May the LORD bless him!",
+        line:"Look at all this grain! Whose field were you in? Boaz? He’s part of our family! May the Lord bless him!",
         ask:"Ruth saved some of her lunch. What should she do with it?",
         choices:[ {img:IMG("bread"),label:"Give it to Naomi"}, {img:IMG("moneybag"),label:"Keep it for tomorrow"} ],
         taken:0, who:"Ruth chose",
@@ -1181,7 +1181,7 @@ var STORIES = {
 
       { type:"choice", act:2, bg:BG.storm, speaker:PIP,
         props:[ {img:IMG("rain"),x:26,y:26,s:120,name:"Rain, rain, rain"}, {img:IMG("ark"),x:52,y:56,s:230,name:"The ark, floating"}, {img:IMG("wave"),x:82,y:72,s:110,name:"Rising water",calmHide:true}, {img:IMG("rain"),x:80,y:22,s:100,name:"More rain"} ],
-        line:"Noah’s family and the animals went inside. Then the LORD shut them in, and the rain fell for forty days and forty nights.",
+        line:"Noah’s family and the animals went inside. Then the Lord shut them in, and the rain fell for forty days and forty nights.",
         ask:"It’s dark and noisy inside the ark, and it keeps raining. What would you do?",
         choices:[ {img:IMG("tears"),label:"Worry the whole time"}, {img:IMG("hearthands"),label:"Take care of the animals"} ],
         taken:null, who:"",
@@ -1673,7 +1673,7 @@ var STORIES = {
     ref:"Exodus 14:5–31; 15:20–21", theme:"brave", art:IMG("wave"),
     cover:"linear-gradient(135deg,#CDEBFF 0%,#6AA6E4 100%)", minutes:8,
     freescripture:"https://freescripture.org/stories/crossing-the-red-sea/",
-    verse:{ t:"“The LORD will fight for you; you need only to be still.”", r:"Exodus 14:14" },
+    verse:{ t:"“The Lord will fight for you; you need only to be still.”", r:"Exodus 14:14" },
     acts:[ {name:"Leaving", img:IMG("cloud")}, {name:"Trapped", img:IMG("pharaoh")}, {name:"The path", img:IMG("wave")}, {name:"The song", img:IMG("music")} ],
     scenes:[
       { type:"choice", act:0, bg:BG.hot, speaker:PIP, pov:"Now YOU are a kid leaving Egypt!",
@@ -1755,7 +1755,7 @@ var STORIES = {
     ref:"Exodus 19:16–20:21", theme:"trust", art:IMG("scroll2"),
     cover:"linear-gradient(135deg,#FFF0B3 0%,#F6B26B 100%)", minutes:8,
     freescripture:"https://freescripture.org/stories/the-ten-commandments/",
-    verse:{ t:"“I am the LORD your God, who brought you out of the land of Egypt, out of the house of slavery.”", r:"Exodus 20:2" },
+    verse:{ t:"“I am the Lord your God, who brought you out of the land of Egypt, out of the house of slavery.”", r:"Exodus 20:2" },
     acts:[ {name:"The mountain", img:IMG("mountain")}, {name:"The words", img:IMG("scroll2")}, {name:"Trying them", img:IMG("home")} ],
     scenes:[
       { type:"choice", act:0, bg:BG.storm, speaker:PIP, pov:"Now YOU are at the foot of the mountain!",
@@ -1836,7 +1836,7 @@ var STORIES = {
     ref:"Genesis 12:1–9; 15:1–6; 21:1–7", theme:"trust", art:IMG("nightstars"),
     cover:"linear-gradient(135deg,#2A2F66 0%,#7FB0EE 100%)", minutes:7,
     freescripture:"https://freescripture.org/stories/gods-promise-to-abraham/",
-    verse:{ t:"“Abram believed the LORD, and it was credited to him as righteousness.”", r:"Genesis 15:6" },
+    verse:{ t:"“Abram believed the Lord, and it was credited to him as righteousness.”", r:"Genesis 15:6" },
     acts:[ {name:"Go", img:IMG("camel")}, {name:"The stars", img:IMG("nightstars")}, {name:"The wait", img:IMG("hourglass")}, {name:"Laughter", img:IMG("baby2")} ],
     scenes:[
       { type:"choice", act:0, bg:BG.far, speaker:PIP, pov:"Now YOU are Abram!",
@@ -2446,7 +2446,7 @@ var STORIES = {
     ref:"1 Samuel 1:1–28; 2:1–2", theme:"feelings", art:IMG("pray"),
     cover:"linear-gradient(135deg,#F7E2E0 0%,#C8564F 100%)", minutes:6,
     freescripture:"https://freescripture.org/stories/hannahs-prayer/",
-    verse:{ t:"“I prayed for this boy, and since the LORD has granted me what I asked of Him, I now dedicate the boy to the LORD.”", r:"1 Samuel 1:27–28" },
+    verse:{ t:"“I prayed for this boy, and since the Lord has granted me what I asked of Him, I now dedicate the boy to the Lord.”", r:"1 Samuel 1:27–28" },
     acts:[ {name:"No child", img:IMG("tears")}, {name:"The prayer", img:IMG("pray")}, {name:"Eli", img:IMG("oldman")}, {name:"Samuel", img:IMG("baby2")} ],
     scenes:[
       { type:"choice", act:0, bg:BG.home, speaker:PIP, pov:"Now YOU are Hannah!",
@@ -3017,7 +3017,7 @@ var STORIES = {
     ref:"Genesis 37–41", theme:"feelings", art:IMG("coat"),
     cover:"linear-gradient(135deg,#FFE0E8 0%,#B98BE0 100%)", minutes:9,
     freescripture:"https://freescripture.org/stories/joseph-and-his-brothers/",
-    verse:{ t:"“…the LORD was with him and extended kindness to him…”", r:"Genesis 39:21" },
+    verse:{ t:"“…the Lord was with him and extended kindness to him…”", r:"Genesis 39:21" },
     acts:[ {name:"The Coat", img:IMG("coat")}, {name:"The Pit", img:IMG("hole")}, {name:"The Prison", img:IMG("lock")}, {name:"The Palace", img:IMG("pharaoh")} ],
     scenes:[
       { type:"lens", act:0, bg:BG.field, speaker:PIP,
@@ -3070,7 +3070,7 @@ var STORIES = {
         taken:1, who:"Joseph chose",
         same:"Joseph kept going too!",
         diff:"Joseph kept working and helping.",
-        why:"The Bible says the LORD was with Joseph, even in prison. Soon the warden put him in charge of all the other prisoners.",
+        why:"The Bible says the Lord was with Joseph, even in prison. Soon the warden put him in charge of all the other prisoners.",
         trait:"loyalty", grownAsk:"What helps you keep going when something isn’t fair?" },
 
       { type:"choice", act:3, bg:BG.palace, speaker:{img:IMG("pharaoh"),name:"Pharaoh, king of Egypt"},
@@ -3437,7 +3437,7 @@ var STORIES = {
 
       { type:"lens", act:2, bg:BG.far, speaker:{img:IMG("sparkles"),name:"God"},
         props:[ {img:IMG("moses"),x:28,y:58,s:160,name:"Moses"}, {img:IMG("heart"),x:56,y:40,s:100,name:"Chosen anyway"}, {img:IMG("bush"),x:80,y:56,s:130,name:"The bush"} ],
-        line:"Who gave people their mouths? Is it not I, the LORD? Now go! I will help you as you speak.",
+        line:"Who gave people their mouths? Is it not I, the Lord? Now go! I will help you as you speak.",
         ask:"How do you want to look at what God said?",
         lenses:[
           { k:"emotion", shows:"Feel it: when something is hard for you, it’s easy to feel like you’re not good enough.", misses:"Feeling “not good enough” isn’t the same as being not good enough. God chose Moses, slow speech and all." },
@@ -3485,7 +3485,7 @@ var STORIES = {
 
       { type:"choice", act:1, bg:BG.hot, speaker:{img:IMG("elijah"),name:"Elijah"},
         props:[ {img:IMG("tree"),x:42,y:48,s:200,name:"A broom tree"}, {img:IMG("elijahsleep"),x:40,y:70,s:100,name:"Elijah, so tired"}, {img:IMG("tears"),x:72,y:40,s:80,name:"A very sad heart"} ],
-        line:"I have had enough, LORD.",
+        line:"I have had enough, Lord.",
         ask:"Elijah is so tired and so sad. What do you think he needs most?",
         choices:[ {img:IMG("book"),label:"A talking-to"}, {img:IMG("bread"),label:"Food and sleep"} ],
         taken:1, who:"God chose",
@@ -4212,10 +4212,10 @@ var OLDER = {
         why:"For forty days, the whole army found reasons to stay in line. Nobody wanted to be the first to volunteer to lose." },
       { line:"David showed up with lunch for his brothers and started asking questions. His big brother told him, in front of everyone, that he was just a show-off.",
         why:"David said, “What have I done now? It was just a question.” Then he walked away and kept asking. Not every argument needs winning." },
-      { line:"I’ve chased off lions and bears to save my father’s sheep. The LORD who rescued me from them will rescue me from this giant." },
+      { line:"I’ve chased off lions and bears to save my father’s sheep. The Lord who rescued me from them will rescue me from this giant." },
       { line:"Saul dressed David in his own armor, which is like being handed your dad’s suit for a job interview. It didn’t fit, and David couldn’t walk.",
         why:"David took it all off. He went to fight with five stones and a sling, the tools he actually knew how to use." },
-      { line:"You come against me with sword and spear and javelin, but I come against you in the name of the LORD of Hosts.",
+      { line:"You come against me with sword and spear and javelin, but I come against you in the name of the Lord of Hosts.",
         why:"Goliath laughed at him. Then David ran at him, slung one stone, and the giant fell face-first. The stone did the work. The other four just watched." },
       { line:"The army had spent forty days measuring Goliath. David took about five minutes, and his measurement came out different." }
     ],
@@ -4275,7 +4275,7 @@ var OLDER = {
         why:"He gave her water, lunch and a safe place to work. Then he told his workers to leave extra grain for her on purpose, and not to make a fuss about it." },
       {},
       { line:"Ruth came home with a huge sack of barley. Naomi asked whose field it was, and when she heard the name Boaz, things suddenly got interesting.",
-        why:"Ruth handed over her saved lunch too. Naomi, who had wanted to be called Bitter, said, “May the LORD bless him!” It was the first hopeful thing she’d said in a while." },
+        why:"Ruth handed over her saved lunch too. Naomi, who had wanted to be called Bitter, said, “May the Lord bless him!” It was the first hopeful thing she’d said in a while." },
       { line:"Boaz wanted to marry Ruth, but by the custom of the time, a closer relative had first say. Boaz could have quietly ignored that. He didn’t.",
         why:"He settled it at the town gate in front of ten leaders. The other man said no and handed over his sandal, which was how you sealed a deal back then." },
       { line:"Ruth and Boaz had a son named Obed. Obed had a son named Jesse, and Jesse had a son named David. Yes, that David. The one with the sling." }
@@ -4328,7 +4328,7 @@ var OLDER = {
       { line:"Building the ark took a very long time. Picture books like to add laughing neighbors. Genesis doesn’t mention any, which suggests the writer thought the boat was the point, not the audience." },
       { line:"The animals arrived two by two, including the ones nobody would pick: beetles, snakes and things with too many legs.",
         why:"God’s instructions said every kind. Not the useful ones, not the cute ones. Every kind. Noah ran a floating zoo with no gift shop." },
-      { line:"Then the LORD shut them in. The rain lasted forty days, and the water stayed for months. Nobody wrote down what it smelled like in there, which was probably kind.",
+      { line:"Then the Lord shut them in. The rain lasted forty days, and the water stayed for months. Nobody wrote down what it smelled like in there, which was probably kind.",
         why:"Genesis says God remembered Noah and every animal in the ark. In the Bible, God remembering usually means God is about to act." },
       { line:"The ark settled on the mountains of Ararat. Noah sent out a raven, which just flew back and forth, and then a dove, which was more helpful.",
         why:"Noah waited a week, then another, sending the dove each time. The olive leaf told him the water was going down. Patience isn’t exciting, but it got everyone out alive." },
@@ -4380,7 +4380,7 @@ var OLDER = {
         why:"Reuben talked them into throwing Joseph in a pit instead, planning to sneak back and rescue him. It was brave, but it was only half a plan." },
       { line:"While Reuben was away, Judah suggested selling him. Twenty pieces of silver later, he was gone. Then they dipped his robe in goat’s blood and let their father draw his own conclusions." },
       { line:"Joseph went from favorite son to slave in a stranger’s house, then to prison for something he hadn’t done. If anyone in the Bible had earned a long sulk, it was Joseph.",
-        why:"Instead he kept working, and the Bible keeps repeating one line: the LORD was with Joseph. The warden ended up putting him in charge of the whole prison." },
+        why:"Instead he kept working, and the Bible keeps repeating one line: the Lord was with Joseph. The warden ended up putting him in charge of the whole prison." },
       { line:"Pharaoh had dreams no one could explain. Someone finally remembered the young prisoner who was good with dreams, and Joseph was cleaned up and rushed to the palace.",
         why:"This was Joseph’s chance to make himself look impressive. Instead he said, “I can’t do it. God will give Pharaoh an answer.” The dreamer had grown up." },
       { line:"At thirty, Joseph was running Egypt’s food supply. He had the job, the power and the palace. He had no idea what he’d do if his brothers walked in." }
@@ -4462,7 +4462,7 @@ var OLDER = {
     scenes:[
       { line:"Elijah had just had the biggest day of his life as a prophet. Then Queen Jezebel promised he’d be dead by tomorrow. He ran, all the way out of the country.",
         why:"It’s worth noticing that even one of the boldest prophets in the Bible could go from brave to terrified overnight. Courage isn’t a permanent setting." },
-      { line:"I have had enough, LORD.",
+      { line:"I have had enough, Lord.",
         why:"God didn’t answer with a lecture or a list of Elijah’s mistakes. An angel brought warm bread and water, and Elijah slept again. Sometimes the holiest thing is a nap." },
       { line:"The angel came back a second time: get up and eat, or the journey will be too much for you. Even angels, apparently, know that you can’t run on empty." },
       { line:"Elijah walked forty days to God’s mountain and slept in a cave. God asked a very simple question: “What are you doing here, Elijah?”",

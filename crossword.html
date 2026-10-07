@@ -29,7 +29,7 @@
 <style>
 .puzzle-area{padding:22px 0 0}
 .pa-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;flex-wrap:wrap}
-.pa-badge{font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:4px;background:var(--ink);color:var(--paper)}
+.pa-badge{font-size:1rem;font-weight:700;letter-spacing:0;text-transform:none;padding:0;background:none;color:var(--w-acc-deep,var(--ink));margin:8px 8px 0 0!important;display:inline-block}
 .pa-meta{font-size:.82rem;color:var(--ink3)}
 .pa-world{display:flex;align-items:center;gap:10px;margin-bottom:3px}
 .pa-sil{width:34px;height:34px;flex-shrink:0;font-size:1.7rem;display:flex;align-items:center;justify-content:center}
@@ -37,9 +37,9 @@
 .pa-flavor{font-family:var(--story);font-size:.96rem;color:var(--acc-deep);margin-bottom:12px}
 
 /* the puzzle "sheet" - an activity book page */
-.sheet{background:#fffdf8;border:1px solid var(--rule);border-radius:14px;
-  box-shadow:0 4px 24px -8px rgba(60,45,20,.18),0 1px 3px rgba(60,45,20,.08);
-  padding:22px 20px 24px;margin-bottom:14px}
+.sheet{background:linear-gradient(180deg,var(--w-acc-soft,#F6ECD2),var(--w-paper2,#FBF4E4));border:2px solid var(--w-found,#F0E4C6);border-radius:24px;
+  box-shadow:0 10px 30px rgba(60,45,120,.10);
+  padding:18px 14px 20px;margin-bottom:14px}
 .sheet-head{text-align:center;margin-bottom:16px}
 .sheet-progress{display:flex;align-items:center;gap:10px;max-width:280px;margin:12px auto 0}
 .sheet-progress .track{flex:1;height:6px;background:var(--paper2);border-radius:6px;overflow:hidden}
@@ -52,7 +52,7 @@
 .xc{position:relative;width:var(--cell,34px);height:var(--cell,34px);background:#fff;
   display:flex;align-items:center;justify-content:center;
   font-weight:700;font-size:calc(var(--cell,34px)*.5);color:var(--ink);
-  cursor:pointer;border:1px solid var(--ink3);text-transform:uppercase;margin:-0.5px}
+  cursor:pointer;border:1px solid #A9A0C6;text-transform:uppercase;margin:-0.5px}
 .xc.block{background:transparent;cursor:default;border:none;margin:0}
 .xc.active{background:var(--acc-soft);box-shadow:inset 0 0 0 2px var(--acc);z-index:2;border-color:var(--acc)}
 .xc.inword{background:var(--acc-soft)}
@@ -73,6 +73,12 @@
 .clue-bar .cb-nav{background:#fff;border:1px solid var(--acc);color:var(--acc-deep);width:34px;height:34px;border-radius:8px;
   font-size:1.1rem;font-weight:700;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center}
 .clue-bar .cb-nav:hover{background:var(--acc);color:#fff}
+/* the word you're working on, big: the grid is the map, the strip is where you play */
+.clue-bar{flex-wrap:wrap}
+.cb-strip{flex-basis:100%;display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+.cb-strip:empty{display:none}
+.cb-strip .cs{width:40px;height:44px;border:2px solid var(--acc);border-radius:8px;background:#fff;color:var(--ink);font:700 1.4rem/1 var(--body);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.cb-strip .cs.on{border-color:var(--acc-deep);box-shadow:0 0 0 3px var(--acc-deep)}
 
 /* controls */
 .ctrl-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;justify-content:space-between}
@@ -127,7 +133,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Fable Pixels">
 <link rel="stylesheet" href="app.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://fablepixels.com/"}, {"@type": "ListItem", "position": 2, "name": "Play", "item": "https://fablepixels.com/games.html"}, {"@type": "ListItem", "position": 3, "name": "Crossword", "item": "https://fablepixels.com/crossword.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Bible crossword for kids", "url": "https://fablepixels.com/crossword.html", "description": "Crosswords with gentle clues about people and places from Bible stories.", "learningResourceType": "Puzzle", "interactivityType": "active", "isAccessibleForFree": true, "inLanguage": ["en", "es"], "typicalAgeRange": "7-12", "educationalLevel": "Ages 7 and up", "audience": {"@type": "EducationalAudience", "educationalRole": "student", "audienceType": "Children"}, "about": {"@type": "Thing", "name": "Bible stories for kids"}, "isPartOf": {"@type": "WebSite", "@id": "https://fablepixels.com/#website", "name": "Fable Pixels"}, "publisher": {"@type": "NGO", "@id": "https://fablepixels.com/about.html#org", "name": "Hope for Americans"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://fablepixels.com/"}, {"@type": "ListItem", "position": 2, "name": "Puzzles", "item": "https://fablepixels.com/games.html"}, {"@type": "ListItem", "position": 3, "name": "Crossword", "item": "https://fablepixels.com/crossword.html"}]}</script>
 </head>
 <body class="fpk game" data-tab="play">
 
@@ -144,17 +151,16 @@
   </div>
 </header>
 
-<main class="col">
+<main class="col play-wrap">
   <div class="puzzle-area">
-    <div class="pa-head">
-      <h1 class="pa-badge" style="margin:0">Crossword</h1>
-      <span class="pa-meta" id="paMeta"></span>
+    <div class="pa-head play-top">
+      <a class="world-back" id="wBack" href="games.html"></a><span class="spacer"></span>
+      <span class="pa-meta play-count" id="paMeta"></span>
     </div>
+    <h1 class="pa-badge">Crossword</h1><span class="world-kind" id="wKind"></span>
 
     <div class="sheet">
       <div class="sheet-head">
-        <a class="world-back" id="wBack" href="games.html"></a>
-    <span class="world-kind" id="wKind" style="align-self:center"></span>
         <div class="pa-world" style="justify-content:center">
           <div class="pa-sil" id="paSil"></div>
           <span class="pa-name" id="paName"></span>
@@ -177,6 +183,7 @@
       <span class="cb-dir" id="cbDir">Across</span>
       <span class="cb-text" id="cbText">—</span>
       <button class="cb-nav" id="nextClue">›</button>
+      <div class="cb-strip" id="cbStrip" aria-hidden="true"></div>
     </div>
 
     <div class="ctrl-row">
@@ -221,7 +228,7 @@
   <div class="sf-line">
     <a class="sf-logo" href="index.html"><span class="px-grid sf-px"><span style="background:#F4845F"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span><span style="background:#C99BE0"></span><span style="background:#F4A6C8"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span></span>Fable Pixels</a>
     <span class="sf-credit">A <a href="about.html">Hope for Americans</a> project</span>
-    <nav class="sf-row" aria-label="For grown-ups"><a href="grown-ups.html" data-gate>Grown-ups</a><a href="about.html">About</a><a href="privacy.html">Privacy</a></nav>
+    <nav class="sf-row" aria-label="For grown-ups"><a href="grown-ups.html" data-gate>Grown-ups</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="es/" hreflang="es" lang="es">En español</a></nav>
   </div>
 </footer>
 
@@ -347,7 +354,9 @@ function render(){
   xwEl.innerHTML="";
   xwEl.style.gridTemplateColumns="repeat("+xword.cols+",var(--cell))";
   var fitW=(xwEl.parentElement?xwEl.parentElement.clientWidth:360)-24, fit=Math.max(22,Math.floor(fitW/xword.cols)-2);
-  xwEl.style.setProperty("--cell",Math.min(cellSize,fit)+"px");
+  /* Small and Medium fit the screen; Large keeps big squares and the grid scrolls sideways */
+  xwEl.style.setProperty("--cell",(cellSize>=42?cellSize:Math.min(cellSize,fit))+"px");
+  if(xwEl.parentElement)xwEl.parentElement.style.overflowX=cellSize>=42?"auto":"";
   for(var r=0;r<xword.rows;r++)for(var c=0;c<xword.cols;c++){
     var d=document.createElement("div");
     var letter=xword.grid[r][c];
@@ -361,6 +370,11 @@ function render(){
   }
   paintUser();
 }
+function paintStrip(){
+  var st=document.getElementById("cbStrip");if(!st||!curCells.length)return;
+  st.innerHTML=curCells.map(function(c,i){var on=activeCell&&activeCell.r===c.r&&activeCell.c===c.c;return '<button class="cs'+(on?' on':'')+'" data-i="'+i+'" tabindex="-1">'+(userGrid[c.r][c.c]||"")+'</button>'}).join("");
+}
+document.addEventListener("pointerdown",function(e){var b=e.target.closest&&e.target.closest(".cb-strip .cs");if(!b)return;e.preventDefault();activeCell=curCells[+b.dataset.i];refocus();hiddenInput.focus({preventScroll:true})});
 function paintUser(){
   for(var r=0;r<xword.rows;r++)for(var c=0;c<xword.cols;c++){
     if(!xword.grid[r][c])continue;
@@ -368,6 +382,7 @@ function paintUser(){
     var lt=el.querySelector(".lt");
     lt.textContent=userGrid[r][c]||"";
   }
+  paintStrip();
 }
 
 function entriesAt(r,c){
@@ -405,7 +420,7 @@ function setActiveEntry(entry,focusCell){
   var fel=cellAt(fc.r,fc.c);if(fel){fel.classList.remove("inword");fel.classList.add("active")}
   document.getElementById("cbDir").textContent=curDir==="A"?"Across":"Down";
   document.getElementById("cbText").innerHTML='<span class="cb-n">'+entry.num+'.</span>'+entry.clue;
-  highlightClueList();
+  highlightClueList();paintStrip();
   hiddenInput.focus({preventScroll:true});
 }
 var activeCell=null;
@@ -438,6 +453,7 @@ function advance(){
 function refocus(){
   xwEl.querySelectorAll(".xc.active").forEach(function(x){x.classList.remove("active");x.classList.add("inword")});
   var el=cellAt(activeCell.r,activeCell.c);if(el){el.classList.remove("inword");el.classList.add("active")}
+  paintStrip();
 }
 
 hiddenInput.addEventListener("input",function(e){

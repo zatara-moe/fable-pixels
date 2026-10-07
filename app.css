@@ -1072,3 +1072,72 @@ body.in-storybook .topbar{background:rgba(241,249,250,.92)}
 .home-klang{margin:6px 0 4px}
 /* Spanish runs longer: let the empty-stage hint wrap */
 .bs-stage .bs-empty{white-space:normal!important;max-width:86%;text-align:center;border-radius:22px}
+
+/* ---------- neurodivergent first-use review (Oct 6) ---------- */
+/* the logo's pixels twinkle twice when a page opens, then rest (no endless motion at the edge of the eye) */
+.px-grid span{animation-iteration-count:2!important}
+/* I Spy: the pictures hold still while you look for one */
+.fi-stage .prop .bob{animation:none!important}
+.fi-stage .plabel{max-width:220px;white-space:normal;text-align:center;z-index:5}
+/* back links big enough to tap */
+.fi-top .back,.bs-top .back,.px-top .back,.ws-top .back,.world-back,.ord-top .back,a.back{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;margin-left:-6px}
+.pp-strip-head a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;border:2px solid var(--k-line,#E4DCF5);background:#fff;font-weight:700;text-decoration:none}
+/* no all-caps labels */
+.px-daily .pd-tag{text-transform:none!important;letter-spacing:0!important}
+/* hear-this buttons added to the puzzle pages */
+.hear-pg{width:48px;height:48px;flex-shrink:0;border-radius:50%;border:2px solid var(--k-line,#E4DCF5);background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin-left:auto}
+.hear-pg svg{width:24px;height:24px}
+.hub-head{align-items:flex-start}
+.bank-head .hear-pg,.clue-bar .hear-pg{width:44px;height:44px;margin-left:6px}
+
+/* ---------- Play kit (Oct 6): every puzzle page has the same frame ----------
+   1) a top row: back pill on the left, where-you-are on the right
+   2) a board: one warm sky-to-sand surface under every game (storybook worlds tint it their own color)
+   3) the same buttons (btn-main / btn-soft) under the board */
+:root{--play-board:linear-gradient(180deg,#E6F1FF 0%,#FFF4DE 100%);--play-edge:#E2D8F6;--play-shadow:0 10px 30px rgba(60,45,120,.10)}
+.play-top,.fi-top,.bs-top,.px-top,.ws-top,.ord-top{display:flex;align-items:center;gap:10px;margin:16px 0 4px;flex-wrap:wrap}
+.play-top .spacer,.fi-top .spacer,.bs-top .spacer,.px-top .spacer,.ws-top .spacer,.ord-top .spacer{flex:1}
+.fi-top .back,.bs-top .back,.px-top .back,.ws-top .back,.ord-top .back,.play-top .back,.world-back,a.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;margin:0;border-radius:999px;background:#fff;border:2px solid var(--k-line,#DCD3F5);color:var(--k-acc-deep,#43299E);font:700 15px/1 var(--body,Lexend,sans-serif);text-decoration:none;white-space:nowrap}
+.fi-top .back:hover,.bs-top .back:hover,.px-top .back:hover,.ws-top .back:hover,.ord-top .back:hover,.play-top .back:hover,.world-back:hover,a.back:hover,
+.fi-top .back:focus-visible,.play-top .back:focus-visible,.world-back:focus-visible,a.back:focus-visible{border-color:var(--k-acc,#6B4FD8)}
+.play-count{font-weight:700;font-size:15px;color:var(--k-ink2,#4A4468)}
+/* the board */
+.o-slots,.ws-faces,.px-board{background:var(--play-board);border:2px solid var(--play-edge);border-radius:24px;box-shadow:var(--play-shadow);padding:14px}
+.o-slots{max-width:900px}
+.px-board .pb-grid{border-radius:14px}
+.o-slot{background:rgba(255,255,255,.65)}
+.ws-faces{max-width:760px}
+@media (max-width:560px){.o-slots,.ws-faces,.px-board{padding:10px;border-radius:20px}}
+
+/* ---------- one-time calm-mode question on the Puzzles tab ---------- */
+.calm-ask{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#EEF6EC;border:2px solid #CFE5CA;border-radius:22px;padding:14px 16px;margin:14px 0 6px}
+.calm-ask img{width:52px;height:52px;flex-shrink:0}
+.calm-ask .ca-t{flex:1;min-width:200px}
+.calm-ask b{display:block;font-size:18px;margin-bottom:2px}
+.calm-ask span{font-size:16px;color:var(--k-ink2,#4A4468);line-height:1.4}
+.calm-ask .cover-btns{margin:0}
+/* every puzzle page uses the same width, so moving between them doesn't jump */
+main.play-wrap{max-width:860px!important;margin-left:auto;margin-right:auto}
+.calm-ask[hidden]{display:none}
+/* phones: the word list and the crossword clue sit ON TOP of the tab bar, never behind it */
+@media (max-width:760px){
+  body.has-tabbar .bank.sticky{bottom:calc(70px + env(safe-area-inset-bottom))!important}
+  body.has-tabbar .clue-bar{bottom:calc(70px + env(safe-area-inset-bottom))}
+}
+/* every puzzle page: the back pill sits in the same spot */
+@media (max-width:560px){main.play-wrap{padding-left:20px!important;padding-right:20px!important}}
+main.play-wrap .puzzle-area{padding-top:0!important;margin-top:0!important}
+main.play-wrap .play-top{margin-top:16px}
+/* I Spy: small pictures (stars, a bird) still get a finger-sized target */
+.fi-stage .prop::after{content:"";position:absolute;left:50%;top:50%;width:max(100%,52px);height:max(100%,52px);transform:translate(-50%,-50%);border-radius:50%}
+html.fp-js .seo-only{display:none}
+.seo-list{padding-left:20px;line-height:1.8}
+/* Spanish front door: the 40 stories as compact rows */
+.es-list{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))!important}
+.es-list .mini-card{flex-direction:row;align-items:center;gap:12px;min-height:84px}
+.es-list .mini-card .art{width:84px;min-width:84px;height:84px;display:flex;align-items:center;justify-content:center}
+.es-list .mini-card .art img{width:56px;height:56px}
+.es-list .mini-card .t{padding:0;font-size:17px}
+.es-list .mini-card .meta{padding:0 10px 0 0}
+.es-list .mini-card .es-txt{display:flex;flex-direction:column;gap:4px;padding:10px 12px 10px 0}
+.es-list .es-txt .t,.es-list .es-txt .meta{padding:0!important}

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <title>Bible Word Search, Crosswords &amp; Games for Kids | Fable Pixels</title>
-<meta name="description" content="Free Bible games for kids: Who said it?, Pixel painter, I Spy, Build a scene, word searches, crosswords and story-order games, plus Pooh, Alice, Oz and Aesop puzzle worlds. A new puzzle daily. No sign-ups, no ads.">
+<meta name="description" content="Bible games for kids: I Spy, Who said it?, Pixel painter, Build a scene, word searches and crosswords from 40 Bible stories, plus Pooh, Alice and Oz puzzles.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://fablepixels.com/games.html">
 <meta property="og:site_name" content="Fable Pixels">
@@ -172,9 +172,14 @@ body.game .featured-motif img.e3d{max-width:150px!important;max-height:150px!imp
   </div>
 </header>
 
-<main class="col">
+<main class="col play-wrap">
   <section class="play-hero">
-    <div class="hub-head"><img src="img/3d/puzzle.png" alt=""><div><h1>Puzzles and games</h1><p>Calm puzzles with no timers and no scores. Two places to play: puzzles from the Bible stories, and storybook worlds from classic books.</p></div></div>
+    <div class="hub-head"><img src="img/3d/puzzle.png" alt=""><div><h1>Puzzles and games</h1><p>Two places to play: puzzles from the Bible stories, and storybook worlds from classic books.</p></div></div>
+    <div class="calm-ask" id="calmAsk" hidden>
+      <img src="img/3d/turtle.png" alt="">
+      <div class="ca-t"><b>Do you like it slow and quiet?</b><span>In calm mode nothing moves by itself. You tap “Next” when you’re ready.</span></div>
+      <div class="cover-btns"><button class="btn-main" data-calm="yes">Yes, please</button><button class="btn-soft" data-calm="no">No thanks</button></div>
+    </div>
     <span id="pxHero" hidden></span><div id="pxRow" hidden></div>
   </section>
 
@@ -260,7 +265,7 @@ body.game .featured-motif img.e3d{max-width:150px!important;max-height:150px!imp
   <div class="sf-line">
     <a class="sf-logo" href="index.html"><span class="px-grid sf-px"><span style="background:#F4845F"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span><span style="background:#C99BE0"></span><span style="background:#F4A6C8"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span></span>Fable Pixels</a>
     <span class="sf-credit">A <a href="about.html">Hope for Americans</a> project</span>
-    <nav class="sf-row" aria-label="For grown-ups"><a href="grown-ups.html" data-gate>Grown-ups</a><a href="about.html">About</a><a href="privacy.html">Privacy</a></nav>
+    <nav class="sf-row" aria-label="For grown-ups"><a href="grown-ups.html" data-gate>Grown-ups</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="es/" hreflang="es" lang="es">En español</a></nav>
   </div>
 </footer>
 
@@ -389,7 +394,7 @@ body.game .featured-motif img.e3d{max-width:150px!important;max-height:150px!imp
     });
   }
   function wireTilt(wrap,inner){
-    if(reducedMotion&&reducedMotion())return;
+    if((reducedMotion&&reducedMotion())||(window.FP&&FP.settings&&FP.settings().calm))return;
     wrap.addEventListener("pointermove",function(e){
       var r=inner.getBoundingClientRect();
       var px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;

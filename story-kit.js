@@ -72,6 +72,11 @@
   /* ---------- language for grown-ups (Phase 1: English or Spanish) ----------
      Only the grown-up text changes. Kids' stories stay in English.
      es.js is written in right here, so it runs before app.js and the page's own scripts. */
+  /* a shared or searched link can pick the language: ?lang=es (kids' stories and grown-up notes in Spanish) or ?lang=en */
+  try {
+    var lq = /[?&]lang=(es|en)(&|$)/.exec(location.search);
+    if (lq) { var cur = read("fp_settings", {}) || {}; cur.lang = lq[1]; cur.kidlang = lq[1]; write("fp_settings", cur); }
+  } catch (e) {}
   FP.lang = function () { return FP.settings().lang === "es" ? "es" : "en"; };
   FP.T = FP.T || function (s) { return s; };
   FP.esStory = FP.esStory || function () { return null; };

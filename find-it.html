@@ -22,7 +22,8 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="stories.css">
 <link rel="stylesheet" href="app.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://fablepixels.com/"}, {"@type": "ListItem", "position": 2, "name": "Play", "item": "https://fablepixels.com/games.html"}, {"@type": "ListItem", "position": 3, "name": "I Spy", "item": "https://fablepixels.com/find-it.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "I Spy: Bible story picture search", "url": "https://fablepixels.com/find-it.html", "description": "A picture-search game: find people, animals and things in scenes from 40 Bible stories.", "learningResourceType": "Game", "interactivityType": "active", "isAccessibleForFree": true, "inLanguage": ["en", "es"], "typicalAgeRange": "4-12", "educationalLevel": "Ages 4 and up", "audience": {"@type": "EducationalAudience", "educationalRole": "student", "audienceType": "Children"}, "about": {"@type": "Thing", "name": "Bible stories for kids"}, "isPartOf": {"@type": "WebSite", "@id": "https://fablepixels.com/#website", "name": "Fable Pixels"}, "publisher": {"@type": "NGO", "@id": "https://fablepixels.com/about.html#org", "name": "Hope for Americans"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://fablepixels.com/"}, {"@type": "ListItem", "position": 2, "name": "Puzzles", "item": "https://fablepixels.com/games.html"}, {"@type": "ListItem", "position": 3, "name": "I Spy", "item": "https://fablepixels.com/find-it.html"}]}</script>
 <style>
 /* ---- I Spy (find it) — uses the story stage look from stories.css ---- */
 .fi-stage{height:clamp(300px,52vh,480px);box-shadow:0 10px 30px rgba(60,45,120,.14);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -65,6 +66,7 @@ html.fp-calm .fi-stage .prop.hint::before,html.fp-calm .fi-stage .prop.wrong img
 .fi-top .spacer{flex:1}
 .fi-clue{width:44px;height:44px;float:right;margin:0 0 4px 8px;border-radius:12px;background:#fff;padding:4px;box-shadow:0 0 0 2px var(--k-acc,#6B4FD8)}
 </style>
+<script>document.documentElement.className+=" fp-js";</script>
 </head>
 <body class="fpk" data-tab="play">
 <header class="topbar">
@@ -79,14 +81,14 @@ html.fp-calm .fi-stage .prop.hint::before,html.fp-calm .fi-stage .prop.wrong img
     </nav>
   </div>
 </header>
-<main class="k-wrap">
-  <div id="findView"><h1>I Spy</h1><p>Pip asks you to find someone in the story picture. Tap it!</p></div>
+<main class="k-wrap play-wrap">
+  <div id="findView"><h1>I Spy</h1><p>Pip asks you to find someone in the story picture. Tap it!</p><div class="seo-only"><p>I Spy for Bible stories: Pip asks your child to find a person, an animal or a thing in each story picture, and they tap it. Gentle hints, as many tries as they like, ages 4 and up.</p><h2>Stories to search</h2><ul class="seo-list"><li><a href="find-it.html?s=creation">In the Beginning</a> (Genesis 1–2)</li><li><a href="find-it.html?s=jonah">Jonah and the Big Fish</a> (Jonah 1–4)</li><li><a href="find-it.html?s=good-samaritan">The Good Samaritan</a> (Luke 10:25–37)</li><li><a href="find-it.html?s=lost-sheep">The Lost Sheep</a> (Luke 15:1–7)</li><li><a href="find-it.html?s=prodigal-son">The Son Who Came Home</a> (Luke 15:11–32)</li><li><a href="find-it.html?s=david">David and Goliath</a> (1 Samuel 16–17)</li><li><a href="find-it.html?s=esther">Queen Esther Speaks Up</a> (Esther 2–8)</li><li><a href="find-it.html?s=ruth">Ruth Stays</a> (Ruth 1–4)</li><li><a href="find-it.html?s=storm">Jesus Calms the Storm</a> (Mark 4:35–41)</li><li><a href="find-it.html?s=noah">Noah’s Big Boat</a> (Genesis 6–9)</li><li><a href="find-it.html?s=mustard-seed">The Mustard Seed</a> (Matthew 13:31–32; Mark 4:26–32)</li><li><a href="find-it.html?s=daniel">Daniel and the Lions</a> (Daniel 6)</li><li><a href="find-it.html?s=joseph-1">Joseph, Part 1: The Dreamer</a> (Genesis 37–41)</li><li><a href="find-it.html?s=joseph-2">Joseph, Part 2: The Brothers Come Back</a> (Genesis 42–50)</li><li><a href="find-it.html?s=zacchaeus">Zacchaeus Climbs a Tree</a> (Luke 19:1–10)</li><li><a href="find-it.html?s=four-friends">Four Friends and a Roof</a> (Mark 2:1–12)</li><li><a href="find-it.html?s=moses">Moses Speaks Up</a> (Exodus 3–4)</li><li><a href="find-it.html?s=elijah">Elijah and the Quiet Voice</a> (1 Kings 19:1–18)</li><li><a href="find-it.html?s=christmas">The First Christmas</a> (Luke 1–2; Matthew 2)</li><li><a href="find-it.html?s=easter">The Easter Story</a> (John 12–21; Luke 22–24)</li><li><a href="find-it.html?s=children">Jesus and the Children</a> (Mark 10:13–16)</li><li><a href="find-it.html?s=lords-prayer">The Lord’s Prayer</a> (Matthew 6:5–15; Luke 11:1–4)</li><li><a href="find-it.html?s=feeding">The Boy Who Shared His Lunch</a> (John 6:1–14)</li><li><a href="find-it.html?s=builders">The Two Builders</a> (Matthew 7:24–27)</li><li><a href="find-it.html?s=red-sea">A Path Through the Sea</a> (Exodus 14:5–31; 15:20–21)</li><li><a href="find-it.html?s=commandments">Ten Good Rules</a> (Exodus 19:16–20:21)</li><li><a href="find-it.html?s=abraham">Abraham Counts the Stars</a> (Genesis 12:1–9; 15:1–6; 21:1–7)</li><li><a href="find-it.html?s=samuel">Samuel Hears His Name</a> (1 Samuel 3:1–10, 19)</li><li><a href="find-it.html?s=bartimaeus">Bartimaeus Shouts</a> (Mark 10:46–52)</li><li><a href="find-it.html?s=pentecost">Wind and Fire</a> (Acts 1:8; 2:1–41)</li><li><a href="find-it.html?s=paul-silas">Singing in the Dark</a> (Acts 16:16–34)</li><li><a href="find-it.html?s=baptism">The Voice at the River</a> (Matthew 3:1–17; Mark 1:9–11)</li><li><a href="find-it.html?s=sower">The Farmer and the Four Soils</a> (Mark 4:1–20)</li><li><a href="find-it.html?s=lazarus">Jesus Cried Too</a> (John 11:1–44)</li><li><a href="find-it.html?s=hannah">Hannah’s Quiet Prayer</a> (1 Samuel 1:1–28; 2:1–2)</li><li><a href="find-it.html?s=peter-water">Peter Steps Out</a> (Matthew 14:22–33)</li><li><a href="find-it.html?s=talents">The Three Servants</a> (Matthew 25:14–30)</li><li><a href="find-it.html?s=jacob-esau">The Brothers Who Made Up</a> (Genesis 25:27–34; 27:1–45; 32:3–33:11)</li><li><a href="find-it.html?s=palm-sunday">The King on a Donkey</a> (Mark 11:1–11; Luke 19:28–40)</li><li><a href="find-it.html?s=ten-lepers">The One Who Came Back</a> (Luke 17:11–19)</li></ul></div></div>
 </main>
 <footer class="site-foot no-print">
   <div class="sf-line">
     <a class="sf-logo" href="index.html"><span class="px-grid sf-px"><span style="background:#F4845F"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span><span style="background:#C99BE0"></span><span style="background:#F4A6C8"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span></span>Fable Pixels</a>
     <span class="sf-credit">A <a href="about.html">Hope for Americans</a> project</span>
-    <nav class="sf-row" aria-label="For grown-ups"><a href="grown-ups.html" data-gate>Grown-ups</a><a href="about.html">About</a><a href="privacy.html">Privacy</a></nav>
+    <nav class="sf-row" aria-label="For grown-ups"><a href="grown-ups.html" data-gate>Grown-ups</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="es/" hreflang="es" lang="es">En español</a></nav>
   </div>
 </footer>
 <script src="engine.js"></script>
@@ -135,7 +137,7 @@ html.fp-calm .fi-stage .prop.hint::before,html.fp-calm .fi-stage .prop.wrong img
       return es;
     }
     var n = shortName(p.name), words = n.split(" ").length;
-    if (words <= 2 || PROPER[n.split(" ")[0]]) return n;
+    if (words <= 2 || (words <= 3 && PROPER[n.split(" ")[0]])) return n;
     var plain = FP.plainName ? FP.plainName(p.img, "", true) : "";
     return plain && plain.split(" ").length <= 2 ? plain : n;
   }
@@ -163,7 +165,7 @@ html.fp-calm .fi-stage .prop.hint::before,html.fp-calm .fi-stage .prop.wrong img
       return '<a class="mini-card" href="find-it.html?s=' + id + '"><span class="art" style="background:' + S.cover + '"><img src="' + S.art + '" alt="">' + (stamped(id) ? '<span class="tag played">★ Done</span>' : '') + '</span>' +
         '<span class="t">' + esc(S.title) + '</span><span class="meta">' + n + ' pictures to search</span></a>';
     }
-    view.innerHTML = '<div class="hub-head"><img src="img/3d/eye.png" alt=""><div><h1>I Spy</h1><p>Pick a story. Pip will ask you to find someone or something in each picture. Tap it! No timer, no score, as many tries as you like.</p></div></div>' +
+    view.innerHTML = '<div class="play-top"><a class="back" href="games.html">← Puzzles</a></div>' + '<div class="hub-head"><img src="img/3d/eye.png" alt=""><div><h1>I Spy</h1><p>Pick a story. Pip will ask you to find someone or something in each picture. Tap it!</p></div></div>' +
       (played.length ? '<div class="sec-head"><h2>Stories you’ve played</h2></div><div class="mini-grid">' + played.map(card).join("") + '</div>' : '') +
       '<div class="sec-head"><h2>' + (played.length ? 'More stories' : 'All stories') + '</h2></div><div class="mini-grid">' + rest.map(card).join("") + '</div>';
   }
@@ -202,7 +204,7 @@ html.fp-calm .fi-stage .prop.hint::before,html.fp-calm .fi-stage .prop.wrong img
       var dots = rounds.map(function (_, k) { return '<span class="' + (k < r ? 'done' : k === r ? 'now' : '') + '"></span>'; }).join("");
       var propsH = sc.props.map(function (p, k) {
         if (calm() && p.calmHide) return "";
-        return '<button class="prop" data-k="' + k + '" data-img="' + p.img + '" style="left:' + p.x + '%;top:' + p.y + '%;--s:' + p.s + '" aria-label="' + esc(shortName(p.name)) + '"><span class="bob"><img src="' + p.img + '" alt=""></span></button>';
+        return '<button class="prop" data-k="' + k + '" data-img="' + p.img + '" style="left:' + p.x + '%;top:' + p.y + '%;--s:' + p.s + '" aria-label="' + esc(upperFirst(findName(p))) + '"><span class="bob"><img src="' + p.img + '" alt=""></span></button>';
       }).join("");
       view.innerHTML =
         '<div class="fi-top"><a class="back" href="find-it.html">← Pick another story</a><span class="spacer"></span>' +
@@ -231,7 +233,13 @@ html.fp-calm .fi-stage .prop.hint::before,html.fp-calm .fi-stage .prop.wrong img
           cheer(stage, el);
           foundList.push({ img: p.img, name: upperFirst(findName(p)) });
           say(pick(CHEERS));
-          setTimeout(function () { busy = false; r++; if (r < rounds.length) draw(); else finish(); }, calm() ? 1100 : 1500);
+          var go = function () { busy = false; r++; if (r < rounds.length) draw(); else finish(); };
+          if (calm()) {
+            /* calm mode: the child decides when to move on (no surprise change of screen) */
+            var hb = document.getElementById("hintBtn"); if (hb) hb.remove();
+            var row = stage.nextElementSibling;
+            if (row) { row.insertAdjacentHTML("beforeend", '<button class="btn-main" id="nextBtn">' + (r + 1 < rounds.length ? "Next picture →" : "See what you found →") + '</button>'); var nb = document.getElementById("nextBtn"); nb.addEventListener("click", go); setTimeout(function () { nb.focus({ preventScroll: true }); }, 50); }
+          } else setTimeout(go, 1600);
         } else {
           el.classList.remove("wrong"); void el.offsetWidth; el.classList.add("wrong");
           label(el, "That’s " + (/^(You|Tú)[,.]/.test(p.name) ? "you" : lowerFirst(findName(p))));

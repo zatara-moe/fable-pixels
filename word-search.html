@@ -29,7 +29,7 @@
 <style>
 .puzzle-area{padding:22px 0 0}
 .pa-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;flex-wrap:wrap}
-.pa-badge{font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:4px;background:var(--ink);color:var(--paper)}
+.pa-badge{font-size:1rem;font-weight:700;letter-spacing:0;text-transform:none;padding:0;background:none;color:var(--w-acc-deep,var(--ink));margin:8px 8px 0 0!important;display:inline-block}
 .pa-meta{font-size:.82rem;color:var(--ink3)}
 .pa-world{display:flex;align-items:center;gap:10px;margin-bottom:3px}
 .pa-sil{width:34px;height:34px;flex-shrink:0;font-size:1.7rem;display:flex;align-items:center;justify-content:center}
@@ -42,14 +42,14 @@
 .bank-head .bk-label{font-size:.82rem;font-weight:700;color:var(--ink3)}
 .hint-btn{font-size:.74rem;font-weight:700;background:transparent;border:1px solid var(--rule);color:var(--ink3);padding:3px 9px;border-radius:4px;cursor:pointer}
 .hint-btn:hover{border-color:var(--acc);color:var(--acc-deep)}
-.words{display:flex;flex-wrap:wrap;gap:2px 8px}
-.w{font-size:.88rem;font-weight:700;color:var(--ink);padding:1px 0;white-space:nowrap;transition:color .2s,opacity .2s}
+.words{display:flex;flex-wrap:wrap;gap:6px}
+.w{font:700 .9rem/1 var(--body);color:var(--ink);padding:7px 11px;min-height:32px;white-space:nowrap;transition:color .2s,opacity .2s;background:var(--w-acc-soft,#eee);border:0;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
 .w .wc2{font-weight:400;color:var(--ink3);font-size:.58rem;vertical-align:sub}
 .w.found{color:var(--acc-deep);opacity:.4}.w.found .wl{text-decoration:line-through;text-decoration-thickness:1.5px}
 .inst{font-size:.84rem;color:var(--ink3);margin-bottom:8px}
-.wrap{position:relative}
+.wrap{max-width:640px;margin-left:auto;margin-right:auto;position:relative;background:linear-gradient(180deg,var(--w-acc-soft,#F6ECD2),var(--w-paper2,#FBF4E4));border:2px solid var(--w-found,#F0E4C6);border-radius:24px;padding:12px;box-shadow:0 10px 30px rgba(60,45,120,.10)}
 #fx{position:absolute;inset:0;pointer-events:none;z-index:6}
-.grid{container-type:inline-size;display:grid;background:#fff;border:1px solid var(--rule);border-radius:6px;overflow:hidden}
+.grid{container-type:inline-size;display:grid;background:#fff;border:1px solid var(--w-found,var(--rule));border-radius:14px;overflow:hidden}
 .cell{position:relative;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--body);font-size:max(15px,calc(var(--fm,.54)*100cqi/var(--cols,10)));border-bottom:1px solid #efe8d8;border-right:1px solid #efe8d8;color:var(--ink);cursor:pointer;touch-action:none;transition:background .15s,box-shadow .15s,color .15s;background:#fff}
 .cell.alt{background:var(--paper2)}
 .cell.sel{background:var(--acc-soft);box-shadow:inset 0 0 0 2px var(--acc)}
@@ -81,7 +81,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Fable Pixels">
 <link rel="stylesheet" href="app.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://fablepixels.com/"}, {"@type": "ListItem", "position": 2, "name": "Play", "item": "https://fablepixels.com/games.html"}, {"@type": "ListItem", "position": 3, "name": "Word search", "item": "https://fablepixels.com/word-search.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Bible word search for kids", "url": "https://fablepixels.com/word-search.html", "description": "Word searches with names and places from 40 Bible stories, in three difficulty levels.", "learningResourceType": "Puzzle", "interactivityType": "active", "isAccessibleForFree": true, "inLanguage": ["en", "es"], "typicalAgeRange": "6-12", "educationalLevel": "Ages 6 and up", "audience": {"@type": "EducationalAudience", "educationalRole": "student", "audienceType": "Children"}, "about": {"@type": "Thing", "name": "Bible stories for kids"}, "isPartOf": {"@type": "WebSite", "@id": "https://fablepixels.com/#website", "name": "Fable Pixels"}, "publisher": {"@type": "NGO", "@id": "https://fablepixels.com/about.html#org", "name": "Hope for Americans"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://fablepixels.com/"}, {"@type": "ListItem", "position": 2, "name": "Puzzles", "item": "https://fablepixels.com/games.html"}, {"@type": "ListItem", "position": 3, "name": "Word search", "item": "https://fablepixels.com/word-search.html"}]}</script>
 </head>
 <body class="fpk game" data-tab="play">
 <header class="topbar">
@@ -97,11 +98,10 @@
   </div>
 </header>
 
-<main class="col">
+<main class="col play-wrap">
   <div class="puzzle-area">
-    <div class="pa-head"><h1 class="pa-badge" style="margin:0">Word Search</h1><span class="pa-meta" id="paMeta"></span></div>
-    <a class="world-back" id="wBack" href="games.html"></a>
-    <span class="world-kind" id="wKind"></span>
+    <div class="pa-head play-top"><a class="world-back" id="wBack" href="games.html"></a><span class="spacer"></span><span class="pa-meta play-count" id="paMeta"></span></div>
+    <h1 class="pa-badge">Word search</h1><span class="world-kind" id="wKind"></span>
     <div class="pa-world"><div class="pa-sil" id="paSil"></div><span class="pa-name" id="paName"></span></div>
     <div class="pa-flavor" id="paFlavor"></div><span class="world-src" id="wSrc"></span>
     <div class="diff-row">
@@ -134,7 +134,7 @@
   <div class="sf-line">
     <a class="sf-logo" href="index.html"><span class="px-grid sf-px"><span style="background:#F4845F"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span><span style="background:#C99BE0"></span><span style="background:#F4A6C8"></span><span style="background:#FFD66B"></span><span style="background:#8FC08A"></span><span style="background:#7FB0EE"></span></span>Fable Pixels</a>
     <span class="sf-credit">A <a href="about.html">Hope for Americans</a> project</span>
-    <nav class="sf-row" aria-label="For grown-ups"><a href="grown-ups.html" data-gate>Grown-ups</a><a href="about.html">About</a><a href="privacy.html">Privacy</a></nav>
+    <nav class="sf-row" aria-label="For grown-ups"><a href="grown-ups.html" data-gate>Grown-ups</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="es/" hreflang="es" lang="es">En español</a></nav>
   </div>
 </footer>
 
@@ -175,7 +175,9 @@ function prog(){var n=found.size,t=puzzle.words.length;fillEl.style.width=(t?n/t
 function render(){gridEl.innerHTML="";gridEl.style.setProperty("--cols",puzzle.cols);gridEl.style.gridTemplateColumns="repeat("+puzzle.cols+",1fr)";for(var i=0;i<puzzle.rows;i++)for(var j=0;j<puzzle.cols;j++){var el=document.createElement("div");el.className="cell"+(i%2===1?" alt":"");el.textContent=puzzle.grid[i][j];el.dataset.row=i;el.dataset.col=j;(function(r,c){el.addEventListener("pointerdown",function(e){e.preventDefault();onDown(r,c)})})(i,j);gridEl.appendChild(el)}persist()}
 document.addEventListener("pointermove",function(e){if(!down)return;var el=document.elementFromPoint(e.clientX,e.clientY);if(el&&el.classList.contains("cell"))onMove(+el.dataset.row,+el.dataset.col)});
 document.addEventListener("pointerup",onUp);
-function buildWords(){var s=puzzle.words.slice().sort();wordsEl.innerHTML="";for(var i=0;i<s.length;i++){var w=s[i],e=document.createElement("span");e.className="w"+(found.has(w)?" found":"");e.dataset.word=w;e.innerHTML='<span class="wl">'+w+'</span><span class="wc2">'+w.length+'</span>';wordsEl.appendChild(e)}}
+function buildWords(){var s=puzzle.words.slice().sort();wordsEl.innerHTML="";for(var i=0;i<s.length;i++){var w=s[i],e=document.createElement("button");e.type="button";e.className="w"+(found.has(w)?" found":"");e.setAttribute("aria-label",w.toLowerCase());e.dataset.word=w;e.innerHTML='<span class="wl">'+w+'</span><span class="wc2">'+w.length+'</span>';wordsEl.appendChild(e)}}
+/* tap a word: hear it, then hear it spelled (pre-readers match letter shapes) */
+wordsEl.addEventListener("click",function(e){var b=e.target.closest(".w");if(!b||!window.FP||!FP.speak)return;var w=b.dataset.word;FP.speak([{text:w.toLowerCase()+". "+w.split("").join(", ")+"."}])});
 function hint(){var u=puzzle.words.filter(function(w){return!found.has(w)});if(!u.length)return;var c=puzzle.placements[u[0]];if(!c||!c.length)return;var el=cellEl(c[0]);if(!el)return;el.style.transition="background .15s";el.style.background=WORLDS[world].acc;setTimeout(function(){el.style.background="";setTimeout(function(){el.style.transition=""},200)},800)}
 function checkDone(){if(puzzle.words.length>0&&found.size===puzzle.words.length){setTimeout(function(){dlineEl.textContent=WORLDS[world].lines[Math.floor(Math.random()*WORLDS[world].lines.length)];doneEl.classList.add("show");field.confetti([WORLDS[world].acc,WORLDS[world].accSoft,"#f5efe0","#e9c46a"]);setTimeout(function(){field.confetti([WORLDS[world].acc,WORLDS[world].accSoft,"#f5efe0"])},650)},500)}}
 function build(){counters[world]=counters[world]||1;puzzle=generate(world,diff,counters[world]);found.clear();pending=null;down=false;dragged=false;sel=[];doneEl.classList.remove("show");field.clear();flashEl.classList.remove("show");flashEl.textContent="";gridEl.style.setProperty("--fm",fm);document.getElementById("paMeta").textContent=diff.charAt(0).toUpperCase()+diff.slice(1)+" \u00b7 #"+counters[world];render();buildWords();prog();save();if(window.innerWidth<=600)document.getElementById("bankWrap").classList.add("sticky")}
