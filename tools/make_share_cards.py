@@ -179,7 +179,7 @@ p{{font-size:32px;line-height:1.3;color:#3D3358}}
 .tile{{width:400px;height:400px;flex:none;border-radius:40px;background:linear-gradient(135deg,{c1} 0%,{c2} 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 18px 40px rgba(42,33,64,.12)}}
 .tile img{{width:240px;height:240px;filter:drop-shadow(0 10px 14px rgba(42,33,64,.18))}}
 </style></head><body><div class="l">
-<div class="brand"><span class="px">{px}</span>FablePixels</div>
+<div class="brand"><img src="file://{SITE}/logo.svg" width="44" height="44" alt="">FablePixels</div>
 <div class="eb">{e(eyebrow)}</div><h1>{e(title)}</h1><p>{e(sentence)}</p><div class="ch">{chips}</div></div>
 <div class="tile"><img src="file://{SITE}/img/3d/{art}.png"></div></body></html>'''
 
@@ -201,7 +201,7 @@ p{{font-size:31px;line-height:1.35;color:#3D3358}}
 .g{{display:grid;grid-template-columns:170px 170px;gap:22px;flex:none}}
 .t{{width:170px;height:170px;border-radius:32px;display:flex;align-items:center;justify-content:center}}
 .t img{{width:128px;height:128px;filter:drop-shadow(0 8px 10px rgba(42,33,64,.15))}}
-</style></head><body><div class="l"><div class="brand"><span class="px">{px}</span>FablePixels</div>
+</style></head><body><div class="l"><div class="brand"><img src="file://{SITE}/logo.svg" width="44" height="44" alt="">FablePixels</div>
 <h1>Interactive Bible stories for kids</h1>
 <p>Your child makes the choices,<br>then hears what really happened.<br>Read aloud. Free, no ads.</p></div>
 <div class="g">{tiles}</div></body></html>'''
