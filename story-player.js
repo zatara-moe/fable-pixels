@@ -359,7 +359,7 @@
         nextHTML +
         (FP_HANDOFF.showFor(ID) ? '<div class="lw-next" id="lwNext"><span class="eyebrow">Ready for more?</span><p>' + esc(LW_NEXT[ID].line) + '</p>' +
           '<div class="cover-btns" style="margin:0"><a class="btn-main" href="' + FP_HANDOFF.url(ID) + '" rel="noopener" target="_blank" data-act="lw-go">Go to Luther’s World</a><button class="btn-soft" data-act="lw-later">Not now</button></div>' +
-          '<span class="lw-next-note">Luther’s World is our sister site for ages 10 and up. Free, no ads, no sign-up.</span></div>' : '') +
+          '<span class="lw-next-note">Luther’s World is our sister site for ages 10 and up, and it is free too.</span></div>' : '') +
         /* Bible puzzles for this story: the same three as the Puzzles tab suggests */
         '<div class="end-play"><span class="eyebrow">Play with this story</span>' +
           '<div class="fs-ways"><a class="fs-way" href="order.html?s=' + ID + '"><img src="img/3d/puzzle.png" alt="">Put it in order</a>' +

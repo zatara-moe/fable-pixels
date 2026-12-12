@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Me: Badges, Stamps and Progress | Fable Pixels</title>
-<meta name="description" content="Your Fable Pixels badges, story stamps, path stamps and ways of knowing. Saved on your own device, no sign-up.">
+<meta name="description" content="Your Fable Pixels badges, story stamps, path stamps and ways of knowing. Saved on your own device.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://fablepixels.com/me.html">
 <meta property="og:site_name" content="Fable Pixels">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://fablepixels.com/me.html">
 <meta property="og:title" content="Me | Fable Pixels">
-<meta property="og:description" content="Your Fable Pixels badges, story stamps, path stamps and ways of knowing. Saved on your own device, no sign-up.">
+<meta property="og:description" content="Your Fable Pixels badges, story stamps, path stamps and ways of knowing. Saved on your own device.">
 <meta property="og:image" content="https://fablepixels.com/img/og/me.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="Fable Pixels: Badges and stamps. Everything you have finished, saved on your own device.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Me | Fable Pixels">
-<meta name="twitter:description" content="Your Fable Pixels badges, story stamps, path stamps and ways of knowing. Saved on your own device, no sign-up.">
+<meta name="twitter:description" content="Your Fable Pixels badges, story stamps, path stamps and ways of knowing. Saved on your own device.">
 <meta name="twitter:image" content="https://fablepixels.com/img/og/me.png">
 <meta name="twitter:image:alt" content="Fable Pixels: Badges and stamps. Everything you have finished, saved on your own device.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -149,7 +149,7 @@
     nx.innerHTML = (earned && typeof FP_HANDOFF !== "undefined" && !FP_HANDOFF.mine()["me-milestone"])
       ? '<div class="lw-next me-next" id="lwNext"><span class="eyebrow">Your next passport</span><p>You’ve finished ' + (done.length >= 10 ? done.length + ' stories' : pathsDone.length + ' paths') + '. That’s a lot of Bible! When you’re ready for something bigger, Luther’s World has its own passport: eleven stops on Martin Luther’s trail, each with a stamp to collect.</p>' +
         '<div class="cover-btns" style="margin:0"><a class="btn-main" href="https://luthersworld.com/passport" rel="noopener" target="_blank" id="meGo">See that passport</a><button class="btn-soft" id="meLater">Not now</button></div>' +
-        '<span class="lw-next-note">Luther’s World is our sister site for ages 10 and up. Free, no ads, no sign-up.</span></div>'
+        '<span class="lw-next-note">Luther’s World is our sister site for ages 10 and up, and it is free too.</span></div>'
       : "";
     ["meGo", "meLater"].forEach(function (b) { var e = document.getElementById(b); if (e) e.addEventListener("click", function () { FP_HANDOFF.hide("me-milestone"); if (b === "meLater") nx.innerHTML = ""; }); });
     document.getElementById("badges").innerHTML = Object.keys(TRAITS).map(function (t) {
