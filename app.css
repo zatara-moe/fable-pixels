@@ -1141,3 +1141,6 @@ html.fp-js .seo-only{display:none}
 .es-list .mini-card .meta{padding:0 10px 0 0}
 .es-list .mini-card .es-txt{display:flex;flex-direction:column;gap:4px;padding:10px 12px 10px 0}
 .es-list .es-txt .t,.es-list .es-txt .meta{padding:0!important}
+
+/* Dec 2026 logo: the pixel lamb replaces the nine-pixel grid in the top bar and footer */
+.tb-mark,.sf-mark{display:block;flex:none;object-fit:contain}
