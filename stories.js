@@ -3557,6 +3557,14 @@ var STORIES = {
 /* Order on the shelf, plus stories still being made */
 var STORY_ORDER = ["creation","jonah","good-samaritan","lost-sheep","prodigal-son","david","esther","ruth","storm","noah","mustard-seed","daniel","joseph-1","joseph-2","zacchaeus","four-friends","moses","elijah","christmas","easter","children","lords-prayer","feeding","builders","red-sea","commandments","abraham","samuel","bartimaeus","pentecost","paul-silas","baptism","sower","lazarus","hannah","peter-water","talents","jacob-esau","palm-sunday","ten-lepers"];
 
+/* Painted backgrounds for the two big Home cards. A story listed here shows its painting
+   behind the words; every other story keeps its picture on a colored card.
+   Paintings are 3:2, with the left half quiet and dark so white words are easy to read. */
+var CARD_ART = {
+  "creation": "img/scenes/card-creation.webp",
+  "christmas": "img/scenes/card-christmas.webp"
+};
+
 /* Seasonal stories: shown instead of "Story of the week" while in season.
    Fixed dates use from/to (month-day, can wrap the new year).
    Easter moves every year, so it uses days before/after Easter Sunday instead. */

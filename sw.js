@@ -3,7 +3,7 @@
    Pictures: saved copy first (they never change), internet if missing.
    CORE is saved on the first visit (small). ALL is saved when a grown-up taps
    "Save every story for offline", or automatically once added to the home screen. */
-var VERSION = "fp-v26-2026-12-23";
+var VERSION = "fp-v27-2026-12-23";
 var CORE = [
 "404.html",
 "the-one-who-came-back.html",
@@ -99,6 +99,8 @@ var CORE = [
 "img/3d/puzzle.png",
 "img/3d/speaker.png",
 "img/3d/star.png",
+"img/scenes/card-creation.webp",
+"img/scenes/card-christmas.webp",
 "img/scenes/scene-morning.webp",
 "img/scenes/scene-morning-phone.webp",
 "img/scenes/scene-evening.webp",
@@ -552,6 +554,8 @@ var ALL = [
 "img/3d/zebra.png",
 "img/3d/zip.png",
 "img/3d/zzz.png",
+"img/scenes/card-creation.webp",
+"img/scenes/card-christmas.webp",
 "img/scenes/scene-morning.webp",
 "img/scenes/scene-morning-phone.webp",
 "img/scenes/scene-evening.webp",
