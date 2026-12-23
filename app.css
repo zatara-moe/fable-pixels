@@ -1144,3 +1144,38 @@ html.fp-js .seo-only{display:none}
 
 /* Dec 2026 logo: the pixel lamb replaces the nine-pixel grid in the top bar and footer */
 .tb-mark,.sf-mark{display:block;flex:none;object-fit:contain}
+
+/* ---- Morning header, evening footer ----
+   The same road at two times of day. The header scene has an empty sky that
+   fades into the page, so the heading above it sits on plain paper. In dark
+   mode the header uses the evening painting. The footer scene fades into the
+   solid footer color. "-phone" files are center crops for narrow screens. */
+html { overflow-x: clip; }
+.scene {
+  --scene-h: clamp(230px, 33.34vw, 560px);
+  --scene-img: url("img/scenes/scene-morning.webp");
+  display: block; position: relative; z-index: 0; pointer-events: none;
+  height: var(--scene-h); margin: calc(var(--scene-h) * -0.52) calc(50% - 50vw) 0;
+  background: var(--scene-img) center bottom / cover no-repeat;
+  -webkit-mask-image: linear-gradient(to bottom,transparent 0,#000 34%,#000 90%,transparent);
+  mask-image: linear-gradient(to bottom,transparent 0,#000 34%,#000 90%,transparent);
+}
+.site-foot { --foot-h: clamp(230px, 31vw, 520px); --foot-img: url("img/scenes/scene-evening.webp"); position: relative; background: #2e1f4f; }
+.site-foot::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: var(--foot-h);
+  background: var(--foot-img) center bottom / cover no-repeat; pointer-events: none;
+}
+@media (max-width: 430px) {
+  .scene { --scene-img: url("img/scenes/scene-morning-phone.webp"); }
+  .site-foot { --foot-h: 55vw; --foot-img: url("img/scenes/scene-evening-phone.webp"); }
+}
+/* run the footer color down behind the fixed tab bar */
+@media (max-width: 760px) { body.has-tabbar .site-foot { margin-bottom: calc(-84px - env(safe-area-inset-bottom)); } }
+@media print { .scene, .site-foot::before { display: none; } }
+.lib-h1, .lib-sub, .home-klang, .es-hero, .scene ~ * { position: relative; z-index: 1; }
+.site-foot { border-top: 0; box-shadow: 0 0 0 100vmax #2e1f4f; padding-top: calc(var(--foot-h) - 10px); color: #d9d0f2; }
+.site-foot .sf-line, .site-foot .sf-line a, .site-foot .sf-credit a { color: #f1ecff; }
+.site-foot .sf-line a:hover, .site-foot .sf-line a:focus-visible { color: #fff; }
+/* phones keep the tab bar as the only menu: the painting closes the page, without the links */
+@media (max-width: 760px) { .site-foot { display: block; padding: var(--foot-h) 0 0; } body.has-tabbar .site-foot { display: block; padding: var(--foot-h) 0 calc(84px + env(safe-area-inset-bottom)); } .site-foot .sf-line { display: none; } }
+@media print { .site-foot { display: none !important; } }
